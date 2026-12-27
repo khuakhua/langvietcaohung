@@ -1,0 +1,22 @@
+@startuml
+title Luong Dat Doan & Bao Cao Tu Dong - Viet Village (Kaohsiung)
+
+actor "HDV / Cong ty Du lich" as Guide
+participant "Web App\n(Vercel index.html)" as Web
+database "Local Sync / Sheets" as Sheet
+participant "Serverless API\n(/api/notify)" as API
+queue "Telegram Bot" as Tele
+queue "LINE Messaging API" as Line
+actor "Chu quan\n(1 nguoi van hanh)" as Owner
+
+Guide -> Web: Dien form dat doan (bat buoc SDT & si so)
+Web -> Web: Tu dong tinh tien (TWD) & coc 30%
+Web -> Sheet: Luu don & kiem tra trung ca / ngay cao diem
+Web -> API: POST thong tin don moi
+par Thong bao da kenh
+  API -> Tele: Day don moi + canh bao cao diem
+  API -> Line: Day tin nhan tong hop cho nhom dieu phoi
+end
+Tele --> Owner: Xem & duyet nhanh tren dien thoai
+Line --> Owner: Bao cao ca / nhac doan an nhanh
+@enduml
