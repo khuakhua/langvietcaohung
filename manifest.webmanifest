@@ -1,0 +1,15 @@
+{
+  "name": "越村 Viet Village — Kaohsiung Atelier",
+  "short_name": "Viet Village",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF9",
+  "theme_color": "#6D2E46",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%236D2E46'/%3E%3Cpath d='M36 112 L96 42 L156 112 Q96 132 36 112 Z' fill='%23D8A776'/%3E%3Ctext x='96' y='165' text-anchor='middle' font-size='32' font-weight='bold' fill='%23FFFDF9'%3E%E8%B6%8A%E6%9D%91%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
