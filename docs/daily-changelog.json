@@ -1,0 +1,10 @@
+{
+  "project": "Viet Village Kaohsiung",
+  "updatedAt": "2026-12-28",
+  "highlights": [
+    "Nhung logo Viet Village SVG + favicon",
+    "Tich hop Google Maps va nut chi duong truc tiep",
+    "Dong bo giao dien nu chu (#4A2535, #D6A373, #FDFBF7, #F8ECE8)",
+    "Them Serverless /api/notify gui Telegram va LINE"
+  ]
+}
