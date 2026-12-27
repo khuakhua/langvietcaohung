@@ -16,6 +16,8 @@ export default async function handler(req, res) {
       pricePerGuest = 250,
       total = 0,
       deposit = 0,
+      paymentMethod = "Chuyển khoản TW / ATM",
+      paymentStatus = "Chờ xác nhận cọc",
       note = "",
       summaryText = ""
     } = req.body || {};
@@ -25,15 +27,16 @@ export default async function handler(req, res) {
       [
         eventType === "DAILY_REPORT"
           ? "BAO CAO CA DOAN - VIET VILLAGE (CAO HUNG)"
-          : "DON DAT DOAN MOI - VIET VILLAGE (越村)",
-        bookingCode ? `Ma doan: ${bookingCode}` : "",
-        company ? `Cong ty: ${company}` : "",
+          : "DON DAT TIEC / DOAN MOI - VIET VILLAGE (越村)",
+        bookingCode ? `Ma don: ${bookingCode}` : "",
+        company ? `Cong ty / Doan: ${company}` : "",
         guideName ? `HDV / Lien he: ${guideName} (${phone || "Chua co SDT"})` : "",
-        date ? `Thoi gian: ${date} | ${mealTime}` : "",
+        date ? `Ngay & Ca: ${date} | ${mealTime}` : "",
         guests ? `So khach: ${guests} nguoi (${pricePerGuest} TWD/suat)` : "",
         total
           ? `Tong uoc tinh: ${Number(total).toLocaleString("en-US")} TWD | Coc 30%: ${Number(deposit).toLocaleString("en-US")} TWD`
           : "",
+        `Thanh toan: ${paymentMethod} (${paymentStatus})`,
         note ? `Luu y bep: ${note}` : ""
       ]
         .filter(Boolean)

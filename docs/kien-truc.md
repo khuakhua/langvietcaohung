@@ -1,5 +1,5 @@
-# Kien truc he thong - Viet Village Kaohsiung
+# Kien truc he thong - Viet Village Kaohsiung (v3)
 
-- **Giao dien (`index.html`):** Song ngu Viet / Trung Phon The, form dat doan 10+ khach, tinh coc 30%, lich 19 doan (18/12/2026 - 05/01/2027), ban do Google Maps va che do Admin All-in-One.
-- **API (`api/notify.js`):** Nhan POST tu web hoac Cron, doc bien moi truong tren Vercel de day tin qua Telegram Bot va LINE Messaging API.
-- **Tu dong hoa (`daily-report.yml`):** Kich hoat bao cao dinh ky hoac chay tay tren GitHub Actions.
+- **Giao dien (`index.html`):** Song ngu Viet / Trung Phon The, logo nu chu SVG, ban do iframe Google Maps + nut chi duong, **Slideshow & Gallery mon an/tiec tu dong**, lich chon ngay/ca truc quan, form dat tiec 10+ khach, thanh toan tu dong coc 30%, ma thong bao LINE & Telegram, va che do **Admin All-in-One** (quan ly don + up/xoa anh trinh chieu).
+- **API (`api/notify.js`):** Nhan POST tu web hoac Cron, gui tin nhan qua Telegram Bot va LINE Messaging API.
+- **Tu dong hoa (`daily-report.yml`):** Bao cao dinh ky qua GitHub Actions.

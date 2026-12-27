@@ -1,10 +1,12 @@
 {
   "project": "Viet Village Kaohsiung",
+  "version": "3.0",
   "updatedAt": "2026-12-28",
   "highlights": [
-    "Nhung logo Viet Village SVG + favicon",
-    "Tich hop Google Maps va nut chi duong truc tiep",
-    "Dong bo giao dien nu chu (#4A2535, #D6A373, #FDFBF7, #F8ECE8)",
-    "Them Serverless /api/notify gui Telegram va LINE"
+    "Bo sung Thu vien anh mon an & tiec tu dong trinh chieu (Auto Slideshow + Lightbox)",
+    "Tich hop muc Up anh truc tiep trong Admin (chon file tu dien thoai/may tinh hoac dan link anh, tu nen nhe)",
+    "Giu nguyen ban do iframe Google Maps + link chi duong chinh & du phong",
+    "Lich chon ngay/ca truc quan, thanh toan tu dong 30%, tao ma thong bao LINE & Telegram",
+    "Logo hoa sen/non la tinh te + bang mau nu chu champagne/rose/plum"
   ]
 }

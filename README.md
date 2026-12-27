@@ -1,14 +1,10 @@
-# Viet Village - Nha Hang Viet Nam (Cao Hung, Dai Loan)
+# Viet Village - Nha Hang Viet Nam (Cao Hung, Dai Loan) - v3
 
-## 1. Day len GitHub & Vercel
-1. Giai nen goi `viet-village-kaohsiung-v1.zip` va day len GitHub.
-2. Vao Vercel -> **Add New Project** -> chon repo vua tao -> **Deploy**.
+## Diem moi ban v3
+- **Trinh chieu mon an & tiec tu dong (Auto Slideshow + Lightbox):** Tu chuyen anh moi 4 giay, co bo loc danh muc (`Tat ca`, `Mon an`, `Set tiec`, `Khong gian`, `Doan khach`), cham vao phong to toan man hinh.
+- **Up anh tu dong trong Admin:** Ho tro tai nhieu anh tu dien thoai/may tinh (tu dong nen nhe bang Canvas de luu tron trong `localStorage`) hoac dan URL anh truc tiep.
+- Day du Google Maps iframe + link chi duong, lich chon ngay/ca, thanh toan tu dong coc 30%, ma thong bao LINE & Telegram.
 
-## 2. Cau hinh bien moi truong tren Vercel
-- `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_CHAT_ID`
-- `LINE_CHANNEL_ACCESS_TOKEN`
-- `LINE_TARGET_ID`
-
-## 3. Cau hinh GitHub Actions
-- Them Secret `VERCEL_NOTIFY_URL` = `https://<ten-mien-vercel>.vercel.app/api/notify`.
+## Trien khai
+1. Day cac file ben trong `viet-village-kaohsiung/` ra **goc repo GitHub** (hoac dat Root Directory tren Vercel la `viet-village-kaohsiung`).
+2. Cau hinh bien moi truong tren Vercel: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TARGET_ID`.
