@@ -231,7 +231,18 @@
           <div><label>Giờ vào dự kiến (ETA)</label><input id="etaTime" type="time" value="17:20" /></div>
           <div><label>Giờ rời quán (ETD)</label><input id="etdTime" type="time" value="18:20" /></div>
           <div style="grid-column:1/-2;"><label data-i18n="lblNote">Ghi chú giờ rời quán (VD: 18:20) / Ăn chay / Dị ứng</label><input id="note" placeholder="VD: Rời quán trước 18:20, 2 khách ăn chay" /></div>
-          <div style="grid-column:span 2;"><label>Link ảnh/sơ đồ xe đính kèm (tùy chọn)</label><input id="attachUrl" placeholder="https://... (Drive / Zalo / sơ đồ bàn)" /></div>
+          <div style="grid-column:span 2;">
+            <label>Ảnh / Link sơ đồ xe đính kèm (tùy chọn)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="attachUrl" placeholder="https://... (Drive / Zalo / sơ đồ bàn)" style="flex:1;min-width:200px;" />
+              <label class="btn" style="margin:0;cursor:pointer;">📎 Úp ảnh sơ đồ<input id="attachFile" type="file" accept="image/*" style="display:none;" onchange="handleAttachFile(event)" /></label>
+            </div>
+            <div id="attachPreviewBox" class="hidden" style="margin-top:8px;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--petal);">
+              <img id="attachThumb" src="" alt="Sơ đồ xe" style="width:68px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--gold);" />
+              <div style="flex:1;font-size:0.78rem;color:var(--plum);"><b id="attachName">Đã chọn ảnh sơ đồ</b></div>
+              <button type="button" class="btn" style="padding:4px 8px;font-size:0.75rem;" onclick="clearAttach()">Xóa</button>
+            </div>
+          </div>
           <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
             <div id="calcSummary" style="font-weight:800;color:var(--rose);">Tổng: 7,500 TWD • Cọc 30%: 2,250 TWD • Còn lại 70%: 5,250 TWD</div>
             <button class="btn gold" type="submit" data-i18n="btnSubmit">Chốt Giữ Chỗ & Tạo Báo Giá</button>
@@ -1051,6 +1062,7 @@
         `Điều chỉnh sĩ số: Báo trước 24h (<30 khách) hoặc 48h (≥30 khách).`,
         ...(o.note ? [`Ghi chú: ${o.note}`] : []),
         ...(o.attachUrl ? [`Đính kèm: ${o.attachUrl}`] : []),
+        ...(o.attachName ? [`Ảnh sơ đồ xe đính kèm: ${o.attachName} (đã lưu trong đơn)`] : []),
         `Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}`
       ].join("\n");
     }
@@ -1109,6 +1121,50 @@
       w.document.close();
     }
 
+
+    let attachUploadData = { name: "", dataUrl: "" };
+    function compressAttachImage(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / (img.width || maxW));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+            canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(String(reader.result || ""));
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    async function handleAttachFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressAttachImage(file);
+      attachUploadData = { name: file.name, dataUrl };
+      const box = document.getElementById("attachPreviewBox");
+      const thumb = document.getElementById("attachThumb");
+      const lbl = document.getElementById("attachName");
+      if (box && thumb && lbl) {
+        thumb.src = dataUrl;
+        lbl.textContent = file.name;
+        box.classList.remove("hidden");
+      }
+    }
+    function clearAttach() {
+      attachUploadData = { name: "", dataUrl: "" };
+      const inp = document.getElementById("attachFile");
+      if (inp) inp.value = "";
+      const box = document.getElementById("attachPreviewBox");
+      if (box) box.classList.add("hidden");
+    }
+
     function handleBooking(e) {
       e.preventDefault();
       const phoneVal = document.getElementById("phone").value.trim();
@@ -1126,12 +1182,14 @@
       const bookedAt = new Date().toLocaleString("vi-VN");
       const noteVal = document.getElementById("note")?.value.trim() || "";
       const attachUrl = document.getElementById("attachUrl")?.value.trim() || "";
-      const order = { code, date: selDate, meal: selSlot, eta, etd, tourTime, bookedAt, note: noteVal, attachUrl, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: phoneVal, guests: g, price: p, wallet: selPay, status: "Chờ cọc 30%" };
+      const attachData = attachUploadData.dataUrl || "";
+      const attachName = attachUploadData.name || "";
+      const order = { code, date: selDate, meal: selSlot, eta, etd, tourTime, bookedAt, note: noteVal, attachUrl, attachData, attachName, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: phoneVal, guests: g, price: p, wallet: selPay, status: "Chờ cọc 30%" };
       lastOrder = order; tours.unshift(order);
       localStorage.setItem(TOURS_KEY, JSON.stringify(tours));
       logAudit(code, `Tạo đơn mới (${order.company}, ${order.guests} khách)`);
       document.getElementById("autoNotePreview").textContent = buildQuoteText(order);
-      renderCalendar(); renderTourList(); renderAdmin();
+      clearAttach(); renderCalendar(); renderTourList(); renderAdmin();
       fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, eventType: "NEW_BOOKING", lang, summaryText: buildQuoteText(order) }) }).catch(() => {});
     }
 
