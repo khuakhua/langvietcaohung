@@ -121,7 +121,7 @@
         <div>
           <div style="font-size:1.15rem;font-weight:800;" data-i18n="brandTitle">越村 Viet Village — Atelier Dining & Banquet</div>
           <div style="font-size:0.8rem;color:var(--gold-soft);" data-i18n="brandSub">Cao Hùng, Đài Loan • Chuẩn 5 Sao & Hướng Tới Michelin • 5 Ngôn Ngữ</div>
-          <div class="addr-line">📍 Kaohsiung, Taiwan (Gần Ga Formosa Blvd / Khu 六合商圈)</div>
+          <div class="addr-line">📍 80053高雄市新興區復興一路78號2樓（請由一樓入口上樓） • Lầu 2, số 78 đường Phục Hưng 1, quận Tân Hưng, Cao Hùng 80053 (Lên từ lối vào tầng 1)</div>
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -157,8 +157,17 @@
           <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:var(--petal);border:1px solid var(--line);color:var(--rose);font-size:0.75rem;font-weight:800;" data-i18n="storyTag">TIỂU SỬ & TRIẾT LÝ ẨM THỰC • 越村 VIET VILLAGE</span>
           <h1 data-i18n="heroTitle">Tinh Hoa Ẩm Thực Việt Giữa Lòng Cao Hùng</h1>
           <p style="margin:0;color:var(--muted);" data-i18n="heroDesc">
-            Kết hợp công thức nước dùng ninh chậm, rau thơm tươi bản địa và hải sản theo mùa tại Cao Hùng với nhịp phục vụ chuẩn xác cho đoàn 10–50+ khách và tiệc doanh nghiệp cao cấp.
+            Chào mừng đến với <b>越村 Làng Việt - Vietnamese Cuisine</b>! Tọa lạc tại lầu 2, quận Tân Hưng, Cao Hùng, quán mang đến hương vị cơm nhà Việt chuẩn vị. Không gian ấm cúng điểm xuyết đèn lồng lãng mạn cùng các món đặc trưng như phở, gỏi cuốn, bánh mì, lý tưởng cho bữa cơm gia đình, buổi gặp gỡ bạn bè và đoàn du lịch.
           </p>
+          <div style="margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--petal);border:1px solid var(--line);font-size:0.82rem;color:var(--ink);">
+            <div><b>📍 Địa chỉ / Address:</b> 80053高雄市新興區復興一路78號2樓（請由一樓入口上樓）</div>
+            <div style="color:var(--muted);margin-top:2px;">2F, No. 78, Fuxing 1st Rd, Xinxing District, Kaohsiung 80053, Taiwan</div>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:var(--rose);font-weight:700;">
+              <span>🏳️‍🌈 Chào đón LGBTQ+</span>
+              <span>💜 Do phụ nữ sở hữu</span>
+              <span>📞 +886 970 390 277</span>
+            </div>
+          </div>
           <div class="grid-3" style="margin-top:14px;" id="whyGrid"></div>
         </div>
         <div class="map-box">
@@ -219,6 +228,8 @@
         </form>
 
         <h2 style="margin-top:22px;" data-i18n="listHeading">3. Lịch Đoàn Đã Xác Nhận (18/12/2026 – 05/01/2027)</h2>
+        <div class="grid-3" id="publicProofKpis" style="margin-bottom:12px;"></div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">🔒 Thông tin công ty đối tác &amp; SĐT được ẩn một phần trên trang công khai để bảo mật khách hàng và tăng độ uy tín. Admin xem đầy đủ trong Console (PIN 030288).</div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -400,7 +411,9 @@
   <text x="142" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" font-weight="700" fill="#8C3B2B">Viet Village</text>
   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text>
 </svg></div>
-      <div>📍 Kaohsiung, Taiwan • 越村 Viet Village • Hotline TW: <b id="ftrPhone">+886.970390277</b> • Zalo: <b id="ftrZalo">+8860970390277</b> • LINE: <b id="ftrLine">@vietvillage_kh</b></div>
+      <div>📍 <b>80053高雄市新興區復興一路78號2樓（請由一樓入口上樓）</b></div>
+      <div style="font-size:0.78rem;margin-top:2px;">2F, No. 78, Fuxing 1st Rd, Xinxing District, Kaohsiung 80053, Taiwan</div>
+      <div style="margin-top:4px;">越村 Viet Village • Hotline TW: <b id="ftrPhone">+886.970390277</b> • Zalo: <b id="ftrZalo">+8860970390277</b> • LINE: <b id="ftrLine">@vietvillage_kh</b></div>
     </footer>
   </div>
 
@@ -427,7 +440,7 @@
         callNow: "📞 Gọi ngay",
         storyTag: "TIỂU SỬ & TRIẾT LÝ ẨM THỰC • 越村 VIET VILLAGE",
         heroTitle: "Tinh Hoa Ẩm Thực Việt Giữa Lòng Cao Hùng",
-        heroDesc: "Kết hợp công thức nước dùng ninh chậm, rau thơm tươi bản địa và hải sản theo mùa tại Cao Hùng với nhịp phục vụ chuẩn xác cho đoàn 10–50+ khách.",
+        heroDesc: "Chào mừng đến với 越村 Làng Việt - Vietnamese Cuisine! Tọa lạc tại lầu 2, quận Tân Hưng, Cao Hùng, quán mang đến hương vị cơm nhà Việt chuẩn vị, đèn lồng lãng mạn, phở, gỏi cuốn, bánh mì — lý tưởng cho gia đình, bạn bè và đoàn tour.",
         mapMain: "📍 Google Maps (Chính)",
         mapBackup: "Chỉ đường dự phòng",
         calHeading: "1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng & Ca Gấp)",
@@ -485,7 +498,7 @@
         callNow: "📞 立即致電",
         storyTag: "品牌故事與料理哲學 • 越村 VIET VILLAGE",
         heroTitle: "高雄核心地段的越南精緻宴會美學",
-        heroDesc: "慢火熬煮高湯、新鮮香草與高雄當季海味，搭配精準高效的團體出餐節奏。",
+        heroDesc: "歡迎來到【越村 Làng Việt - Vietnamese Cuisine】！位於高雄市新興區二樓，獻上道地「越南家的味道」，點綴浪漫越式燈籠，嚴選食材烹調河粉、春捲與越式法國麵包，適合家庭聚餐、好友小聚與團體宴會。",
         mapMain: "📍 Google 地圖",
         mapBackup: "備用路線",
         calHeading: "1. 日期與餐期日曆（自動撞期與趕場提醒）",
@@ -539,7 +552,7 @@
         brandSub: "Kaohsiung, Taiwan • 5-Star Standard & Michelin Aspiration • 5 Languages",
         navBook: "Book Now", navAdmin: "🔒 Operations Console", contactLbl: "Direct Concierge:", callNow: "📞 Call Now",
         storyTag: "CULINARY PHILOSOPHY • 越村 VIET VILLAGE", heroTitle: "Refined Vietnamese Cuisine in Kaohsiung",
-        heroDesc: "Slow-simmered broths, fresh herbs, and seasonal Kaohsiung seafood delivered with precision pacing for 10–50+ guests.",
+        heroDesc: "Welcome to 越村 Làng Việt - Vietnamese Cuisine! Located on the 2nd floor in Xinxing District, Kaohsiung, serving authentic homemade Vietnamese flavors with lanterns, pho, spring rolls, and banh mi.",
         mapMain: "📍 Google Maps", mapBackup: "Backup Route",
         calHeading: "1. Interactive Calendar (Conflict & Express Alerts)",
         formHeading: "2. Banquet Booking Details", lblCompany: "Company / Group *", lblGuide: "Guide / Contact *",
@@ -775,11 +788,38 @@
         b.innerHTML = `<b>${d.conflictPrefix}</b><ul style="margin:6px 0 0 18px;">${conflicts.map(c => `<li>${c.company} (${c.meal}, ${c.guests || "Chưa báo"} khách)</li>`).join("")}</ul>`;
       } else { b.className = "ok-banner"; b.textContent = d.okPrefix; }
     }
+    function maskCompany(name) {
+      const s = String(name || "").trim();
+      if (!s) return "Đoàn VIP •••";
+      const parts = s.split(/\s+/);
+      if (parts.length <= 2) return s.slice(0, 6) + " •••";
+      return parts.slice(0, 2).join(" ") + " •••";
+    }
+    function maskPhone(phone) {
+      const digits = String(phone || "").replace(/[^0-9]/g, "");
+      if (!digits) return "09••-•••-•••";
+      if (digits.length <= 4) return "•••" + digits.slice(-2);
+      return digits.slice(0, 4) + "-•••-" + digits.slice(-3);
+    }
     function renderTourList() {
-      document.getElementById("tourListBody").innerHTML = tours.filter(t => t.status !== "Đã hủy").map((t, i) => {
+      const active = tours.filter(t => t.status !== "Đã hủy");
+      const totalGroups = active.length;
+      const totalGuests = active.reduce((s, t) => s + Number(t.guests || 0), 0);
+      const expressCount = active.filter(t => /18:20/.test((t.meal || "") + " " + (t.company || ""))).length;
+      const proofEl = document.getElementById("publicProofKpis");
+      if (proofEl) {
+        proofEl.innerHTML = `
+          <div class="kpi-card"><div class="num">${totalGroups} đoàn</div><div class="lbl">Đoàn du lịch đang giữ lịch</div></div>
+          <div class="kpi-card"><div class="num">${totalGuests.toLocaleString("en-US")} khách</div><div class="lbl">Tổng sĩ số phục vụ dự kiến</div></div>
+          <div class="kpi-card"><div class="num">${expressCount} ca EXPRESS</div><div class="lbl">Ưu tiên nhịp xe rời quán 18:20</div></div>
+        `;
+      }
+      document.getElementById("tourListBody").innerHTML = active.map((t, i) => {
         const exp = /18:20/.test((t.meal || "") + " " + (t.company || "")) ? '<span class="badge-express">EXPRESS</span>' : "";
-        const contact = t.phone ? t.phone : "Đang cập nhật";
-        return `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}${exp}</td><td>${t.company}</td><td>${t.guide || "Đang cập nhật"}</td><td>${contact}</td><td>${t.guests || "Chưa báo"}</td><td>${(t.guests * t.price).toLocaleString("en-US")}</td></tr>`;
+        const compMasked = adminOpen ? t.company : maskCompany(t.company);
+        const guideMasked = adminOpen ? (t.guide || "Đang cập nhật") : (t.guide ? t.guide.split(" ")[0] + " ••" : "HDV ••");
+        const phoneMasked = adminOpen ? (t.phone || "Đang cập nhật") : maskPhone(t.phone);
+        return `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}${exp}</td><td>${compMasked}</td><td>${guideMasked}</td><td>${phoneMasked}</td><td>${t.guests || "Chưa báo"}</td><td>${(t.guests * t.price).toLocaleString("en-US")}</td></tr>`;
       }).join("");
     }
     function toggleCustom() { document.getElementById("customWrap").classList.toggle("hidden", document.getElementById("priceMode").value !== "custom"); }
@@ -860,7 +900,7 @@
           <div class="title">
             <h1>BÁO GIÁ & PHIẾU XÁC NHẬN ĐẶT CỌC</h1>
             <div class="sub">QUOTATION & DEPOSIT RECEIPT • Mã: <b>${o.code}</b></div>
-            <div class="sub">Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}</div>
+            <div class="sub">📍 80053高雄市新興區復興一路78號2樓（請由一樓入口上樓）</div><div class="sub">Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}</div>
           </div>
         </div>
         <div class="grid">
@@ -1026,7 +1066,7 @@
       else if (p !== null) alert("Sai mã PIN.");
     }
     function lockAdmin() { adminOpen = false; switchView("client"); }
-    function switchView(v) { const a = v === "admin"; document.getElementById("clientView").classList.toggle("hidden", a); document.getElementById("adminView").classList.toggle("hidden", !a); document.getElementById("btnClient").classList.toggle("active", !a); document.getElementById("btnAdmin").classList.toggle("active", a); renderAdmin(); }
+    function switchView(v) { const a = v === "admin"; document.getElementById("clientView").classList.toggle("hidden", a); document.getElementById("adminView").classList.toggle("hidden", !a); document.getElementById("btnClient").classList.toggle("active", !a); document.getElementById("btnAdmin").classList.toggle("active", a); renderTourList(); renderAdmin(); }
     function printMonthlyToursPdf() { const w = window.open("", "_blank", "width=820,height=680"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Lịch Đoàn</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Mã</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>Khách</th><th>Trạng thái</th></tr>` + tours.map(t=>`<tr><td>${t.code}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guests}</td><td>${t.status}</td></tr>`).join("") + `</table><script>window.print();<\/script></body></html>`); w.document.close(); }
     function printFinancePdf() { const w = window.open("", "_blank", "width=720,height=560"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Báo Cáo Thu Chi</h2><p>${document.getElementById("finSummary").textContent}</p><script>window.print();<\/script></body></html>`); w.document.close(); }
 
