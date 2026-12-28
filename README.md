@@ -1,10 +1,19 @@
-# Viet Village - Nha Hang Viet Nam (Cao Hung, Dai Loan) - v3
+# 越村 Viet Village — Kaohsiung Banquet & B2B Management System (v16.4)
 
-## Diem moi ban v3
-- **Trinh chieu mon an & tiec tu dong (Auto Slideshow + Lightbox):** Tu chuyen anh moi 4 giay, co bo loc danh muc (`Tat ca`, `Mon an`, `Set tiec`, `Khong gian`, `Doan khach`), cham vao phong to toan man hinh.
-- **Up anh tu dong trong Admin:** Ho tro tai nhieu anh tu dien thoai/may tinh (tu dong nen nhe bang Canvas de luu tron trong `localStorage`) hoac dan URL anh truc tiep.
-- Day du Google Maps iframe + link chi duong, lich chon ngay/ca, thanh toan tu dong coc 30%, ma thong bao LINE & Telegram.
+Gói hoàn chỉnh hợp nhất cho repo GitHub (`khuakhua/langvietcaohung`) và Vercel:
+- **Frontend & PWA:** `index.html`, `sw.js` (cache `viet-village-v16.4-github-complete`), `vercel.json`, `robots.txt`, `sitemap.xml`
+- **Gallery Manifest:** `assets/gallery/manifest.json`
+- **Serverless API (`api/`):**
+  - `notify.js`, `orders.js`, `orders-b2b.js`, `payment-webhook.js`, `gallery-upload.js`, `booking-utils.js`
+  - `change-requests.js`, `change-requests-review.js`
+  - `auth-utils.js`, `partner-register.js`, `partner-login.js`, `partner-bookings.js`, `admin-partner-approve.js`
+  - `webhooks/sepay.js`, `webhooks/line-intake.js`, `webhooks/zalo-intake.js`
+- **Google Sheets Backend:** `Code.gs` (dán vào Extensions → Apps Script, chạy `setupSheets()`, deploy Web App, gắn URL vào `GOOGLE_SHEETS_WEBHOOK_URL`)
+- **Docs & Tests:** `docs/HUONG-DAN-SU-DUNG-VI-ZH.md`, `docs/MESSENGER-QUICK-SYNC.md`, `docs/schema.sql`, `docs/schema-v2-b2b.sql`, `docs/schema-partner-rls.sql`, `tests/`
 
-## Trien khai
-1. Day cac file ben trong `viet-village-kaohsiung/` ra **goc repo GitHub** (hoac dat Root Directory tren Vercel la `viet-village-kaohsiung`).
-2. Cau hinh bien moi truong tren Vercel: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TARGET_ID`.
+## Biến môi trường trên Vercel
+- `ADMIN_PIN=030288`
+- `GOOGLE_SHEETS_WEBHOOK_URL=...`
+- `TELEGRAM_BOT_TOKEN=...`
+- `TELEGRAM_CHAT_ID=...`
+- `MESSENGER_WEBHOOK_SECRET=...` (tùy chọn)
