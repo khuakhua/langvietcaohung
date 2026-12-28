@@ -64,6 +64,28 @@
     details.faq summary { font-weight: 800; color: var(--plum); cursor: pointer; }
     .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: center; }
     .hidden { display: none !important; }
+
+    .addr-line { font-size: 0.79rem; color: var(--gold-soft); margin-top: 2px; }
+    .cal-book { border: 1.5px solid var(--gold); border-radius: 22px; padding: 18px; background: linear-gradient(180deg, #FFFDF9, #F9EFF2); box-shadow: inset 0 0 0 1px rgba(216,167,118,0.25); }
+    .cal-book-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .cal-month-title { font-size: 1.05rem; font-weight: 800; color: var(--plum); }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.76rem; font-weight: 800; color: var(--rose); }
+    .cal-book-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .cal-cell { min-height: 68px; border: 1px solid var(--line); border-radius: 14px; padding: 8px; background: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transition: all .15s; }
+    .cal-cell:hover { border-color: var(--rose); transform: translateY(-1px); }
+    .cal-cell.selected { border: 2px solid var(--rose); background: #FCEFF3; box-shadow: 0 4px 14px rgba(109,46,70,0.16); }
+    .cal-cell.has-tour { border-color: #D97706; background: #FFFBEB; }
+    .cal-cell.muted { opacity: 0.35; background: #FAF7F8; }
+    .cal-num { font-weight: 800; font-size: 0.92rem; color: var(--plum); }
+    .cal-tag { font-size: 0.68rem; font-weight: 700; color: var(--rose); }
+    .gallery-stage { position: relative; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--gold); background: var(--plum); height: 320px; }
+    .gallery-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px; background-size: cover; background-position: center; }
+    .gallery-slide.active { opacity: 1; z-index: 1; }
+    .gallery-caption { background: rgba(34,11,22,0.78); color: var(--ivory); padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(216,167,118,0.5); max-width: 78%; }
+    .gallery-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+    .gallery-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: var(--line); cursor: pointer; }
+    .gallery-dot.active { width: 26px; background: var(--rose); }
+
     footer { margin-top: 22px; text-align: center; padding: 18px; color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
@@ -99,6 +121,7 @@
         <div>
           <div style="font-size:1.15rem;font-weight:800;" data-i18n="brandTitle">越村 Viet Village — Atelier Dining & Banquet</div>
           <div style="font-size:0.8rem;color:var(--gold-soft);" data-i18n="brandSub">Cao Hùng, Đài Loan • Chuẩn 5 Sao & Hướng Tới Michelin • 5 Ngôn Ngữ</div>
+          <div class="addr-line">📍 Kaohsiung, Taiwan (Gần Ga Formosa Blvd / Khu 六合商圈)</div>
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -148,8 +171,27 @@
       </section>
 
       <section class="card">
+        <h2 id="galleryHeading">✨ Không Gian Tiệc & Ẩm Thực Thực Tế (Tự Động Chuyển Động)</h2>
+        <div class="gallery-stage" id="galleryStage"></div>
+        <div class="gallery-dots" id="galleryDots"></div>
+      </section>
+
+      <section class="card">
         <h2 data-i18n="calHeading">1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng & Ca Gấp)</h2>
-        <div class="cal-picker-grid" id="calendarGrid"></div>
+        <div class="cal-book">
+          <div class="cal-book-hdr">
+            <div class="cal-month-title" id="calMonthTitle">Tháng 12 / 2026 & Tháng 01 / 2027</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn" onclick="shiftCalMonth(-1)">◀ Tháng trước</button>
+              <button type="button" class="btn" onclick="shiftCalMonth(1)">Tháng sau ▶</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+          </div>
+          <div class="cal-book-grid" id="calendarGrid"></div>
+        </div>
+        <div class="cal-picker-grid hidden"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;" id="slotPills"></div>
         <div id="conflictBanner" class="ok-banner"></div>
 
@@ -283,6 +325,16 @@
           <div><label data-i18n="lblPin">Mã PIN Console (6 số)</label><input id="cfgPin" value="030288" /></div>
           <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="saveConfig()" data-i18n="btnSaveCfg">Lưu Cấu Hình</button></div>
         </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);">
+          <strong style="color:var(--plum);">🖼️ Quản Lý Ảnh Tiệc Tự Động Chuyển Động (Admin Upload)</strong>
+          <div class="form-grid" style="margin-top:10px;">
+            <div><label>Tiêu đề ảnh</label><input id="photoTitle" placeholder="VD: Tiệc đoàn 40 khách - Set 350 TWD" /></div>
+            <div><label>Link ảnh (URL)</label><input id="photoUrl" placeholder="https://..." /></div>
+            <div><label>Hoặc chọn file ảnh từ máy</label><input id="photoFile" type="file" accept="image/*" onchange="handlePhotoFile(event)" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="addGalleryPhoto()">+ Thêm vào Slideshow</button></div>
+          </div>
+          <div id="adminPhotoList" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
       </section>
 
       <section class="card">
@@ -348,7 +400,7 @@
   <text x="142" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" font-weight="700" fill="#8C3B2B">Viet Village</text>
   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text>
 </svg></div>
-      <div>越村 Viet Village • Hotline TW: <b id="ftrPhone">+886.970390277</b> • Zalo: <b id="ftrZalo">+8860970390277</b> • LINE: <b id="ftrLine">@vietvillage_kh</b></div>
+      <div>📍 Kaohsiung, Taiwan • 越村 Viet Village • Hotline TW: <b id="ftrPhone">+886.970390277</b> • Zalo: <b id="ftrZalo">+8860970390277</b> • LINE: <b id="ftrLine">@vietvillage_kh</b></div>
     </footer>
   </div>
 
@@ -628,12 +680,93 @@
       document.getElementById("whyGrid").innerHTML = d.reasons.map(([t, s]) => `<div class="kpi-card"><strong>${t}</strong><div class="lbl">${s}</div></div>`).join("");
       renderCalendar(); renderTourList(); renderFaq();
     }
+
+    const GALLERY_KEY = "vv_v15_gallery";
+    const DEFAULT_GALLERY = [
+      { title: "Set Banquet 越村 Viet Village • Phở & Hải Sản Cao Hùng", caption: "Nước dùng ninh chậm 18 giờ, phục vụ chuẩn xác cho đoàn 10–50+ khách.", bg: "linear-gradient(135deg,#3A1625 0%,#6D2E46 55%,#B8743A 100%)" },
+      { title: "Không Gian Tiệc Đoàn & Giờ Xe EXPRESS 18:20", caption: "Bố trí bàn linh hoạt, lên món đồng bộ trước lịch diễn & xe rời quán.", bg: "linear-gradient(135deg,#2B1620 0%,#8C3B2B 60%,#D8A776 100%)" },
+      { title: "Tiêu Chuẩn Tiếp Đón 5 Sao • Hướng Tới Michelin", caption: "Đội ngũ 5 ngôn ngữ (VI · 繁中 · EN · JA · KO), đối soát minh bạch 30% / 70%.", bg: "linear-gradient(135deg,#1E293B 0%,#6D2E46 65%,#D8A776 100%)" }
+    ];
+    let galleryPhotos = JSON.parse(localStorage.getItem(GALLERY_KEY) || "null") || DEFAULT_GALLERY.slice();
+    let slideIdx = 0, pendingDataUrl = "";
+
+    function renderGallery() {
+      const stage = document.getElementById("galleryStage");
+      const dots = document.getElementById("galleryDots");
+      if (!stage || !dots) return;
+      stage.innerHTML = galleryPhotos.map((p, i) => {
+        const style = p.src
+          ? `background-image:linear-gradient(180deg,rgba(20,8,14,0.12),rgba(20,8,14,0.72)),url('${p.src}');`
+          : `background:${p.bg || "linear-gradient(135deg,#3A1625,#6D2E46)"};`;
+        return `<div class="gallery-slide ${i === slideIdx ? "active" : ""}" style="${style}">
+          <div class="gallery-caption"><b>${p.title}</b><div style="font-size:0.82rem;opacity:0.92;margin-top:3px;">${p.caption || "越村 Viet Village • Kaohsiung"}</div></div>
+        </div>`;
+      }).join("");
+      dots.innerHTML = galleryPhotos.map((_, i) => `<button type="button" class="gallery-dot ${i === slideIdx ? "active" : ""}" onclick="slideIdx=${i};renderGallery();"></button>`).join("");
+      renderAdminPhotos();
+    }
+    setInterval(() => {
+      if (galleryPhotos.length > 1) { slideIdx = (slideIdx + 1) % galleryPhotos.length; renderGallery(); }
+    }, 4500);
+
+    function handlePhotoFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { pendingDataUrl = String(r.result || ""); };
+      r.readAsDataURL(f);
+    }
+    function addGalleryPhoto() {
+      const title = (document.getElementById("photoTitle")?.value || "").trim() || "Ảnh tiệc 越村 Viet Village";
+      const url = (document.getElementById("photoUrl")?.value || "").trim();
+      const src = url || pendingDataUrl;
+      if (!src) { alert("Vui lòng nhập Link ảnh (URL) hoặc chọn file ảnh."); return; }
+      galleryPhotos.unshift({ title, caption: "Cập nhật bởi Admin • Tự động chuyển động", src });
+      localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryPhotos.slice(0, 12)));
+      slideIdx = 0; pendingDataUrl = "";
+      document.getElementById("photoTitle").value = "";
+      document.getElementById("photoUrl").value = "";
+      document.getElementById("photoFile").value = "";
+      logAudit("GALLERY", `Thêm ảnh slideshow: ${title}`);
+      renderGallery();
+    }
+    function removeGalleryPhoto(i) {
+      if (galleryPhotos.length <= 1) return;
+      galleryPhotos.splice(i, 1);
+      localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryPhotos));
+      slideIdx = 0;
+      renderGallery();
+    }
+    function renderAdminPhotos() {
+      const box = document.getElementById("adminPhotoList");
+      if (!box) return;
+      box.innerHTML = galleryPhotos.map((p, i) => `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--petal);border:1px solid var(--line);font-size:0.78rem;"><b>${p.title}</b> <button type="button" onclick="removeGalleryPhoto(${i})" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:800;">×</button></span>`).join("");
+    }
+
+    let calYear = 2026, calMonth = 11; // 0-indexed: 11 = Dec 2026
+    function shiftCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      renderCalendar();
+    }
+
     function renderCalendar() {
       const d = I18N[lang] || I18N.vi;
-      document.getElementById("calendarGrid").innerHTML = CAL_DATES.map(dt => {
-        const cnt = tours.filter(x => x.date === dt && x.status !== "Đã hủy").length;
-        return `<button type="button" class="cal-day ${dt===selDate?"selected":""} ${cnt?"has-tour":""}" onclick="selDate='${dt}';renderCalendar();"><b>${dt.slice(5)}</b><div style="font-size:0.74rem;color:var(--muted);">${cnt ? cnt + " đoàn" : "Trống"}</div></button>`;
-      }).join("");
+      const titleEl = document.getElementById("calMonthTitle");
+      if (titleEl) titleEl.textContent = `Tháng ${String(calMonth+1).padStart(2,"0")} / ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const cells = [];
+      for (let i = 0; i < startOffset; i++) cells.push(`<div class="cal-cell muted"></div>`);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const cnt = tours.filter(x => x.date === iso && x.status !== "Đã hủy").length;
+        const cls = ["cal-cell", iso === selDate ? "selected" : "", cnt ? "has-tour" : ""].filter(Boolean).join(" ");
+        cells.push(`<button type="button" class="${cls}" onclick="selDate='${iso}';renderCalendar();refreshPay();"><span class="cal-num">${day}</span><span class="cal-tag">${cnt ? cnt + " đoàn" : "Trống"}</span></button>`);
+      }
+      document.getElementById("calendarGrid").innerHTML = cells.join("");
       document.getElementById("slotPills").innerHTML = SLOTS.map(s => `<button type="button" class="pill-btn ${s===selSlot?"active":""}" onclick="selSlot='${s}';renderCalendar();">${s}</button>`).join("");
       const conflicts = tours.filter(x => x.date === selDate && x.status !== "Đã hủy" && (x.meal || "").includes(selSlot.split(" ")[0]));
       const b = document.getElementById("conflictBanner");
@@ -902,6 +1035,7 @@
     applyLang("vi");
     refreshPay();
     document.getElementById("autoNotePreview").textContent = buildQuoteText(lastOrder);
+    renderGallery();
     renderAdmin();
     drawPie();
   </script>
