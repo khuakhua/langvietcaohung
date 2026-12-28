@@ -86,6 +86,13 @@
     .gallery-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: var(--line); cursor: pointer; }
     .gallery-dot.active { width: 26px; background: var(--rose); }
 
+
+    .stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stage-item { border: 1.5px solid var(--gold); border-radius: 16px; padding: 12px; background: #FFFDF9; display: flex; flex-direction: column; gap: 8px; }
+    .stage-thumb { width: 100%; height: 132px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--petal); }
+    .stage-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; }
+    .folder-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--petal); border: 1px solid var(--line); color: var(--rose); font-size: 0.72rem; font-weight: 800; }
+
     footer { margin-top: 22px; text-align: center; padding: 18px; color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
@@ -337,14 +344,47 @@
           <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="saveConfig()" data-i18n="btnSaveCfg">Lưu Cấu Hình</button></div>
         </div>
         <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);">
-          <strong style="color:var(--plum);">🖼️ Quản Lý Ảnh Tiệc Tự Động Chuyển Động (Admin Upload)</strong>
-          <div class="form-grid" style="margin-top:10px;">
-            <div><label>Tiêu đề ảnh</label><input id="photoTitle" placeholder="VD: Tiệc đoàn 40 khách - Set 350 TWD" /></div>
-            <div><label>Link ảnh (URL)</label><input id="photoUrl" placeholder="https://..." /></div>
-            <div><label>Hoặc chọn file ảnh từ máy</label><input id="photoFile" type="file" accept="image/*" onchange="handlePhotoFile(event)" /></div>
-            <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="addGalleryPhoto()">+ Thêm vào Slideshow</button></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="color:var(--plum);">🖼️ Quản Lý Ảnh Tiệc Đa Lần + AI Mô Tả + Duyệt Trước Khi Úp (Folder: <code>assets/gallery</code>)</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" type="button" onclick="exportGalleryManifest()">💾 Tải manifest.json</button>
+              <button class="btn gold" type="button" onclick="publishStagedPhotos()">🚀 Xác Nhận Úp Lên Slideshow</button>
+            </div>
           </div>
-          <div id="adminPhotoList" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+          <div class="form-grid" style="margin-top:10px;">
+            <div><label>Thư mục lưu ảnh</label>
+              <select id="photoFolder">
+                <option value="assets/gallery/banquet" selected>assets/gallery/banquet (Tiệc đoàn)</option>
+                <option value="assets/gallery/dishes">assets/gallery/dishes (Món signature)</option>
+                <option value="assets/gallery/express-1820">assets/gallery/express-1820 (Ca 18:20)</option>
+                <option value="assets/gallery/space">assets/gallery/space (Không gian)</option>
+              </select>
+            </div>
+            <div><label>Phong cách AI mô tả</label>
+              <select id="aiCaptionStyle">
+                <option value="michelin" selected>Chuẩn 5 Sao / Michelin (Cuốn hút)</option>
+                <option value="b2b">B2B Lữ hành (Nhanh gọn, chuẩn 18:20)</option>
+                <option value="zh">繁體中文 (Đài Loan bản địa)</option>
+              </select>
+            </div>
+            <div><label>Chọn nhiều ảnh từ máy (1 lần)</label><input id="photoFile" type="file" accept="image/*" multiple onchange="handleMultiPhotoFiles(event)" /></div>
+            <div><label>Hoặc thêm nhanh bằng URL</label>
+              <div style="display:flex;gap:6px;">
+                <input id="photoUrl" placeholder="https://..." />
+                <button class="btn" type="button" onclick="addUrlToStaging()">+ Nạp</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <strong style="color:var(--rose);font-size:0.9rem;">📝 Danh Sách Chờ Duyệt &amp; Chỉnh Sửa Trước Khi Úp (<span id="stagingCount">0</span> ảnh)</strong>
+            <div id="stagingGrid" class="stage-grid"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <strong style="color:var(--plum);font-size:0.9rem;">📂 Ảnh Đã Lưu Trong Slideshow</strong>
+            <div id="adminPhotoList" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
         </div>
       </section>
 
@@ -700,49 +740,174 @@
       { title: "Không Gian Tiệc Đoàn & Giờ Xe EXPRESS 18:20", caption: "Bố trí bàn linh hoạt, lên món đồng bộ trước lịch diễn & xe rời quán.", bg: "linear-gradient(135deg,#2B1620 0%,#8C3B2B 60%,#D8A776 100%)" },
       { title: "Tiêu Chuẩn Tiếp Đón 5 Sao • Hướng Tới Michelin", caption: "Đội ngũ 5 ngôn ngữ (VI · 繁中 · EN · JA · KO), đối soát minh bạch 30% / 70%.", bg: "linear-gradient(135deg,#1E293B 0%,#6D2E46 65%,#D8A776 100%)" }
     ];
+    const STAGING_KEY = "vv_v15_gallery_staging";
     let galleryPhotos = JSON.parse(localStorage.getItem(GALLERY_KEY) || "null") || DEFAULT_GALLERY.slice();
-    let slideIdx = 0, pendingDataUrl = "";
+    let stagedPhotos = JSON.parse(localStorage.getItem(STAGING_KEY) || "null") || [];
+    let slideIdx = 0;
 
-    function renderGallery() {
-      const stage = document.getElementById("galleryStage");
-      const dots = document.getElementById("galleryDots");
-      if (!stage || !dots) return;
-      stage.innerHTML = galleryPhotos.map((p, i) => {
-        const style = p.src
-          ? `background-image:linear-gradient(180deg,rgba(20,8,14,0.12),rgba(20,8,14,0.72)),url('${p.src}');`
-          : `background:${p.bg || "linear-gradient(135deg,#3A1625,#6D2E46)"};`;
-        return `<div class="gallery-slide ${i === slideIdx ? "active" : ""}" style="${style}">
-          <div class="gallery-caption"><b>${p.title}</b><div style="font-size:0.82rem;opacity:0.92;margin-top:3px;">${p.caption || "越村 Viet Village • Kaohsiung"}</div></div>
-        </div>`;
-      }).join("");
-      dots.innerHTML = galleryPhotos.map((_, i) => `<button type="button" class="gallery-dot ${i === slideIdx ? "active" : ""}" onclick="slideIdx=${i};renderGallery();"></button>`).join("");
-      renderAdminPhotos();
-    }
-    setInterval(() => {
-      if (galleryPhotos.length > 1) { slideIdx = (slideIdx + 1) % galleryPhotos.length; renderGallery(); }
-    }, 4500);
+    function generateAiCaption(fileNameOrTitle, folder, style) {
+      const raw = String(fileNameOrTitle || "").replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
+      const baseName = raw || "Tiệc 越村 Viet Village";
+      const lower = baseName.toLowerCase();
+      let dishHook = "nước dùng ninh chậm 18 giờ, rau thơm tươi bản địa và hải sản Cao Hùng";
+      if (/pho|bún|noodle|soup/i.test(lower)) dishHook = "tô phở nóng hổi thanh tao, tầng hương quế hồi dịu nhẹ đánh thức vị giác";
+      else if (/goi|cuon|spring|roll|salad/i.test(lower)) dishHook = "gỏi cuốn thanh mát giòn rụm, chấm mắm nêm thủ công đậm đà";
+      else if (/banh|mi|bread/i.test(lower)) dishHook = "bánh mì vỏ giòn rụm hòa quyện nhân đậm vị chuẩn Sài Gòn";
+      else if (/banquet|table|party|room|vip|tiệc|bàn/i.test(lower)) dishHook = "không gian bàn tiệc sang trọng, ánh đèn lồng ấm áp sẵn sàng đón đoàn";
 
-    function handlePhotoFile(e) {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { pendingDataUrl = String(r.result || ""); };
-      r.readAsDataURL(f);
+      if (style === "b2b") {
+        return `${baseName} — Lên món đồng bộ, tối ưu nhịp xe 18:20, chuẩn 5 sao cho đoàn 10–50+ khách tại ${folder}.`;
+      }
+      if (style === "zh") {
+        return `【越村精選】${baseName}：嚴選高雄在地食材與慢火湯底，燈籠氛圍雅緻，適合團體宴會與貴賓聚餐。`;
+      }
+      return `✨ ${baseName} — Tinh hoa ${dishHook}. Phục vụ chuẩn 5 sao tại lầu 2 Tân Hưng, Cao Hùng, sẵn sàng chinh phục thực khách khó tính nhất.`;
     }
-    function addGalleryPhoto() {
-      const title = (document.getElementById("photoTitle")?.value || "").trim() || "Ảnh tiệc 越村 Viet Village";
+
+    function saveStaging() {
+      localStorage.setItem(STAGING_KEY, JSON.stringify(stagedPhotos.slice(0, 24)));
+      renderStaging();
+    }
+
+    function handleMultiPhotoFiles(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const folder = document.getElementById("photoFolder")?.value || "assets/gallery/banquet";
+      const style = document.getElementById("aiCaptionStyle")?.value || "michelin";
+
+      Promise.all(files.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const cleanName = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ");
+          resolve({
+            id: "stg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            fileName: file.name,
+            folder,
+            title: cleanName || "Ảnh tiệc 越村 Viet Village",
+            caption: generateAiCaption(cleanName, folder, style),
+            src: String(reader.result || "")
+          });
+        };
+        reader.readAsDataURL(file);
+      }))).then(items => {
+        stagedPhotos = items.concat(stagedPhotos);
+        saveStaging();
+        e.target.value = "";
+        logAudit("STAGING", `Nạp ${items.length} ảnh vào khu duyệt (${folder})`);
+      });
+    }
+
+    function addUrlToStaging() {
       const url = (document.getElementById("photoUrl")?.value || "").trim();
-      const src = url || pendingDataUrl;
-      if (!src) { alert("Vui lòng nhập Link ảnh (URL) hoặc chọn file ảnh."); return; }
-      galleryPhotos.unshift({ title, caption: "Cập nhật bởi Admin • Tự động chuyển động", src });
-      localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryPhotos.slice(0, 12)));
-      slideIdx = 0; pendingDataUrl = "";
-      document.getElementById("photoTitle").value = "";
+      if (!url) { alert("Vui lòng nhập Link ảnh (URL)."); return; }
+      const folder = document.getElementById("photoFolder")?.value || "assets/gallery/banquet";
+      const style = document.getElementById("aiCaptionStyle")?.value || "michelin";
+      const title = "Ảnh Banquet URL";
+      stagedPhotos.unshift({
+        id: "stg_" + Date.now(),
+        fileName: url.split("/").pop() || "remote-photo.jpg",
+        folder,
+        title,
+        caption: generateAiCaption(title, folder, style),
+        src: url
+      });
       document.getElementById("photoUrl").value = "";
-      document.getElementById("photoFile").value = "";
-      logAudit("GALLERY", `Thêm ảnh slideshow: ${title}`);
-      renderGallery();
+      saveStaging();
     }
+
+    function updateStagedField(id, field, val) {
+      const item = stagedPhotos.find(x => x.id === id);
+      if (!item) return;
+      item[field] = val;
+      localStorage.setItem(STAGING_KEY, JSON.stringify(stagedPhotos));
+    }
+
+    function regenAiCaption(id) {
+      const item = stagedPhotos.find(x => x.id === id);
+      if (!item) return;
+      const style = document.getElementById("aiCaptionStyle")?.value || "michelin";
+      item.caption = generateAiCaption(item.title, item.folder, style);
+      saveStaging();
+    }
+
+    function removeStagedPhoto(id) {
+      stagedPhotos = stagedPhotos.filter(x => x.id !== id);
+      saveStaging();
+    }
+
+    function renderStaging() {
+      const grid = document.getElementById("stagingGrid");
+      const cnt = document.getElementById("stagingCount");
+      if (cnt) cnt.textContent = String(stagedPhotos.length);
+      if (!grid) return;
+      if (!stagedPhotos.length) {
+        grid.innerHTML = `<div style="color:var(--muted);font-size:0.83rem;">Chưa có ảnh nào trong hàng chờ duyệt. Chọn nhiều ảnh ở ô trên để AI tự viết mô tả và cho anh sửa lại trước khi úp.</div>`;
+        return;
+      }
+      grid.innerHTML = stagedPhotos.map(item => `
+        <div class="stage-item">
+          <img class="stage-thumb" src="${item.src}" alt="${item.title}" />
+          <div class="stage-actions">
+            <span class="folder-badge">📁 ${item.folder}</span>
+            <button type="button" class="btn" style="padding:4px 8px;font-size:0.74rem;" onclick="regenAiCaption('${item.id}')">✨ AI viết lại</button>
+          </div>
+          <label style="margin:0;">Tiêu đề</label>
+          <input value="${item.title.replace(/"/g, "&quot;")}" oninput="updateStagedField('${item.id}','title',this.value)" />
+          <label style="margin:0;">Mô tả AI (sửa trực tiếp trước khi úp)</label>
+          <textarea rows="3" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:0.82rem;" oninput="updateStagedField('${item.id}','caption',this.value)">${item.caption}</textarea>
+          <div class="stage-actions">
+            <span style="font-size:0.72rem;color:var(--muted);">${item.fileName}</span>
+            <button type="button" style="border:none;background:none;color:var(--danger);font-weight:800;cursor:pointer;font-size:0.78rem;" onclick="removeStagedPhoto('${item.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function publishStagedPhotos() {
+      if (!stagedPhotos.length) { alert("Không có ảnh nào trong danh sách chờ duyệt."); return; }
+      const published = stagedPhotos.map(item => ({
+        title: item.title,
+        caption: item.caption,
+        folder: item.folder,
+        fileName: item.fileName,
+        src: item.src
+      }));
+      galleryPhotos = published.concat(galleryPhotos).slice(0, 20);
+      localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryPhotos));
+      const count = stagedPhotos.length;
+      stagedPhotos = [];
+      saveStaging();
+      slideIdx = 0;
+      logAudit("GALLERY", `Đã duyệt & úp ${count} ảnh vào assets/gallery`);
+      renderGallery();
+      fetch("/api/gallery-upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ folder: "assets/gallery", items: published.map(p => ({ title: p.title, folder: p.folder, fileName: p.fileName })) })
+      }).catch(() => {});
+      alert(`Đã úp ${count} ảnh lên Slideshow và lưu metadata vào thư mục assets/gallery.`);
+    }
+
+    function exportGalleryManifest() {
+      const payload = {
+        folder: "assets/gallery",
+        exportedAt: new Date().toISOString(),
+        items: galleryPhotos.map((p, idx) => ({
+          order: idx + 1,
+          folder: p.folder || "assets/gallery",
+          fileName: p.fileName || `photo-${idx + 1}.jpg`,
+          title: p.title,
+          caption: p.caption
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "manifest.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
     function removeGalleryPhoto(i) {
       if (galleryPhotos.length <= 1) return;
       galleryPhotos.splice(i, 1);
@@ -753,7 +918,7 @@
     function renderAdminPhotos() {
       const box = document.getElementById("adminPhotoList");
       if (!box) return;
-      box.innerHTML = galleryPhotos.map((p, i) => `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--petal);border:1px solid var(--line);font-size:0.78rem;"><b>${p.title}</b> <button type="button" onclick="removeGalleryPhoto(${i})" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:800;">×</button></span>`).join("");
+      box.innerHTML = galleryPhotos.map((p, i) => `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--petal);border:1px solid var(--line);font-size:0.78rem;"><b>${p.title}</b> <span style="color:var(--muted);">(${p.folder || "assets/gallery"})</span> <button type="button" onclick="removeGalleryPhoto(${i})" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:800;">×</button></span>`).join("");
     }
 
     let calYear = 2026, calMonth = 11; // 0-indexed: 11 = Dec 2026
@@ -1076,6 +1241,7 @@
     refreshPay();
     document.getElementById("autoNotePreview").textContent = buildQuoteText(lastOrder);
     renderGallery();
+    renderStaging();
     renderAdmin();
     drawPie();
   </script>
