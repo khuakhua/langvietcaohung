@@ -1,12 +1,11 @@
 {
   "project": "Viet Village Kaohsiung",
-  "version": "3.0",
+  "version": "12.0-top1",
   "updatedAt": "2026-12-28",
   "highlights": [
-    "Bo sung Thu vien anh mon an & tiec tu dong trinh chieu (Auto Slideshow + Lightbox)",
-    "Tich hop muc Up anh truc tiep trong Admin (chon file tu dien thoai/may tinh hoac dan link anh, tu nen nhe)",
-    "Giu nguyen ban do iframe Google Maps + link chi duong chinh & du phong",
-    "Lich chon ngay/ca truc quan, thanh toan tu dong 30%, tao ma thong bao LINE & Telegram",
-    "Logo hoa sen/non la tinh te + bang mau nu chu champagne/rose/plum"
+    "Chuyen doi 5 ngon ngu (VI/繁中/EN/JA/KO) cho toan bo trang",
+    "Gan Hotline Taiwan +886.970390277, Zalo +8860970390277 va LINE",
+    "Them 9 ly do thuyet phuc khach + 4 goc nhin da chieu (HDV, Bep, MICE, VIP)",
+    "Them doi tac dien hinh Taiwan & Vietnam kem logo SVG + FAQ SEO"
   ]
 }
