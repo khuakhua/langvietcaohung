@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="越村 Viet Village 高雄越南料理與團體宴會餐廳 — 18 團固定檔期、互動日曆、撞期提醒、台越雙支付、5 國語言全站翻譯、CSKH 智能客服與財務圓餅圖。" />
+  <meta name="description" content="越村 Viet Village 高雄越南料理與團體宴會餐廳 — 5星級團體訂位體驗、5國語言全站翻譯、18團固定檔期、台越雙支付、Michelin級PDF確認單與管理後台稽核紀錄。" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <title>越村 Viet Village — Nhà hàng Việt Nam (Kaohsiung)</title>
+  <title>越村 Viet Village — Atelier Dining & Banquet (Kaohsiung)</title>
   <style>
     :root {
       --rose: #6D2E46; --plum: #3A1625; --gold: #D8A776; --gold-soft: #F3E2CC;
@@ -16,15 +16,15 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Plus Jakarta Sans", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif; background: radial-gradient(circle at top right, #FCEFF3 0%, var(--ivory) 42%, var(--petal) 100%); color: var(--ink); line-height: 1.58; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 18px; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: linear-gradient(120deg, var(--plum), var(--rose)); color: var(--ivory); padding: 14px 18px; border-radius: 22px; border: 1px solid rgba(216,167,118,0.55); }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: linear-gradient(120deg, var(--plum), var(--rose)); color: var(--ivory); padding: 14px 18px; border-radius: 22px; border: 1px solid rgba(216,167,118,0.55); box-shadow: 0 12px 32px rgba(58,22,37,0.16); }
     .brand { display: flex; align-items: center; gap: 14px; }
     .logo-frame { background: var(--ivory); border-radius: 16px; padding: 4px 8px; }
     .logo-frame svg { display: block; height: 62px; width: auto; }
-    .btn { border: 1px solid var(--gold); background: var(--ivory); color: var(--rose); padding: 8px 13px; border-radius: 12px; font-weight: 700; font-size: 0.83rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn { border: 1px solid var(--gold); background: var(--ivory); color: var(--rose); padding: 8px 13px; border-radius: 12px; font-weight: 700; font-size: 0.83rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform .15s; }
+    .btn:hover { transform: translateY(-1px); }
     .btn.gold { background: linear-gradient(135deg, #E8C094, var(--gold)); color: var(--plum); border: none; }
     .btn.line { background: var(--line-green); color: #fff; border: none; }
     .btn.zalo { background: var(--zalo); color: #fff; border: none; }
-    .btn.tele { background: var(--tele); color: #fff; border: none; }
     .btn.active { background: var(--plum); color: var(--ivory); border-color: var(--gold-soft); }
     .lang-select { background: var(--ivory); color: var(--plum); border: 1px solid var(--gold); border-radius: 12px; padding: 8px 12px; font-weight: 800; }
     .contact-strip { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 16px; padding: 11px 16px; }
@@ -32,29 +32,31 @@
     .hero h1 { margin: 0 0 10px; font-size: 1.62rem; color: var(--plum); }
     .map-box iframe { width: 100%; height: 268px; border: 1px solid var(--line); border-radius: 18px; }
     .card { margin-top: 18px; background: rgba(255,253,249,0.98); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 8px 24px rgba(109,46,70,0.05); }
-    .card h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--plum); }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .reason { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: linear-gradient(180deg, #FFFDF9, var(--petal)); }
-    .cal-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; }
+    .card h2 { margin: 0 0 14px; font-size: 1.18rem; color: var(--plum); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .kpi-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: linear-gradient(180deg, #FFFDF9, var(--petal)); }
+    .kpi-card .num { font-size: 1.35rem; font-weight: 800; color: var(--rose); }
+    .kpi-card .lbl { font-size: 0.78rem; color: var(--muted); }
+    .cal-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
     .cal-day { border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #fff; cursor: pointer; text-align: left; }
     .cal-day.selected { border-color: var(--rose); background: var(--petal); box-shadow: 0 0 0 2px rgba(109,46,70,0.2); }
     .cal-day.has-tour { border-color: #F59E0B; background: #FFFBEB; }
     .conflict-alert { margin-top: 12px; border: 1.5px solid var(--danger); background: #FEF2F2; color: #7F1D1D; border-radius: 16px; padding: 14px 16px; }
     .ok-banner { margin-top: 12px; border: 1.5px solid #86EFAC; background: #F0FDF4; color: #166534; border-radius: 16px; padding: 12px 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--plum); margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.9rem; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.9rem; }
     .pay-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .qr-card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: linear-gradient(180deg, #FFFDF9, var(--petal)); text-align: center; }
     .wallet-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
     .pill-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .badge-express { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: #FEE2E2; color: #991B1B; margin-left: 4px; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
-    table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 0.83rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 0.83rem; }
     th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; }
     th { background: var(--petal); color: var(--plum); font-weight: 800; }
-    .chat-box { max-height: 240px; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #FFFDF9; margin-bottom: 10px; }
+    .chat-box { max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #FFFDF9; margin-bottom: 10px; }
     .msg { padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 0.86rem; }
     .msg.user { background: var(--petal); text-align: right; }
     .msg.bot { background: #FFF8F0; border: 1px solid var(--line); }
@@ -62,7 +64,6 @@
     details.faq summary { font-weight: 800; color: var(--plum); cursor: pointer; }
     .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: center; }
     .hidden { display: none !important; }
-    .partner-card { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: #fff; display: flex; align-items: center; gap: 12px; }
     footer { margin-top: 22px; text-align: center; padding: 18px; color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
@@ -96,13 +97,13 @@
   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text>
 </svg></div>
         <div>
-          <div style="font-size:1.15rem;font-weight:800;" data-i18n="brandTitle">越村 Viet Village — Nhà hàng Việt Nam</div>
-          <div style="font-size:0.8rem;color:var(--gold-soft);" data-i18n="brandSub">Cao Hùng, Đài Loan • Tiệc Đoàn 10+ • 5 Ngôn Ngữ Toàn Trang</div>
+          <div style="font-size:1.15rem;font-weight:800;" data-i18n="brandTitle">越村 Viet Village — Atelier Dining & Banquet</div>
+          <div style="font-size:0.8rem;color:var(--gold-soft);" data-i18n="brandSub">Cao Hùng, Đài Loan • Chuẩn 5 Sao & Hướng Tới Michelin • 5 Ngôn Ngữ</div>
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button class="btn active" id="btnClient" onclick="switchView('client')" data-i18n="navBook">Đặt Tiệc</button>
-        <button class="btn" id="btnAdmin" onclick="requestAdminAccess()" data-i18n="navAdmin">🔒 Admin (PIN 030288)</button>
+        <button class="btn" id="btnAdmin" onclick="requestAdminAccess()" data-i18n="navAdmin">🔒 Console Quản Trị</button>
         <select class="lang-select" id="langSelect" onchange="applyLang(this.value)">
           <option value="vi">🇻🇳 Tiếng Việt</option>
           <option value="zh">🇹🇼 繁體中文</option>
@@ -115,26 +116,25 @@
 
     <div class="contact-strip">
       <div style="font-size:0.9rem;">
-        <strong style="color:var(--rose);" data-i18n="contactLbl">Liên hệ trực tiếp:</strong>
+        <strong style="color:var(--rose);" data-i18n="contactLbl">Concierge trực tiếp:</strong>
         <span style="margin-left:8px;">📞 Hotline TW: <b id="hdrPhone">+886.970390277</b></span>
         <span style="margin-left:12px;">💙 Zalo: <b id="hdrZalo">+8860970390277</b></span>
         <span style="margin-left:12px;">💬 LINE: <b id="hdrLine">@vietvillage_kh</b></span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <a class="btn gold" id="btnCall" href="tel:+886970390277">📞 Gọi ngay</a>
+        <a class="btn gold" id="btnCall" href="tel:+886970390277" data-i18n="callNow">📞 Gọi ngay</a>
         <a class="btn zalo" id="btnZalo" href="https://zalo.me/886970390277" target="_blank" rel="noopener">💙 Zalo</a>
         <a class="btn line" id="btnLine" href="https://line.me/ti/p/~@vietvillage_kh" target="_blank" rel="noopener">💬 LINE</a>
       </div>
     </div>
 
     <div id="clientView">
-      <!-- 1. Giới thiệu tiểu sử quán & Lý do nên chọn (thân thiện cho khách) -->
       <section class="hero">
         <div>
-          <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:var(--petal);border:1px solid var(--line);color:var(--rose);font-size:0.75rem;font-weight:800;" data-i18n="storyTag">TIỂU SỬ & ĐẲNG CẤP 越村 VIET VILLAGE</span>
-          <h1 data-i18n="heroTitle">Hương Vị Việt Tinh Tế Giữa Lòng Cao Hùng</h1>
+          <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:var(--petal);border:1px solid var(--line);color:var(--rose);font-size:0.75rem;font-weight:800;" data-i18n="storyTag">TIỂU SỬ & TRIẾT LÝ ẨM THỰC • 越村 VIET VILLAGE</span>
+          <h1 data-i18n="heroTitle">Tinh Hoa Ẩm Thực Việt Giữa Lòng Cao Hùng</h1>
           <p style="margin:0;color:var(--muted);" data-i18n="heroDesc">
-            Khởi nguồn từ tâm huyết gìn giữ ẩm thực truyền thống Việt Nam phục vụ cộng đồng và du khách quốc tế tại Đài Loan, 越村 Viet Village kết hợp chuẩn mực bếp đoàn nhanh gọn với phong cách tiếp đón ấm áp như nhà hàng gia đình cao cấp.
+            Kết hợp công thức nước dùng ninh chậm, rau thơm tươi bản địa và hải sản theo mùa tại Cao Hùng với nhịp phục vụ chuẩn xác cho đoàn 10–50+ khách và tiệc doanh nghiệp cao cấp.
           </p>
           <div class="grid-3" style="margin-top:14px;" id="whyGrid"></div>
         </div>
@@ -147,37 +147,36 @@
         </div>
       </section>
 
-      <!-- 2. Quyển lịch chọn ngày & ca + Thông tin + Danh sách đoàn 18/12/2026 - 05/01/2027 -->
       <section class="card">
-        <h2 data-i18n="calHeading">1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng Lịch)</h2>
+        <h2 data-i18n="calHeading">1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng & Ca Gấp)</h2>
         <div class="cal-picker-grid" id="calendarGrid"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;" id="slotPills"></div>
         <div id="conflictBanner" class="ok-banner"></div>
 
-        <h2 style="margin-top:20px;" data-i18n="formHeading">2. Điền Thông Tin Đặt Tiệc / Đoàn</h2>
+        <h2 style="margin-top:20px;" data-i18n="formHeading">2. Thông Tin Đặt Tiệc / Banquet Tasting</h2>
         <form id="bookingForm" class="form-grid" onsubmit="handleBooking(event)">
           <div><label data-i18n="lblCompany">Công ty / Tên đoàn *</label><input id="company" required placeholder="VD: Công ty Cát Khang (吉康)" /></div>
           <div><label data-i18n="lblGuide">HDV / Người liên hệ *</label><input id="guide" required placeholder="VD: Trần Thanh Xuân" /></div>
           <div><label data-i18n="lblPhone">SĐT / Zalo / LINE *</label><input id="phone" required placeholder="VD: +886.970390277" /></div>
           <div><label data-i18n="lblGuests">Số khách (tối thiểu 10) *</label><input id="guests" type="number" min="10" required value="30" oninput="refreshPay()" /></div>
           <div>
-            <label data-i18n="lblPrice">Mức suất ăn (TWD/khách)</label>
+            <label data-i18n="lblPrice">Thực đơn / Tasting Tier (TWD/khách)</label>
             <select id="priceMode" onchange="toggleCustom(); refreshPay()">
-              <option value="250" selected>250 TWD (Đoàn tiêu chuẩn)</option>
-              <option value="350">350 TWD (Tiệc liên hoan)</option>
-              <option value="500">500 TWD (VIP Gala)</option>
-              <option value="custom">Theo yêu cầu (Tự gõ tiền)</option>
+              <option value="250" selected>250 TWD (Tour Standard)</option>
+              <option value="350">350 TWD (Atelier Banquet)</option>
+              <option value="500">500 TWD (VIP Gala Tasting)</option>
+              <option value="custom" data-i18n="optCustom">Custom / Theo yêu cầu</option>
             </select>
           </div>
           <div id="customWrap" class="hidden"><label data-i18n="lblCustom">Nhập giá / khách (TWD)</label><input id="customPrice" type="number" min="100" step="10" value="400" oninput="refreshPay()" /></div>
-          <div style="grid-column:1/-1;"><label data-i18n="lblNote">Ghi chú giờ rời quán / Món chay / Yêu cầu riêng</label><input id="note" placeholder="VD: Ăn xong trước 18:20" /></div>
+          <div style="grid-column:1/-1;"><label data-i18n="lblNote">Ghi chú giờ rời quán (VD: 18:20) / Ăn chay / Dị ứng</label><input id="note" placeholder="VD: Rời quán trước 18:20, 2 khách ăn chay" /></div>
           <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-            <div id="calcSummary" style="font-weight:800;color:var(--rose);">Tổng: 7,500 TWD • Cọc 30%: 2,250 TWD</div>
-            <button class="btn gold" type="submit" data-i18n="btnSubmit">Chốt Giữ Chỗ & Tạo Mã Thanh Toán</button>
+            <div id="calcSummary" style="font-weight:800;color:var(--rose);">Tổng: 7,500 TWD • Cọc 30%: 2,250 TWD • Còn lại 70%: 5,250 TWD</div>
+            <button class="btn gold" type="submit" data-i18n="btnSubmit">Chốt Giữ Chỗ & Tạo Báo Giá</button>
           </div>
         </form>
 
-        <h2 style="margin-top:22px;" data-i18n="listHeading">3. Danh Sách Các Đoàn Đã Đi Lịch (18/12/2026 – 05/01/2027)</h2>
+        <h2 style="margin-top:22px;" data-i18n="listHeading">3. Lịch Đoàn Đã Xác Nhận (18/12/2026 – 05/01/2027)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -188,9 +187,8 @@
         </div>
       </section>
 
-      <!-- 3. Thanh toán Taiwan & Việt Nam + Tự động gửi ghi chú Tele / Zalo / LINE -->
       <section class="card">
-        <h2 data-i18n="payHeading">4. Thanh Toán Đa Kênh (🇹🇼 Taiwan & 🇻🇳 Việt Nam) + Gửi Ghi Chú Tự Động</h2>
+        <h2 data-i18n="payHeading">4. Thanh Toán Đa Kênh (🇹🇼 Taiwan & 🇻🇳 Việt Nam) + Phiếu Xác Nhận 5 Sao</h2>
         <div class="pay-layout">
           <div class="qr-card">
             <div class="wallet-pills" id="payTabs">
@@ -203,62 +201,110 @@
             </div>
             <canvas id="qrCanvas" width="190" height="190" style="border-radius:14px;border:2px solid var(--gold);background:#fff;"></canvas>
             <div id="payInfo" style="margin-top:8px;font-size:0.86rem;color:var(--muted);"></div>
+            <div id="vndRateNotice" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid #F59E0B;background:#FFFBEB;color:#78350F;font-size:0.83rem;text-align:left;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;">
-              <button class="btn gold" type="button" onclick="completePaymentAndNotify('Telegram')">✈️ Báo Tele</button>
-              <button class="btn zalo" type="button" onclick="completePaymentAndNotify('Zalo')">💙 Báo Zalo</button>
-              <button class="btn line" type="button" onclick="completePaymentAndNotify('LINE')">💬 Báo LINE</button>
+              <button class="btn gold" type="button" onclick="printQuotePdf(lastOrder)" data-i18n="btnPrintPdf">🖨 In Báo Giá / Phiếu Cọc (PDF)</button>
+              <button class="btn" type="button" onclick="copyQuoteText()" data-i18n="btnCopyQuote">📋 Sao chép báo giá</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;">
+              <button class="btn" type="button" onclick="completePaymentAndNotify('Telegram')" data-i18n="btnReportTele">✈️ Báo Tele</button>
+              <button class="btn zalo" type="button" onclick="completePaymentAndNotify('Zalo')" data-i18n="btnReportZalo">💙 Báo Zalo</button>
+              <button class="btn line" type="button" onclick="completePaymentAndNotify('LINE')" data-i18n="btnReportLine">💬 Báo LINE</button>
             </div>
             <div id="payStatusMsg" style="margin-top:8px;font-weight:700;color:var(--ok);font-size:0.85rem;"></div>
           </div>
           <div>
-            <strong data-i18n="notePreviewLbl">Ghi chú tự động gửi Admin sau thanh toán:</strong>
-            <pre id="autoNotePreview" style="margin-top:8px;background:var(--plum);color:var(--gold-soft);padding:14px;border-radius:14px;white-space:pre-wrap;font-size:0.82rem;">Chờ tạo đơn & xác nhận thanh toán...</pre>
+            <strong data-i18n="notePreviewLbl">Bản tin xác nhận tự động (30% cọc / 70% tại quán):</strong>
+            <pre id="autoNotePreview" style="margin-top:8px;background:var(--plum);color:var(--gold-soft);padding:14px;border-radius:14px;white-space:pre-wrap;font-size:0.82rem;">Chờ tạo đơn đặt tiệc...</pre>
           </div>
         </div>
       </section>
 
-      <!-- 4. Đối tác điển hình Đài Loan & Việt Nam -->
       <section class="card">
-        <h2 data-i18n="partnersHeading">5. Đối Tác Lữ Hành Điển Hình (Đài Loan & Việt Nam)</h2>
-        <div class="grid-3" id="partnersGrid"></div>
-      </section>
-
-      <!-- 5. CSKH Chatbot tự động + Lưu thẳng vào Câu hỏi thường gặp (FAQ) -->
-      <section class="card">
-        <h2 data-i18n="cskhHeading">6. Chăm Sóc Khách Hàng Online (Bot Tự Động Trả Lời & Lưu FAQ)</h2>
+        <h2 data-i18n="cskhHeading">5. Concierge CSKH Online (Bot Tự Động & FAQ)</h2>
         <div class="chat-box" id="chatBox"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="chatInput" placeholder="Hỏi giá đoàn, giờ ăn nhanh 18:20, ăn chay, thanh toán VN/TW..." style="flex:1;min-width:220px;" />
+          <input id="chatInput" placeholder="Hỏi giá đoàn, chính sách đổi sĩ số 24h/48h, ca 18:20, thanh toán..." style="flex:1;min-width:220px;" />
           <button class="btn gold" type="button" onclick="askBot()" data-i18n="btnAsk">Gửi & Lưu FAQ</button>
         </div>
-        <h3 style="margin:18px 0 10px;color:var(--plum);" data-i18n="faqHeading">Câu Hỏi Thường Gặp (Tự Động Cập Nhật)</h3>
+        <h3 style="margin:18px 0 10px;color:var(--plum);" data-i18n="faqHeading">Câu Hỏi Thường Gặp</h3>
         <div id="faqList"></div>
       </section>
     </div>
 
-    <!-- Admin View (PIN 030288): CSKH Data + Tài chính & Biểu đồ tròn (Pie) + In PDF Lịch/Thu Chi -->
+    <!-- Admin Operations Console (PIN 030288) -->
     <div id="adminView" class="hidden">
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="margin:0;">Quản Trị Admin (PIN 030288) — CSKH, Tài Chính & Lịch Tháng</h2>
+          <h2 style="margin:0;" data-i18n="adminTitle">Console Vận Hành 5 Sao — 越村 Viet Village (PIN 030288)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn gold" type="button" onclick="printMonthlyToursPdf()">🖨 In Lịch Đoàn Tháng (PDF)</button>
-            <button class="btn" type="button" onclick="printFinancePdf()">🖨 In Lịch Thu Chi (PDF)</button>
-            <button class="btn" type="button" onclick="lockAdmin()">🔓 Khóa lại</button>
+            <button class="btn gold" type="button" onclick="printMonthlyToursPdf()" data-i18n="btnPrintMonth">🖨 In Lịch Đoàn Tháng (PDF)</button>
+            <button class="btn" type="button" onclick="printFinancePdf()" data-i18n="btnPrintFin">🖨 In Báo Cáo Thu Chi (PDF)</button>
+            <button class="btn" type="button" onclick="lockAdmin()" data-i18n="btnLock">🔓 Khóa Console</button>
+          </div>
+        </div>
+        <div class="grid-3" id="adminKpis" style="margin-top:14px;"></div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+            <strong style="color:var(--plum);" id="lblGroupSummaryTitle">📊 Tổng hợp đoàn theo thời gian (loại trừ đơn hủy):</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <button type="button" class="pill-btn active" data-grp="day" onclick="setGroupMode('day', this)">Theo Ngày</button>
+              <button type="button" class="pill-btn" data-grp="hour" onclick="setGroupMode('hour', this)">Theo Giờ / Ca</button>
+              <button type="button" class="pill-btn" data-grp="month" onclick="setGroupMode('month', this)">Theo Tháng</button>
+              <button type="button" class="pill-btn" data-grp="year" onclick="setGroupMode('year', this)">Theo Năm</button>
+              <button type="button" class="pill-btn" data-grp="all" onclick="setGroupMode('all', this)">Tất cả</button>
+              <input type="text" id="groupFilterVal" placeholder="Lọc nhanh (VD: 2026-12)" oninput="renderGroupSummary()" style="width:170px;padding:6px 10px;font-size:0.8rem;" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thGrpKey">Nhóm thời gian</th>
+                  <th>Số đoàn</th>
+                  <th>Tổng khách</th>
+                  <th>Tổng dự kiến (TWD)</th>
+                  <th>Cọc 30% đã nhận (TWD)</th>
+                  <th>Dư 70% còn lại (TWD)</th>
+                </tr>
+              </thead>
+              <tbody id="groupSummaryBody"></tbody>
+            </table>
           </div>
         </div>
       </section>
 
       <section class="card">
-        <h2>Quản Lý Tài Chính Tháng & Biểu Đồ Tròn (Pie Chart)</h2>
+        <h2 data-i18n="adminCfgTitle">Cấu Hình Concierge & Bảo Mật</h2>
+        <div class="form-grid">
+          <div><label>Hotline Taiwan</label><input id="cfgPhone" value="+886.970390277" /></div>
+          <div><label>Zalo</label><input id="cfgZalo" value="+8860970390277" /></div>
+          <div><label>LINE ID / OA</label><input id="cfgLine" value="@vietvillage_kh" /></div>
+          <div><label data-i18n="lblPin">Mã PIN Console (6 số)</label><input id="cfgPin" value="030288" /></div>
+          <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="saveConfig()" data-i18n="btnSaveCfg">Lưu Cấu Hình</button></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="adminOrdersTitle">Quản Lý Đoàn & Trạng Thái Cọc (Đính kèm Phiếu In 5 Sao)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="thCode">Mã</th><th data-i18n="thSlot">Ngày / Ca</th><th data-i18n="thGroup">Đoàn / Khách</th><th data-i18n="thContact">Liên hệ</th><th data-i18n="thPax">Khách</th><th data-i18n="thBreakdown">Tổng / Cọc 30% / Dư 70%</th><th data-i18n="thStatus">Trạng thái</th><th data-i18n="thDoc">Chứng từ</th></tr></thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="adminFinTitle">Tài Chính Tháng & Biểu Đồ Tròn (Pie Chart)</h2>
         <div class="fin-grid">
-          <canvas id="pieCanvas" width="260" height="260" style="margin:0 auto;"></canvas>
+          <canvas id="pieCanvas" width="240" height="240" style="margin:0 auto;"></canvas>
           <div>
             <div class="form-grid">
-              <div><label>Doanh thu / Thu tháng (TWD)</label><input id="finIncome" type="number" value="94750" oninput="drawPie()" /></div>
-              <div><label>Chi phí thực phẩm & bếp (TWD)</label><input id="finFood" type="number" value="38000" oninput="drawPie()" /></div>
-              <div><label>Nhân sự & vận hành (TWD)</label><input id="finOps" type="number" value="21000" oninput="drawPie()" /></div>
-              <div><label>Marketing / Hoa hồng (TWD)</label><input id="finMkt" type="number" value="8500" oninput="drawPie()" /></div>
+              <div><label data-i18n="lblFinInc">Doanh thu / Thu tháng (TWD)</label><input id="finIncome" type="number" value="94750" oninput="drawPie()" /></div>
+              <div><label data-i18n="lblFinFood">Chi phí thực phẩm & bếp (TWD)</label><input id="finFood" type="number" value="38000" oninput="drawPie()" /></div>
+              <div><label data-i18n="lblFinOps">Nhân sự & vận hành (TWD)</label><input id="finOps" type="number" value="21000" oninput="drawPie()" /></div>
+              <div><label data-i18n="lblFinMkt">Marketing / Hoa hồng (TWD)</label><input id="finMkt" type="number" value="8500" oninput="drawPie()" /></div>
             </div>
             <div id="finSummary" style="margin-top:12px;font-weight:800;color:var(--rose);"></div>
           </div>
@@ -266,11 +312,11 @@
       </section>
 
       <section class="card">
-        <h2>Quản Lý Data Chăm Sóc Khách Hàng (CSKH)</h2>
+        <h2 data-i18n="adminAuditTitle">Nhật Ký Thay Đổi (Audit Log)</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Mã đơn</th><th>Công ty / Khách</th><th>HDV</th><th>SĐT / Zalo / LINE</th><th>Ngày / Ca</th><th>Trạng thái CSKH</th></tr></thead>
-            <tbody id="cskhBody"></tbody>
+            <thead><tr><th data-i18n="thTime">Thời gian</th><th data-i18n="thTarget">Mã / Đối tượng</th><th data-i18n="thAction">Hành động</th></tr></thead>
+            <tbody id="auditBody"></tbody>
           </table>
         </div>
       </section>
@@ -302,215 +348,329 @@
   <text x="142" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" font-weight="700" fill="#8C3B2B">Viet Village</text>
   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text>
 </svg></div>
-      <div>越村 Viet Village • Hotline TW: <b>+886.970390277</b> • Zalo: <b>+8860970390277</b> • LINE: <b>@vietvillage_kh</b></div>
+      <div>越村 Viet Village • Hotline TW: <b id="ftrPhone">+886.970390277</b> • Zalo: <b id="ftrZalo">+8860970390277</b> • LINE: <b id="ftrLine">@vietvillage_kh</b></div>
     </footer>
   </div>
 
   <script>
+    const LOGO_INLINE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="210" height="88" aria-label="Logo Viet Village - 越村">   <defs>     <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">       <stop offset="0%" stop-color="#F6D48B"/>       <stop offset="100%" stop-color="#C98A3A"/>     </linearGradient>     <linearGradient id="lotusGrad" x1="0" y1="0" x2="0" y2="1">       <stop offset="0%" stop-color="#F8A8C0"/>       <stop offset="100%" stop-color="#C2416C"/>     </linearGradient>   </defs>   <rect x="2" y="2" width="256" height="106" rx="20" fill="#FFFDF9" stroke="#D8A776" stroke-width="2.5"/>   <path d="M18 52 L54 16 L88 52 Q53 60 18 52 Z" fill="url(#hatGrad)" stroke="#7A4B16" stroke-width="1.5"/>   <path d="M36 34 L70 34 M27 43 L79 43" stroke="#9C6521" stroke-width="1" opacity="0.55"/>   <path d="M40 50 Q26 78 58 84 Q78 88 92 78" fill="none" stroke="#6D2E46" stroke-width="3.5" stroke-linecap="round"/>   <g transform="translate(215, 36)">     <path d="M0 -18 Q-10 -2 0 12 Q10 -2 0 -18 Z" fill="url(#lotusGrad)"/>     <path d="M-2 -12 Q-18 -6 -12 10 Q-4 4 -2 -12 Z" fill="url(#lotusGrad)" opacity="0.88"/>     <path d="M2 -12 Q18 -6 12 10 Q4 4 2 -12 Z" fill="url(#lotusGrad)" opacity="0.88"/>     <path d="M-16 14 Q0 22 16 14 Q0 10 -16 14 Z" fill="#4E8B57"/>   </g>   <text x="135" y="42" text-anchor="middle" font-family="serif" font-size="28" font-weight="800" fill="#6D2E46" letter-spacing="2">越村</text>   <text x="142" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" font-weight="700" fill="#8C3B2B">Viet Village</text>   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text> </svg>';
     const INITIAL_TOURS = [
-      { stt: 1, date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "Hoàng Thị Ánh (Hoàng Phụng)", phone: "0916-092-857", guests: 10, price: 250, total: 2500 },
-      { stt: 2, date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "A Long (阿龍)", phone: "-", guests: 30, price: 250, total: 7500 },
-      { stt: 3, date: "2026-12-20", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "(Chưa cung cấp)", phone: "-", guests: 13, price: 250, total: 3250 },
-      { stt: 4, date: "2026-12-21", meal: "Bữa trưa", company: "(Chưa cung cấp)", guide: "Chị Xuân", phone: "-", guests: 13, price: 250, total: 3250 },
-      { stt: 5, date: "2026-12-24", meal: "Bữa tối", company: "(Đoàn Bà Phương)", guide: "Chị Minh", phone: "-", guests: 15, price: 250, total: 3750 },
-      { stt: 6, date: "2026-12-27", meal: "Bữa trưa", company: "(Chưa cung cấp)", guide: "Chị Minh", phone: "-", guests: 27, price: 250, total: 6750 },
-      { stt: 7, date: "2026-12-27", meal: "Bữa tối (18:00)", company: "Công ty Tôn Duyệt (尊悅)", guide: "Trần Thanh Xuân", phone: "0973-710-390", guests: 0, price: 250, total: 0 },
-      { stt: 8, date: "2026-12-28", meal: "Bữa tối (17:00)", company: "Công ty Phi Hoành (飛宏)", guide: "Anna", phone: "-", guests: 33, price: 250, total: 8250 },
-      { stt: 9, date: "2026-12-28", meal: "Bữa tối (17:20-18:20)", company: "(Chưa cung cấp)", guide: "Vũ Hiếu (Võ Hiếu)", phone: "-", guests: 0, price: 250, total: 0 },
-      { stt: 10, date: "2026-12-28", meal: "Bữa tối", company: "Công ty Phi Hoành", guide: "Chị Huyên", phone: "-", guests: 30, price: 250, total: 7500 },
-      { stt: 11, date: "2026-12-29", meal: "Bữa trưa", company: "(Chưa cung cấp)", guide: "HDV Lam", phone: "0908-797-548", guests: 30, price: 250, total: 7500 },
-      { stt: 12, date: "2026-12-29", meal: "Bữa trưa (11:30)", company: "Công ty Phi Hồng (飛鴻)", guide: "Giang Mỹ Vân", phone: "0918-783-098", guests: 30, price: 250, total: 7500 },
-      { stt: 13, date: "2026-12-29", meal: "Bữa trưa", company: "Công ty Phi Hoành (飛宏)", guide: "Chị Huệ", phone: "-", guests: 25, price: 250, total: 6250 },
-      { stt: 14, date: "2026-12-29", meal: "Bữa tối (17:30)", company: "Công ty Phi Hoành (飛宏)", guide: "Lê Vũ Phi (黎宇菲)", phone: "0986-321-670", guests: 30, price: 250, total: 7500 },
-      { stt: 15, date: "2026-12-29", meal: "Bữa tối (18:30)", company: "Công ty Khả Lạc (可樂)", guide: "Nguyễn Kim Thoa", phone: "0955-277-059", guests: 32, price: 250, total: 8000 },
-      { stt: 16, date: "2026-12-30", meal: "Bữa trưa", company: "Công ty Phi Hoành (飛悅)", guide: "Nguyễn (HDV)", phone: "0903-576-118", guests: 25, price: 250, total: 6250 },
-      { stt: 17, date: "2026-12-31", meal: "12:00", company: "(Chưa cung cấp)", guide: "Dương Lệ Hồng", phone: "0939-952-003", guests: 30, price: 250, total: 7500 },
-      { stt: 18, date: "2027-01-05", meal: "Bữa tối (18:00)", company: "Công ty Khả Lạc (可樂)", guide: "Nguyễn (Chị Tú)", phone: "0905-857-331", guests: 32, price: 250, total: 8000 }
+      { code: "VV1901", date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "Hoàng Thị Ánh", phone: "0916-092-857", guests: 10, price: 250, status: "Đã cọc 30%" },
+      { code: "VV1902", date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "A Long (阿龍)", phone: "", guests: 30, price: 250, status: "Đã cọc 30%" },
+      { code: "VV2801", date: "2026-12-28", meal: "Tối sớm (17:00-18:20)", company: "Đoàn Vũ Hiếu (<18:20)", guide: "Vũ Hiếu", phone: "", guests: 28, price: 250, status: "Đã cọc 30%" },
+      { code: "VV2802", date: "2026-12-28", meal: "Bữa tối (17:00)", company: "Công ty Phi Hoành (飛宏)", guide: "Anna", phone: "", guests: 33, price: 250, status: "Chờ cọc 30%" },
+      { code: "VV2901", date: "2026-12-29", meal: "Trưa (11:30-13:30)", company: "Công ty Phi Hồng (飛鴻)", guide: "Giang Mỹ Vân", phone: "0918-783-098", guests: 30, price: 250, status: "Đã cọc 30%" },
+      { code: "VV2902", date: "2026-12-29", meal: "Tối chính (18:30)", company: "Công ty Khả Lạc (可樂)", guide: "Nguyễn Kim Thoa", phone: "0955-277-059", guests: 32, price: 250, status: "Chờ cọc 30%" },
+      { code: "VV3001", date: "2026-12-30", meal: "Bữa trưa", company: "Công ty Phi Hoành (飛悅)", guide: "Nguyễn (HDV)", phone: "0903-576-118", guests: 25, price: 250, status: "Đã cọc 30%" },
+      { code: "VV0501", date: "2027-01-05", meal: "Bữa tối (18:00)", company: "Công ty Khả Lạc (可樂)", guide: "Nguyễn (Chị Tú)", phone: "0905-857-331", guests: 32, price: 250, status: "Chờ cọc 30%" }
     ];
 
     const I18N = {
       vi: {
-        brandTitle: "越村 Viet Village — Nhà hàng Việt Nam", brandSub: "Cao Hùng, Đài Loan • Tiệc Đoàn 10+ • 5 Ngôn Ngữ Toàn Trang",
-        navBook: "Đặt Tiệc", navAdmin: "🔒 Admin (PIN 030288)", contactLbl: "Liên hệ trực tiếp:",
-        storyTag: "TIỂU SỬ & ĐẲNG CẤP 越村 VIET VILLAGE", heroTitle: "Hương Vị Việt Tinh Tế Giữa Lòng Cao Hùng",
-        heroDesc: "Khởi nguồn từ tâm huyết gìn giữ ẩm thực truyền thống Việt Nam phục vụ cộng đồng và du khách quốc tế tại Đài Loan, 越村 Viet Village kết hợp chuẩn mực bếp đoàn nhanh gọn với phong cách tiếp đón ấm áp như nhà hàng gia đình cao cấp.",
-        mapMain: "📍 Google Maps (Chính)", mapBackup: "Chỉ đường dự phòng",
-        calHeading: "1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng Lịch)",
-        formHeading: "2. Điền Thông Tin Đặt Tiệc / Đoàn", lblCompany: "Công ty / Tên đoàn *", lblGuide: "HDV / Người liên hệ *",
-        lblPhone: "SĐT / Zalo / LINE *", lblGuests: "Số khách (tối thiểu 10) *", lblPrice: "Mức suất ăn (TWD/khách)",
-        lblCustom: "Nhập giá / khách (TWD)", lblNote: "Ghi chú giờ rời quán / Món chay", btnSubmit: "Chốt Giữ Chỗ & Tạo Mã Thanh Toán",
-        listHeading: "3. Danh Sách Các Đoàn Đã Đi Lịch (18/12/2026 – 05/01/2027)",
-        thDate: "Ngày ăn", thMeal: "Bữa ăn", thCompany: "Công ty du lịch", thGuide: "HDV / Liên hệ", thPhone: "SĐT", thGuests: "Số khách", thTotal: "Thành tiền (TWD)",
-        payHeading: "4. Thanh Toán Đa Kênh (🇹🇼 Taiwan & 🇻🇳 Việt Nam) + Gửi Ghi Chú Tự Động",
-        notePreviewLbl: "Ghi chú tự động gửi Admin sau thanh toán:", partnersHeading: "5. Đối Tác Lữ Hành Điển Hình (Đài Loan & Việt Nam)",
-        cskhHeading: "6. Chăm Sóc Khách Hàng Online (Bot Tự Động Trả Lời & Lưu FAQ)", btnAsk: "Gửi & Lưu FAQ", faqHeading: "Câu Hỏi Thường Gặp (Tự Động Cập Nhật)",
-        conflictPrefix: "⚠️ Trùng lịch ngày/ca này! Xin hãy liên hệ với Admin (+886.970390277 / Zalo +8860970390277) để xác nhận lại trước khi thanh toán:",
-        okPrefix: "✅ Ngày/ca này chưa có đoàn trùng. Bạn có thể điền thông tin và thanh toán.",
-        reasons: [
-          ["⚡ Đúng Giờ Xe", "Tối ưu cho đoàn 10–50+ khách & mốc giờ gấp 18:20."],
-          ["💎 Giá Chuẩn & Custom", "250/350/500 TWD hoặc tự gõ giá theo yêu cầu."],
-          ["🌐 5 Ngôn Ngữ", "Đổi toàn bộ trang VI · 繁中 · EN · JA · KO."]
-        ]
+        brandTitle: "越村 Viet Village — Atelier Dining & Banquet",
+        brandSub: "Cao Hùng, Đài Loan • Chuẩn 5 Sao & Hướng Tới Michelin • 5 Ngôn Ngữ",
+        navBook: "Đặt Tiệc",
+        navAdmin: "🔒 Console Quản Trị",
+        contactLbl: "Concierge trực tiếp:",
+        callNow: "📞 Gọi ngay",
+        storyTag: "TIỂU SỬ & TRIẾT LÝ ẨM THỰC • 越村 VIET VILLAGE",
+        heroTitle: "Tinh Hoa Ẩm Thực Việt Giữa Lòng Cao Hùng",
+        heroDesc: "Kết hợp công thức nước dùng ninh chậm, rau thơm tươi bản địa và hải sản theo mùa tại Cao Hùng với nhịp phục vụ chuẩn xác cho đoàn 10–50+ khách.",
+        mapMain: "📍 Google Maps (Chính)",
+        mapBackup: "Chỉ đường dự phòng",
+        calHeading: "1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng & Ca Gấp)",
+        formHeading: "2. Thông Tin Đặt Tiệc / Banquet Tasting",
+        lblCompany: "Công ty / Tên đoàn *",
+        lblGuide: "HDV / Người liên hệ *",
+        lblPhone: "SĐT / Zalo / LINE *",
+        lblGuests: "Số khách (tối thiểu 10) *",
+        lblPrice: "Thực đơn / Tasting Tier (TWD/khách)",
+        optCustom: "Custom / Theo yêu cầu",
+        lblCustom: "Nhập giá / khách (TWD)",
+        lblNote: "Ghi chú giờ rời quán / Ăn chay / Dị ứng",
+        btnSubmit: "Chốt Giữ Chỗ & Tạo Báo Giá",
+        listHeading: "3. Lịch Đoàn Đã Xác Nhận (18/12/2026 – 05/01/2027)",
+        thDate: "Ngày ăn", thMeal: "Bữa ăn", thCompany: "Công ty du lịch", thGuide: "HDV / Liên hệ",
+        thPhone: "SĐT", thGuests: "Số khách", thTotal: "Thành tiền (TWD)",
+        payHeading: "4. Thanh Toán Đa Kênh (🇹🇼 Taiwan & 🇻🇳 Việt Nam) + Phiếu Xác Nhận 5 Sao",
+        btnPrintPdf: "🖨 In Báo Giá / Phiếu Cọc (PDF)",
+        btnCopyQuote: "📋 Sao chép báo giá",
+        btnReportTele: "✈️ Báo Tele",
+        btnReportZalo: "💙 Báo Zalo",
+        btnReportLine: "💬 Báo LINE",
+        notePreviewLbl: "Bản tin xác nhận tự động (30% cọc / 70% tại quán):",
+        cskhHeading: "5. Concierge CSKH Online (Bot Tự Động & FAQ)",
+        btnAsk: "Gửi & Lưu FAQ",
+        faqHeading: "Câu Hỏi Thường Gặp",
+        conflictPrefix: "⚠️ Trùng lịch ngày/ca này! Xin liên hệ Admin (+886.970390277 / Zalo +8860970390277) để xác nhận trước khi thanh toán:",
+        okPrefix: "✅ Ngày/ca này chưa có đoàn trùng. Có thể tiến hành giữ chỗ.",
+        calcFmt: "Tổng: {total} TWD • Cọc 30%: {dep} TWD • Còn lại 70%: {bal} TWD",
+        payInfoFmt: "Kênh: <b>{pay}</b> • Cọc 30%: <b>{dep} TWD</b> • Dư 70%: <b>{bal} TWD</b>",
+        adminTitle: "Console Vận Hành 5 Sao — 越村 Viet Village (PIN 030288)",
+        btnPrintMonth: "🖨 In Lịch Đoàn Tháng (PDF)",
+        btnPrintFin: "🖨 In Báo Cáo Thu Chi (PDF)",
+        btnLock: "🔓 Khóa Console",
+        adminCfgTitle: "Cấu Hình Concierge & Bảo Mật",
+        lblPin: "Mã PIN Console (6 số)",
+        btnSaveCfg: "Lưu Cấu Hình",
+        adminOrdersTitle: "Quản Lý Đoàn & Trạng Thái Cọc (Đính kèm Phiếu In 5 Sao)",
+        thCode: "Mã", thSlot: "Ngày / Ca", thGroup: "Đoàn / Khách", thContact: "Liên hệ",
+        thPax: "Khách", thBreakdown: "Tổng / Cọc 30% / Dư 70%", thStatus: "Trạng thái", thDoc: "Chứng từ",
+        adminFinTitle: "Tài Chính Tháng & Biểu Đồ Tròn (Pie Chart)",
+        lblFinInc: "Doanh thu / Thu tháng (TWD)", lblFinFood: "Chi phí thực phẩm & bếp (TWD)",
+        lblFinOps: "Nhân sự & vận hành (TWD)", lblFinMkt: "Marketing / Hoa hồng (TWD)",
+        adminAuditTitle: "Nhật Ký Thay Đổi (Audit Log)",
+        thTime: "Thời gian", thTarget: "Mã / Đối tượng", thAction: "Hành động",
+        updating: "Đang cập nhật",
+        reasons: [["⚡ Đúng Giờ Xe", "Ưu tiên ca gấp như 18:20."], ["💎 Báo Giá Minh Bạch", "30% cọc giữ bàn, 70% tại quán."], ["🌐 5 Ngôn Ngữ", "Đổi toàn bộ trang VI · 繁中 · EN · JA · KO."]]
       },
       zh: {
-        brandTitle: "越村 Viet Village — 高雄越南料理與宴會", brandSub: "台灣高雄 • 10人以上團體餐敘 • 全站五國語言",
-        navBook: "線上訂位", navAdmin: "🔒 管理後台 (PIN 030288)", contactLbl: "直接聯繫：",
-        storyTag: "越村 VIET VILLAGE 品牌故事與尊榮體驗", heroTitle: "高雄核心地段的道地越南宴會美學",
-        heroDesc: "越村 Viet Village 傳承越南家常與宴席精髓，結合高效率出餐動線與細膩款待服務，是高雄旅遊團、企業餐敘與家庭聚餐的首選。",
-        mapMain: "📍 Google 地圖（主路線）", mapBackup: "備用導航路線",
-        calHeading: "1. 宴會日期與餐期日曆（自動撞期提醒）",
-        formHeading: "2. 填寫訂位與團體資料", lblCompany: "旅行社 / 團體名稱 *", lblGuide: "領隊 / 聯絡人 *",
-        lblPhone: "電話 / Zalo / LINE *", lblGuests: "人數（最少 10 人）*", lblPrice: "餐標（TWD/人）",
-        lblCustom: "自訂餐標（TWD/人）", lblNote: "離場時間 / 素食 / 特殊需求", btnSubmit: "保留時段並產生付款碼",
-        listHeading: "3. 已排定團體檔期總表（2026/12/18 – 2027/01/05）",
-        thDate: "日期", thMeal: "餐期", thCompany: "旅行社", thGuide: "領隊 / 聯絡人", thPhone: "電話", thGuests: "人數", thTotal: "預估金額 (TWD)",
-        payHeading: "4. 台越雙向付款（🇹🇼 台灣 & 🇻🇳 越南）＋自動回傳管理員",
-        notePreviewLbl: "付款後自動傳送給管理員的備註：", partnersHeading: "5. 典型合作旅行社夥伴（台灣＆越南）",
-        cskhHeading: "6. 線上客服機器人（自動回覆並存入常見問題）", btnAsk: "送出並存 FAQ", faqHeading: "常見問題（自動收錄）",
-        conflictPrefix: "⚠️ 該日期／餐期已有訂位！請先聯繫管理員（+886.970390277 / Zalo +8860970390277）確認後再付款：",
-        okPrefix: "✅ 該時段目前無撞期，可安心填寫與付款。",
-        reasons: [
-          ["⚡ 準點出餐", "完美銜接 18:20 趕場與大型遊覽車團。"],
-          ["💎 彈性餐標", "250/350/500 TWD 或自由輸入客製價格。"],
-          ["🌐 全站五語", "完整切換越文、繁體中文、英文、日文、韓文。"]
-        ]
+        brandTitle: "越村 Viet Village — 高雄越南料理與宴會",
+        brandSub: "台灣高雄 • 五星標準與米其林願景 • 全站五語",
+        navBook: "線上訂位",
+        navAdmin: "🔒 營運管理台",
+        contactLbl: "禮賓專線：",
+        callNow: "📞 立即致電",
+        storyTag: "品牌故事與料理哲學 • 越村 VIET VILLAGE",
+        heroTitle: "高雄核心地段的越南精緻宴會美學",
+        heroDesc: "慢火熬煮高湯、新鮮香草與高雄當季海味，搭配精準高效的團體出餐節奏。",
+        mapMain: "📍 Google 地圖",
+        mapBackup: "備用路線",
+        calHeading: "1. 日期與餐期日曆（自動撞期與趕場提醒）",
+        formHeading: "2. 填寫訂位與團體資料",
+        lblCompany: "旅行社 / 團體名稱 *",
+        lblGuide: "領隊 / 聯絡人 *",
+        lblPhone: "電話 / Zalo / LINE *",
+        lblGuests: "人數（最少 10 人）*",
+        lblPrice: "餐標（TWD/人）",
+        optCustom: "客製化 / 自訂價格",
+        lblCustom: "自訂餐標（TWD/人）",
+        lblNote: "離場時間 / 素食 / 過敏提醒",
+        btnSubmit: "保留時段並產生報價單",
+        listHeading: "3. 已確認團體檔期（2026/12/18 – 2027/01/05）",
+        thDate: "日期", thMeal: "餐期", thCompany: "旅行社", thGuide: "領隊",
+        thPhone: "電話", thGuests: "人數", thTotal: "金額 (TWD)",
+        payHeading: "4. 台越雙向付款 ＋ 五星級報價確認單",
+        btnPrintPdf: "🖨 列印報價／訂金單 (PDF)",
+        btnCopyQuote: "📋 複製報價內容",
+        btnReportTele: "✈️ 通知 Telegram",
+        btnReportZalo: "💙 通知 Zalo",
+        btnReportLine: "💬 通知 LINE",
+        notePreviewLbl: "自動確認訊息（訂金 30% / 尾款 70%）：",
+        cskhHeading: "5. 線上禮賓客服（自動回覆與 FAQ）",
+        btnAsk: "送出並存 FAQ",
+        faqHeading: "常見問題",
+        conflictPrefix: "⚠️ 該時段已有訂位！請聯繫管理員（+886.970390277 / Zalo +8860970390277）確認後再付款：",
+        okPrefix: "✅ 此時段無撞期，可安心預約。",
+        calcFmt: "總計：{total} TWD • 訂金 30%：{dep} TWD • 尾款 70%：{bal} TWD",
+        payInfoFmt: "通路：<b>{pay}</b> • 訂金 30%：<b>{dep} TWD</b> • 尾款 70%：<b>{bal} TWD</b>",
+        adminTitle: "五星營運管理台 — 越村 Viet Village（PIN 030288）",
+        btnPrintMonth: "🖨 列印月度團表 (PDF)",
+        btnPrintFin: "🖨 列印收支報表 (PDF)",
+        btnLock: "🔓 鎖定後台",
+        adminCfgTitle: "禮賓聯絡與安全設定",
+        lblPin: "後台 PIN 碼（6 碼）",
+        btnSaveCfg: "儲存設定",
+        adminOrdersTitle: "團體與訂金狀態管理（含五星 PDF 憑證）",
+        thCode: "編號", thSlot: "日期／餐期", thGroup: "團體／客戶", thContact: "聯絡方式",
+        thPax: "人數", thBreakdown: "總額／30%訂金／70%尾款", thStatus: "狀態", thDoc: "憑證",
+        adminFinTitle: "月度財務與圓餅圖（Pie Chart）",
+        lblFinInc: "本月營收（TWD）", lblFinFood: "食材與廚房成本（TWD）",
+        lblFinOps: "人事與營運（TWD）", lblFinMkt: "行銷／佣金（TWD）",
+        adminAuditTitle: "操作稽核紀錄（Audit Log）",
+        thTime: "時間", thTarget: "編號／對象", thAction: "操作內容",
+        updating: "更新中",
+        reasons: [["⚡ 準點出餐", "完美銜接 18:20 趕場行程。"], ["💎 透明對帳", "訂金 30%，到店結清 70%。"], ["🌐 全站五語", "完整切換越・繁中・英・日・韓。"]]
       },
       en: {
-        brandTitle: "越村 Viet Village — Vietnamese Cuisine", brandSub: "Kaohsiung, Taiwan • 10+ Group Dining • Full 5-Lang UI",
-        navBook: "Book Now", navAdmin: "🔒 Admin (PIN 030288)", contactLbl: "Direct Desk:",
-        storyTag: "OUR STORY • 越村 VIET VILLAGE", heroTitle: "Refined Vietnamese Group Dining in Kaohsiung",
-        heroDesc: "Blending authentic Vietnamese recipes with coach-friendly pacing and warm hospitality for tour groups, MICE banquets, and families.",
-        mapMain: "📍 Google Maps (Main)", mapBackup: "Backup Route",
-        calHeading: "1. Interactive Booking Calendar (Conflict Alerts)",
-        formHeading: "2. Group & Contact Details", lblCompany: "Company / Group *", lblGuide: "Guide / Contact *",
+        brandTitle: "越村 Viet Village — Atelier Dining & Banquet",
+        brandSub: "Kaohsiung, Taiwan • 5-Star Standard & Michelin Aspiration • 5 Languages",
+        navBook: "Book Now", navAdmin: "🔒 Operations Console", contactLbl: "Direct Concierge:", callNow: "📞 Call Now",
+        storyTag: "CULINARY PHILOSOPHY • 越村 VIET VILLAGE", heroTitle: "Refined Vietnamese Cuisine in Kaohsiung",
+        heroDesc: "Slow-simmered broths, fresh herbs, and seasonal Kaohsiung seafood delivered with precision pacing for 10–50+ guests.",
+        mapMain: "📍 Google Maps", mapBackup: "Backup Route",
+        calHeading: "1. Interactive Calendar (Conflict & Express Alerts)",
+        formHeading: "2. Banquet Booking Details", lblCompany: "Company / Group *", lblGuide: "Guide / Contact *",
         lblPhone: "Phone / Zalo / LINE *", lblGuests: "Guests (min 10) *", lblPrice: "Menu Tier (TWD/guest)",
-        lblCustom: "Custom Price (TWD)", lblNote: "Departure time / Dietary notes", btnSubmit: "Hold Slot & Generate Payment QR",
-        listHeading: "3. Scheduled Groups (18/12/2026 – 05/01/2027)",
-        thDate: "Date", thMeal: "Meal", thCompany: "Agency", thGuide: "Guide / Contact", thPhone: "Phone", thGuests: "Guests", thTotal: "Est. Total (TWD)",
-        payHeading: "4. Multi-Channel Checkout (🇹🇼 Taiwan & 🇻🇳 Vietnam) + Auto Admin Note",
-        notePreviewLbl: "Auto-sent Admin note after payment:", partnersHeading: "5. Representative Travel Partners (TW & VN)",
-        cskhHeading: "6. Online Concierge Bot (Auto-Reply & Saved FAQ)", btnAsk: "Send & Save FAQ", faqHeading: "Frequently Asked Questions",
-        conflictPrefix: "⚠️ Slot conflict detected! Please contact Admin (+886.970390277 / Zalo +8860970390277) before paying:",
-        okPrefix: "✅ No conflict on this slot. Proceed to booking & payment.",
-        reasons: [
-          ["⚡ Coach Timing", "Built for 10–50+ guests & tight 18:20 exits."],
-          ["💎 Custom Rates", "250/350/500 TWD or custom per-guest pricing."],
-          ["🌐 5 Languages", "Full-page switching across VI, 繁中, EN, JA, KO."]
-        ]
+        optCustom: "Custom Price", lblCustom: "Custom Price (TWD)", lblNote: "Departure time / Vegetarian / Allergies",
+        btnSubmit: "Hold Slot & Generate Quote", listHeading: "3. Confirmed Schedule (18/12/2026 – 05/01/2027)",
+        thDate: "Date", thMeal: "Slot", thCompany: "Agency", thGuide: "Guide", thPhone: "Phone", thGuests: "Guests", thTotal: "Total (TWD)",
+        payHeading: "4. Multi-Channel Checkout & 5-Star PDF Quote", btnPrintPdf: "🖨 Print Quote / Deposit (PDF)",
+        btnCopyQuote: "📋 Copy Quote", btnReportTele: "✈️ Notify Tele", btnReportZalo: "💙 Notify Zalo", btnReportLine: "💬 Notify LINE",
+        notePreviewLbl: "Auto Confirmation (30% deposit / 70% balance):", cskhHeading: "5. Online Concierge Bot & FAQ",
+        btnAsk: "Send & Save FAQ", faqHeading: "Frequently Asked Questions",
+        conflictPrefix: "⚠️ Slot conflict! Please contact Admin (+886.970390277 / Zalo +8860970390277) before paying:",
+        okPrefix: "✅ Slot available. Proceed to reservation.",
+        calcFmt: "Total: {total} TWD • Deposit 30%: {dep} TWD • Balance 70%: {bal} TWD",
+        payInfoFmt: "Channel: <b>{pay}</b> • Deposit 30%: <b>{dep} TWD</b> • Balance 70%: <b>{bal} TWD</b>",
+        adminTitle: "5-Star Operations Console — 越村 Viet Village (PIN 030288)",
+        btnPrintMonth: "🖨 Print Monthly Tours (PDF)", btnPrintFin: "🖨 Print Finance Report (PDF)", btnLock: "🔓 Lock Console",
+        adminCfgTitle: "Concierge & Security Settings", lblPin: "Console PIN (6 digits)", btnSaveCfg: "Save Settings",
+        adminOrdersTitle: "Group & Deposit Management (5-Star PDF)",
+        thCode: "Code", thSlot: "Date / Slot", thGroup: "Group", thContact: "Contact", thPax: "Pax",
+        thBreakdown: "Total / 30% / 70%", thStatus: "Status", thDoc: "Receipt",
+        adminFinTitle: "Monthly Finance & Pie Chart", lblFinInc: "Revenue (TWD)", lblFinFood: "Food & Kitchen (TWD)",
+        lblFinOps: "Staff & Ops (TWD)", lblFinMkt: "Marketing (TWD)", adminAuditTitle: "Audit Log",
+        thTime: "Time", thTarget: "Code / Target", thAction: "Action", updating: "Updating",
+        reasons: [["⚡ Coach Precision", "Express pacing for 18:20 exits."], ["💎 Clear Billing", "30% deposit, 70% balance on site."], ["🌐 5 Languages", "Full-page VI, 繁中, EN, JA, KO."]]
       },
       ja: {
-        brandTitle: "越村 Viet Village — ベトナム料理", brandSub: "台湾・高雄 • 団体宴会10名〜 • 全画面5言語対応",
-        navBook: "予約する", navAdmin: "🔒 管理画面 (PIN 030288)", contactLbl: "直通窓口：",
-        storyTag: "ブランドストーリー • 越村 VIET VILLAGE", heroTitle: "高雄で味わう上質なベトナム団体ダイニング",
-        heroDesc: "伝統のベトナム料理とスムーズな団体提供を両立。ツアー団体、企業宴会、ご家族まで安心してお迎えします。",
+        brandTitle: "越村 Viet Village — アトリエ・ダイニング",
+        brandSub: "台湾・高雄 • 五つ星基準 • 全画面5言語",
+        navBook: "予約する", navAdmin: "🔒 運営コンソール", contactLbl: "直通コンシェルジュ：", callNow: "📞 今すぐ電話",
+        storyTag: "料理哲学 • 越村 VIET VILLAGE", heroTitle: "高雄で味わう洗練のベトナム宴会",
+        heroDesc: "じっくり煮込んだ出汁と新鮮なハーブ、高雄の旬の食材を団体様へ迅速にご提供。",
         mapMain: "📍 Googleマップ", mapBackup: "代替ルート",
-        calHeading: "1. 予約カレンダー（重複アラート付き）",
-        formHeading: "2. 予約・団体情報入力", lblCompany: "旅行会社・団体名 *", lblGuide: "添乗員・担当者 *",
-        lblPhone: "電話 / Zalo / LINE *", lblGuests: "人数（10名〜）*", lblPrice: "料金プラン（TWD/名）",
-        lblCustom: "カスタム料金（TWD）", lblNote: "退店時間・アレルギー等", btnSubmit: "仮押さえ＆決済QR発行",
-        listHeading: "3. 予約済み団体一覧（2026/12/18 – 2027/01/05）",
-        thDate: "日付", thMeal: "時間帯", thCompany: "旅行会社", thGuide: "担当者", thPhone: "電話", thGuests: "人数", thTotal: "見積金額 (TWD)",
-        payHeading: "4. 台湾・ベトナム決済＋管理者へ自動メモ送信",
-        notePreviewLbl: "決済後に管理者へ自動送信されるメモ：", partnersHeading: "5. 主な提携パートナー（台湾・ベトナム）",
-        cskhHeading: "6. オンラインCSボット（自動応答＆FAQ保存）", btnAsk: "送信＆FAQ保存", faqHeading: "よくある質問",
-        conflictPrefix: "⚠️ 予約が重複しています。決済前に管理者（+886.970390277 / Zalo +8860970390277）へご連絡ください：",
-        okPrefix: "✅ 重複はありません。入力と決済へ進めます。",
-        reasons: [
-          ["⚡ 時間厳守", "18:20退店などの工程にも対応。"],
-          ["💎 カスタム可", "250/350/500 TWDまたは自由入力。"],
-          ["🌐 5言語切替", "ページ全体を5言語で表示。"]
-        ]
+        calHeading: "1. 予約カレンダー（重複・お急ぎ警告）",
+        formHeading: "2. 予約情報入力", lblCompany: "団体・旅行会社 *", lblGuide: "担当者 *",
+        lblPhone: "電話 / Zalo / LINE *", lblGuests: "人数（10名〜）*", lblPrice: "料金（TWD/名）",
+        optCustom: "カスタム料金", lblCustom: "カスタム料金（TWD）", lblNote: "退店時間 / ベジタリアン / アレルギー",
+        btnSubmit: "仮押さえ＆見積作成", listHeading: "3. 予約済み団体一覧",
+        thDate: "日付", thMeal: "時間帯", thCompany: "団体", thGuide: "担当者", thPhone: "電話", thGuests: "人数", thTotal: "合計 (TWD)",
+        payHeading: "4. 多通貨決済＆五つ星PDF確認書", btnPrintPdf: "🖨 見積・前金書印刷 (PDF)",
+        btnCopyQuote: "📋 見積コピー", btnReportTele: "✈️ Tele通知", btnReportZalo: "💙 Zalo通知", btnReportLine: "💬 LINE通知",
+        notePreviewLbl: "自動確認メッセージ（30%前金 / 70%現地）：", cskhHeading: "5. オンラインコンシェルジュ＆FAQ",
+        btnAsk: "送信＆FAQ保存", faqHeading: "よくある質問",
+        conflictPrefix: "⚠️ 重複があります。決済前に管理者（+886.970390277）へご連絡ください：",
+        okPrefix: "✅ 空きがあります。",
+        calcFmt: "合計：{total} TWD • 前金30%：{dep} TWD • 残金70%：{bal} TWD",
+        payInfoFmt: "手段：<b>{pay}</b> • 前金30%：<b>{dep} TWD</b> • 残金70%：<b>{bal} TWD</b>",
+        adminTitle: "五つ星運営コンソール — 越村 Viet Village（PIN 030288）",
+        btnPrintMonth: "🖨 月間団体表印刷 (PDF)", btnPrintFin: "🖨 収支レポート印刷 (PDF)", btnLock: "🔓 ロック",
+        adminCfgTitle: "コンシェルジュ＆セキュリティ設定", lblPin: "PINコード（6桁）", btnSaveCfg: "設定保存",
+        adminOrdersTitle: "団体・前金管理（PDF控え付き）",
+        thCode: "コード", thSlot: "日付／時間帯", thGroup: "団体", thContact: "連絡先", thPax: "人数",
+        thBreakdown: "合計／30%／70%", thStatus: "状態", thDoc: "控え",
+        adminFinTitle: "月次財務＆円グラフ", lblFinInc: "売上（TWD）", lblFinFood: "食材・厨房（TWD）",
+        lblFinOps: "人件・運営（TWD）", lblFinMkt: "広告・手数料（TWD）", adminAuditTitle: "監査ログ",
+        thTime: "日時", thTarget: "対象", thAction: "内容", updating: "更新中",
+        reasons: [["⚡ 時間厳守", "18:20退店にも対応。"], ["💎 明朗会計", "30%前金、70%現地精算。"], ["🌐 5言語", "ページ全体切替。"]]
       },
       ko: {
-        brandTitle: "越村 Viet Village — 베트남 레스토랑", brandSub: "대만 가오슝 • 10인 이상 단체 • 전체 5개국어",
-        navBook: "예약하기", navAdmin: "🔒 관리자 (PIN 030288)", contactLbl: "바로 문의:",
-        storyTag: "브랜드 스토리 • 越村 VIET VILLAGE", heroTitle: "가오슝에서 만나는 품격 있는 베트남 단체 연회",
-        heroDesc: "정통 베트남 요리와 신속한 단체 동선, 따뜻한 환대를 결합해 투어·기업·가족 모임을 지원합니다.",
+        brandTitle: "越村 Viet Village — 아틀리에 다이닝",
+        brandSub: "대만 가오슝 • 5성급 기준 • 전체 5개국어",
+        navBook: "예약하기", navAdmin: "🔒 운영 콘솔", contactLbl: "직통 컨시어지:", callNow: "📞 바로 전화",
+        storyTag: "요리 철학 • 越村 VIET VILLAGE", heroTitle: "가오슝의 품격 있는 베트남 연회",
+        heroDesc: "정성껏 우려낸 육수와 신선한 허브, 가오슝 제철 식재료로 단체 고객을 맞이합니다.",
         mapMain: "📍 구글 지도", mapBackup: "대체 경로",
-        calHeading: "1. 예약 캘린더 (중복 알림)",
-        formHeading: "2. 예약 및 단체 정보", lblCompany: "여행사 / 단체명 *", lblGuide: "인솔자 / 담당자 *",
-        lblPhone: "전화 / Zalo / LINE *", lblGuests: "인원 (최소 10명) *", lblPrice: "메뉴 단가 (TWD/인)",
-        lblCustom: "맞춤 단가 (TWD)", lblNote: "퇴장 시간 / 채식 요청", btnSubmit: "예약 홀드 및 결제 QR 생성",
-        listHeading: "3. 확정 단체 일정표 (2026/12/18 – 2027/01/05)",
-        thDate: "날짜", thMeal: "시간대", thCompany: "여행사", thGuide: "담당자", thPhone: "전화", thGuests: "인원", thTotal: "예상 금액 (TWD)",
-        payHeading: "4. 대만·베트남 결제 + 관리자 자동 메모 전송",
-        notePreviewLbl: "결제 후 관리자에게 자동 전송되는 메모:", partnersHeading: "5. 주요 협력 여행사 (대만·베트남)",
-        cskhHeading: "6. 온라인 CS 봇 (자동 답변 및 FAQ 저장)", btnAsk: "전송 및 FAQ 저장", faqHeading: "자주 묻는 질문",
-        conflictPrefix: "⚠️ 예약 중복 안내! 결제 전 관리자(+886.970390277 / Zalo +8860970390277)로 확인해 주세요:",
-        okPrefix: "✅ 중복 일정이 없습니다. 예약 및 결제를 진행하세요.",
-        reasons: [
-          ["⚡ 일정 준수", "18:20 이동 등 촉박한 일정 대응."],
-          ["💎 맞춤 단가", "250/350/500 TWD 또는 직접 입력."],
-          ["🌐 5개국어", "전체 페이지를 5개 언어로 전환."]
-        ]
+        calHeading: "1. 예약 캘린더 (중복 및 급행 알림)",
+        formHeading: "2. 예약 정보 입력", lblCompany: "단체 / 여행사 *", lblGuide: "담당자 *",
+        lblPhone: "전화 / Zalo / LINE *", lblGuests: "인원 (10명~) *", lblPrice: "단가 (TWD/인)",
+        optCustom: "맞춤 단가", lblCustom: "맞춤 단가 (TWD)", lblNote: "퇴장 시간 / 채식 / 알레르기",
+        btnSubmit: "예약 및 견적서 생성", listHeading: "3. 확정 단체 목록",
+        thDate: "날짜", thMeal: "시간대", thCompany: "단체", thGuide: "담당자", thPhone: "전화", thGuests: "인원", thTotal: "합계 (TWD)",
+        payHeading: "4. 다채널 결제 및 5성급 PDF 확인서", btnPrintPdf: "🖨 견적·예약금 인쇄 (PDF)",
+        btnCopyQuote: "📋 견적 복사", btnReportTele: "✈️ Tele 알림", btnReportZalo: "💙 Zalo 알림", btnReportLine: "💬 LINE 알림",
+        notePreviewLbl: "자동 확인 메시지 (30% 예약금 / 70% 잔금):", cskhHeading: "5. 온라인 컨시어지 및 FAQ",
+        btnAsk: "전송 및 FAQ 저장", faqHeading: "자주 묻는 질문",
+        conflictPrefix: "⚠️ 중복 예약이 있습니다. 결제 전 관리자(+886.970390277)로 확인해 주세요:",
+        okPrefix: "✅ 예약 가능합니다.",
+        calcFmt: "합계: {total} TWD • 예약금 30%: {dep} TWD • 잔금 70%: {bal} TWD",
+        payInfoFmt: "수단: <b>{pay}</b> • 예약금 30%: <b>{dep} TWD</b> • 잔금 70%: <b>{bal} TWD</b>",
+        adminTitle: "5성급 운영 콘솔 — 越村 Viet Village (PIN 030288)",
+        btnPrintMonth: "🖨 월간 단체표 인쇄 (PDF)", btnPrintFin: "🖨 손익 보고서 인쇄 (PDF)", btnLock: "🔓 잠금",
+        adminCfgTitle: "컨시어지 및 보안 설정", lblPin: "콘솔 PIN (6자리)", btnSaveCfg: "설정 저장",
+        adminOrdersTitle: "단체 및 예약금 관리 (PDF 포함)",
+        thCode: "코드", thSlot: "날짜/시간대", thGroup: "단체", thContact: "연락처", thPax: "인원",
+        thBreakdown: "합계/30%/70%", thStatus: "상태", thDoc: "확인서",
+        adminFinTitle: "월간 재무 및 파이 차트", lblFinInc: "매출 (TWD)", lblFinFood: "식자재·주방 (TWD)",
+        lblFinOps: "인건·운영 (TWD)", lblFinMkt: "마케팅 (TWD)", adminAuditTitle: "감사 로그",
+        thTime: "시간", thTarget: "코드/대상", thAction: "작업", updating: "업데이트 중",
+        reasons: [["⚡ 일정 준수", "18:20 퇴장 대응."], ["💎 투명 정산", "30% 예약금, 70% 현장."], ["🌐 5개국어", "전체 화면 전환."]]
       }
     };
 
-    const PARTNERS = [
-      { name: "Lion Travel · 雄獅旅遊", region: "Taiwan", color: "#D97706", code: "LT" },
-      { name: "Cola Tour · 可樂旅遊", region: "Taiwan", color: "#DC2626", code: "CT" },
-      { name: "SetTour · 東南旅遊", region: "Taiwan", color: "#0284C7", code: "ST" },
-      { name: "Saigontourist", region: "Vietnam", color: "#15803D", code: "SG" },
-      { name: "Vietravel", region: "Vietnam", color: "#0369A1", code: "VT" },
-      { name: "BenThanh Tourist", region: "Vietnam", color: "#9D174D", code: "BT" }
-    ];
+    const CFG_KEY = "vv_v14_cfg", TOURS_KEY = "vv_v14_tours", AUDIT_KEY = "vv_v14_audit", FAQ_KEY = "vv_v14_faq";
+    const CAL_DATES = ["2026-12-19","2026-12-20","2026-12-24","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-05"];
+    const SLOTS = ["Trưa (11:30-13:30)", "Tối sớm (17:00-18:20)", "Tối chính (18:00-20:30)"];
 
-    const CAL_DATES = [
-      "2026-12-19","2026-12-20","2026-12-21","2026-12-24","2026-12-27","2026-12-28",
-      "2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-04","2027-01-05"
-    ];
-    const SLOTS = ["Bữa trưa", "Bữa tối (17:00-18:20)", "Bữa tối (18:00-20:30)"];
+    function loadCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "030288" }; } catch (_) { return { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "030288" }; } }
+    function applyCfg(c) {
+      ["hdrPhone","ftrPhone"].forEach(id => document.getElementById(id).textContent = c.phone);
+      ["hdrZalo","ftrZalo"].forEach(id => document.getElementById(id).textContent = c.zalo);
+      ["hdrLine","ftrLine"].forEach(id => document.getElementById(id).textContent = c.line);
+      document.getElementById("cfgPhone").value = c.phone;
+      document.getElementById("cfgZalo").value = c.zalo;
+      document.getElementById("cfgLine").value = c.line;
+      document.getElementById("cfgPin").value = c.pin || "030288";
+      document.getElementById("btnCall").href = "tel:" + c.phone.replace(/[^0-9+]/g, "");
+      document.getElementById("btnZalo").href = "https://zalo.me/" + c.zalo.replace(/[^0-9]/g, "");
+      document.getElementById("btnLine").href = "https://line.me/ti/p/~" + encodeURIComponent(c.line);
+    }
+    function saveConfig() {
+      const c = { phone: document.getElementById("cfgPhone").value.trim(), zalo: document.getElementById("cfgZalo").value.trim(), line: document.getElementById("cfgLine").value.trim(), pin: document.getElementById("cfgPin").value.trim() || "030288" };
+      localStorage.setItem(CFG_KEY, JSON.stringify(c)); applyCfg(c); logAudit("CONFIG", "Cập nhật Hotline/Zalo/LINE/PIN"); alert("Đã lưu cấu hình.");
+    }
 
-    const KEY_TOURS = "vv_v13_tours";
-    const KEY_FAQ = "vv_v13_faq";
-    const KEY_CSKH = "vv_v13_cskh";
-    let tours = JSON.parse(localStorage.getItem(KEY_TOURS) || "null") || INITIAL_TOURS.slice();
-    let faqs = JSON.parse(localStorage.getItem(KEY_FAQ) || "null") || [
-      { q: "Giờ ăn nhanh 18:20 có kịp xem biểu diễn không?", a: "Có, báo trước để bếp ưu tiên ra món sớm." },
-      { q: "Thanh toán được ở cả Taiwan và Việt Nam không?", a: "Có: LINE Pay, JKOPAY, TWQR/ATM, MoMo, STK Ngân hàng, VISA/Master." }
+    let tours = JSON.parse(localStorage.getItem(TOURS_KEY) || "null") || INITIAL_TOURS.slice();
+    let audits = JSON.parse(localStorage.getItem(AUDIT_KEY) || "null") || [{ time: new Date().toLocaleString("vi-VN"), target: "SYSTEM", action: "Khởi tạo dữ liệu chuẩn v14 Michelin" }];
+    let faqs = JSON.parse(localStorage.getItem(FAQ_KEY) || "null") || [
+      { q: "Thay đổi số lượng khách trước bao lâu?", a: "Tối thiểu 24 giờ (đoàn <30 khách) hoặc 48 giờ (đoàn ≥30 khách / tiệc theo yêu cầu)." },
+      { q: "Có hỗ trợ ca ăn nhanh 18:20 không?", a: "Có, đoàn báo trước sẽ được bếp ưu tiên lên món theo nhịp xe." }
     ];
-    let cskhLeads = JSON.parse(localStorage.getItem(KEY_CSKH) || "null") || tours.slice(0, 6).map(t => ({ code: "TOUR-" + t.stt, company: t.company, guide: t.guide, phone: t.phone, slot: t.date + " " + t.meal, status: "Đã xác nhận lịch" }));
+    let lang = "vi", selDate = "2026-12-28", selSlot = SLOTS[1], selPay = "LINE Pay (TW)", lastOrder = tours[2], adminOpen = false;
 
-    let lang = "vi", selDate = "2026-12-28", selSlot = SLOTS[1], selPay = "LINE Pay (TW)", lastOrder = null, adminOpen = false;
+    function logAudit(target, action) {
+      audits.unshift({ time: new Date().toLocaleString("vi-VN"), target, action });
+      localStorage.setItem(AUDIT_KEY, JSON.stringify(audits.slice(0, 60)));
+      renderAudit();
+      renderGroupSummary();
+    }
+    function renderAudit() {
+      const el = document.getElementById("auditBody");
+      if (el) el.innerHTML = audits.map(a => `<tr><td>${a.time}</td><td><b>${a.target}</b></td><td>${a.action}</td></tr>`).join("");
+    }
 
     function applyLang(l) {
       lang = l; document.documentElement.lang = l;
       const d = I18N[l] || I18N.vi;
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k]; });
-      document.getElementById("whyGrid").innerHTML = d.reasons.map(([t, s]) => `<div class="reason"><strong>${t}</strong><span style="font-size:0.82rem;color:var(--muted);">${s}</span></div>`).join("");
+      document.getElementById("whyGrid").innerHTML = d.reasons.map(([t, s]) => `<div class="kpi-card"><strong>${t}</strong><div class="lbl">${s}</div></div>`).join("");
       renderCalendar(); renderTourList(); renderFaq();
     }
-
     function renderCalendar() {
       const d = I18N[lang] || I18N.vi;
       document.getElementById("calendarGrid").innerHTML = CAL_DATES.map(dt => {
-        const cnt = tours.filter(x => x.date === dt).length;
+        const cnt = tours.filter(x => x.date === dt && x.status !== "Đã hủy").length;
         return `<button type="button" class="cal-day ${dt===selDate?"selected":""} ${cnt?"has-tour":""}" onclick="selDate='${dt}';renderCalendar();"><b>${dt.slice(5)}</b><div style="font-size:0.74rem;color:var(--muted);">${cnt ? cnt + " đoàn" : "Trống"}</div></button>`;
       }).join("");
       document.getElementById("slotPills").innerHTML = SLOTS.map(s => `<button type="button" class="pill-btn ${s===selSlot?"active":""}" onclick="selSlot='${s}';renderCalendar();">${s}</button>`).join("");
-      const conflicts = tours.filter(x => x.date === selDate && (x.meal || "").includes(selSlot.split(" ")[0]));
-      const banner = document.getElementById("conflictBanner");
+      const conflicts = tours.filter(x => x.date === selDate && x.status !== "Đã hủy" && (x.meal || "").includes(selSlot.split(" ")[0]));
+      const b = document.getElementById("conflictBanner");
       if (conflicts.length) {
-        banner.className = "conflict-alert";
-        banner.innerHTML = `<b>${d.conflictPrefix}</b><ul style="margin:6px 0 0 18px;">${conflicts.map(c => `<li>${c.company} (${c.meal}, ${c.guests || "Chưa báo"} khách)</li>`).join("")}</ul>`;
-      } else {
-        banner.className = "ok-banner";
-        banner.textContent = d.okPrefix;
-      }
+        b.className = "conflict-alert";
+        b.innerHTML = `<b>${d.conflictPrefix}</b><ul style="margin:6px 0 0 18px;">${conflicts.map(c => `<li>${c.company} (${c.meal}, ${c.guests || "Chưa báo"} khách)</li>`).join("")}</ul>`;
+      } else { b.className = "ok-banner"; b.textContent = d.okPrefix; }
     }
-
     function renderTourList() {
-      document.getElementById("tourListBody").innerHTML = tours.map((t, i) => `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guide}</td><td>${t.phone}</td><td>${t.guests || "Chưa báo"}</td><td>${t.total ? Number(t.total).toLocaleString("en-US") : "-"}</td></tr>`).join("");
+      document.getElementById("tourListBody").innerHTML = tours.filter(t => t.status !== "Đã hủy").map((t, i) => {
+        const exp = /18:20/.test((t.meal || "") + " " + (t.company || "")) ? '<span class="badge-express">EXPRESS</span>' : "";
+        const contact = t.phone ? t.phone : "Đang cập nhật";
+        return `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}${exp}</td><td>${t.company}</td><td>${t.guide || "Đang cập nhật"}</td><td>${contact}</td><td>${t.guests || "Chưa báo"}</td><td>${(t.guests * t.price).toLocaleString("en-US")}</td></tr>`;
+      }).join("");
     }
-
     function toggleCustom() { document.getElementById("customWrap").classList.toggle("hidden", document.getElementById("priceMode").value !== "custom"); }
     function getUnitPrice() { const m = document.getElementById("priceMode").value; return m === "custom" ? Math.max(100, Number(document.getElementById("customPrice").value || 0)) : Number(m); }
     function refreshPay() {
       const g = Math.max(10, Number(document.getElementById("guests").value || 10));
-      const p = getUnitPrice(), total = g * p, dep = Math.round(total * 0.3);
-      document.getElementById("calcSummary").textContent = `Tổng: ${total.toLocaleString("en-US")} TWD • Cọc 30%: ${dep.toLocaleString("en-US")} TWD`;
-      document.getElementById("payInfo").innerHTML = `Kênh: <b>${selPay}</b> • Cọc 30%: <b>${dep.toLocaleString("en-US")} TWD</b>`;
+      const p = getUnitPrice(), total = g * p, dep = Math.round(total * 0.3), bal = total - dep;
+      const _d = I18N[lang] || I18N.vi; document.getElementById("calcSummary").textContent = _d.calcFmt.replace("{total}", total.toLocaleString("en-US")).replace("{dep}", dep.toLocaleString("en-US")).replace("{bal}", bal.toLocaleString("en-US"));
+      const _dp = I18N[lang] || I18N.vi; document.getElementById("payInfo").innerHTML = _dp.payInfoFmt.replace("{pay}", selPay).replace("{dep}", dep.toLocaleString("en-US")).replace("{bal}", bal.toLocaleString("en-US"));
       drawQR(`${selPay}|${selDate}|${dep}`);
+      updateVndRateNotice();
+    }
+    function isVndChannel(p) { return /\(VN\)|MoMo|STK/i.test(String(p || "")); }
+    function updateVndRateNotice() {
+      const box = document.getElementById("vndRateNotice");
+      if (!box) return;
+      if (!isVndChannel(selPay)) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const cfg = loadCfg();
+      box.classList.remove("hidden");
+      box.innerHTML = `<b>💱 Thanh toán VND:</b> Vui lòng liên hệ Admin trước khi chuyển khoản để xác nhận tỷ giá TWD/VND mới nhất.<br/>📞 Hotline TW: <b>${cfg.phone}</b> • 💙 Zalo: <b>${cfg.zalo}</b> • 💬 LINE: <b>${cfg.line}</b>`;
     }
     function pickPay(p, btn) { selPay = p; document.querySelectorAll("#payTabs .pill-btn").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); refreshPay(); }
     function drawQR(txt) {
@@ -520,53 +680,185 @@
       for (let r=0;r<19;r++) for (let col=0;col<19;col++) if (((h ^ (r*911) ^ (col*357)) >>> 0) % 3 !== 0) ctx.fillRect(10+col*9, 10+r*9, 8, 8);
     }
 
+    function buildQuoteText(o) {
+      const cfg = loadCfg();
+      const total = o.guests * o.price, dep = Math.round(total * 0.3), bal = total - dep;
+      const contactStr = o.phone ? o.phone : "Đang cập nhật";
+      return [
+        `越村 VIET VILLAGE — BÁO GIÁ & XÁC NHẬN ĐẶT TIỆC`,
+        `Mã chứng từ: ${o.code} | Ngày/Ca: ${o.date} — ${o.meal}`,
+        `Đoàn: ${o.company} | HDV: ${o.guide || "Đang cập nhật"} (${contactStr})`,
+        `Sĩ số: ${o.guests} khách × ${Number(o.price).toLocaleString("en-US")} TWD = ${total.toLocaleString("en-US")} TWD`,
+        `Cọc 30%: ${dep.toLocaleString("en-US")} TWD | Số dư còn lại (70%): ${bal.toLocaleString("en-US")} TWD`,
+        `Trạng thái: ${o.status || "Chờ cọc 30%"} (${o.wallet || selPay})`,
+        ...(isVndChannel(o.wallet || selPay) ? [`Lưu ý VND: Liên hệ Admin hỏi tỷ giá TWD/VND trước khi chuyển khoản.`] : []),
+        `Điều chỉnh sĩ số: Báo trước 24h (<30 khách) hoặc 48h (≥30 khách).`,
+        `Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}`
+      ].join("\n");
+    }
+    function copyQuoteText() { navigator.clipboard?.writeText(buildQuoteText(lastOrder)); alert("Đã sao chép báo giá!"); }
+
+    function printQuotePdf(o) {
+      if (!o) return;
+      const cfg = loadCfg();
+      const total = o.guests * o.price, dep = Math.round(total * 0.3), bal = total - dep;
+      const guideTxt = o.guide ? o.guide : "Đang cập nhật";
+      const phoneTxt = o.phone ? o.phone : "Đang cập nhật";
+      const w = window.open("", "_blank", "width=820,height=720");
+      w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><title>Báo Giá & Phiếu Cọc - ${o.code}</title>
+      <style>
+        body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;padding:28px;color:#2B1620;background:#fff;}
+        .sheet{border:2px solid #D8A776;border-radius:18px;padding:26px;max-width:740px;margin:0 auto;}
+        .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #F3E2CC;padding-bottom:14px;gap:14px;}
+        .hdr svg{height:68px;width:auto;}
+        .title{text-align:right;}
+        .title h1{margin:0;color:#6D2E46;font-size:20px;letter-spacing:0.5px;}
+        .title .sub{font-size:12px;color:#6F5260;margin-top:4px;}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;font-size:13.5px;}
+        .tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
+        .tbl th,.tbl td{border:1px solid #EBD5DC;padding:9px 12px;text-align:left;}
+        .tbl th{background:#F9EFF2;color:#3A1625;}
+        .policy{background:#FFF8F0;border:1px dashed #D8A776;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-top:14px;}
+        .sig{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;text-align:center;font-size:13px;}
+        .sig-line{margin-top:42px;border-top:1px solid #999;padding-top:6px;color:#555;}
+      </style></head><body><div class="sheet">
+        <div class="hdr">
+          <div>${LOGO_INLINE}</div>
+          <div class="title">
+            <h1>BÁO GIÁ & PHIẾU XÁC NHẬN ĐẶT CỌC</h1>
+            <div class="sub">QUOTATION & DEPOSIT RECEIPT • Mã: <b>${o.code}</b></div>
+            <div class="sub">Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div><b>Đoàn / Công ty:</b> ${o.company}<br/><b>HDV / Liên hệ:</b> ${guideTxt}</div>
+          <div><b>Ngày & Ca:</b> ${o.date} — ${o.meal}<br/><b>SĐT / Zalo / LINE:</b> ${phoneTxt}</div>
+        </div>
+        <table class="tbl">
+          <tr><th>Hạng mục</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền (TWD)</th></tr>
+          <tr><td>Set tiệc / Banquet 越村 Viet Village</td><td>${Number(o.price).toLocaleString("en-US")} TWD</td><td>${o.guests} khách</td><td><b>${total.toLocaleString("en-US")} TWD</b></td></tr>
+          <tr><td colspan="3"><b>Tiền cọc giữ bàn (30%)</b> — Kênh: ${o.wallet || selPay} (${o.status})</td><td><b>${dep.toLocaleString("en-US")} TWD</b></td></tr>
+          <tr><td colspan="3"><b>Số dư còn lại thanh toán tại nhà hàng (70%)</b></td><td><b>${bal.toLocaleString("en-US")} TWD</b></td></tr>
+        </table>
+        <div class="policy">
+          <b>Lưu ý điều chỉnh sĩ số (VI / 繁中):</b> Quý đoàn được phép cập nhật số lượng khách trước giờ dùng bữa tối thiểu <b>24 giờ</b> (đoàn dưới 30 khách) hoặc <b>48 giờ</b> (đoàn từ 30 khách trở lên / tiệc theo yêu cầu). 團體人數異動請於用餐前 24 小時（30人以下）或 48 小時（30人以上）通知確認。Với ca giờ xe gấp (như 18:20), vui lòng xác nhận trực tiếp qua Hotline TW <b>${cfg.phone}</b> hoặc Zalo <b>${cfg.zalo}</b>.
+        </div>
+        <div class="sig">
+          <div><b>ĐẠI DIỆN ĐOÀN / HDV</b><div class="sig-line">Ký & ghi rõ họ tên</div></div>
+          <div><b>QUẢN LÝ 越村 VIET VILLAGE</b><div class="sig-line">Xác nhận giữ bàn & đối soát</div></div>
+        </div>
+      </div><script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
     function handleBooking(e) {
       e.preventDefault();
       const g = Math.max(10, Number(document.getElementById("guests").value || 10));
-      const p = getUnitPrice(), total = g * p, dep = Math.round(total * 0.3);
+      const p = getUnitPrice();
       const code = "VV" + Date.now().toString().slice(-4);
-      const order = { code, date: selDate, meal: selSlot, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: document.getElementById("phone").value.trim(), guests: g, price: p, total, deposit: dep, wallet: selPay, note: document.getElementById("note").value.trim() };
-      lastOrder = order;
-      tours.push({ stt: tours.length+1, date: order.date, meal: order.meal, company: order.company, guide: order.guide, phone: order.phone, guests: order.guests, price: order.price, total: order.total });
-      cskhLeads.unshift({ code: order.code, company: order.company, guide: order.guide, phone: order.phone, slot: order.date + " " + order.meal, status: "Chờ xác nhận cọc" });
-      localStorage.setItem(KEY_TOURS, JSON.stringify(tours));
-      localStorage.setItem(KEY_CSKH, JSON.stringify(cskhLeads));
-      renderCalendar(); renderTourList(); renderCskh();
-      document.getElementById("autoNotePreview").textContent = `🌸 越村 VIET VILLAGE - ĐƠN ${order.code}\nNgày/Ca: ${order.date} ${order.meal}\nĐoàn: ${order.company} (${order.guide} - ${order.phone})\nKhách: ${order.guests} × ${order.price} = ${order.total} TWD | Cọc 30%: ${order.deposit} TWD (${order.wallet})\nHotline TW: +886.970390277 | Zalo: +8860970390277`;
-      fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, eventType: "NEW_BOOKING", lang, summaryText: document.getElementById("autoNotePreview").textContent }) }).catch(() => {});
+      const order = { code, date: selDate, meal: selSlot, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: document.getElementById("phone").value.trim(), guests: g, price: p, wallet: selPay, status: "Chờ cọc 30%" };
+      lastOrder = order; tours.unshift(order);
+      localStorage.setItem(TOURS_KEY, JSON.stringify(tours));
+      logAudit(code, `Tạo đơn mới (${order.company}, ${order.guests} khách)`);
+      document.getElementById("autoNotePreview").textContent = buildQuoteText(order);
+      renderCalendar(); renderTourList(); renderAdmin();
+      fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, eventType: "NEW_BOOKING", lang, summaryText: buildQuoteText(order) }) }).catch(() => {});
     }
 
-    async function completePaymentAndNotify(channel) {
-      if (!lastOrder) { alert("Vui lòng tạo đơn trước khi báo thanh toán."); return; }
-      const note = document.getElementById("autoNotePreview").textContent + `\n✅ Đã báo thanh toán qua ${channel}`;
-      document.getElementById("autoNotePreview").textContent = note;
-      document.getElementById("payStatusMsg").textContent = `✅ Đã gửi ghi chú cho Admin qua ${channel}.`;
-      await fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookingCode: lastOrder.code, eventType: "PAYMENT_CONFIRMED", summaryText: note }) }).catch(() => {});
+    async function completePaymentAndNotify(ch) {
+      if (!lastOrder) return;
+      document.getElementById("payStatusMsg").textContent = `✅ Đã gửi ghi chú xác nhận qua ${ch}.`;
+      logAudit(lastOrder.code, `Báo thanh toán qua ${ch}`);
+      await fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookingCode: lastOrder.code, eventType: "PAYMENT_CONFIRMED", summaryText: buildQuoteText(lastOrder) + "\nKênh báo: " + ch }) }).catch(() => {});
     }
 
-    function askBot() {
-      const q = document.getElementById("chatInput").value.trim(); if (!q) return;
-      let a = "Đã ghi nhận! Liên hệ Hotline +886.970390277 / Zalo +8860970390277 để giữ bàn nhanh.";
-      if (/giá|twd|suất/i.test(q)) a = "Suất chuẩn 250 / 350 / 500 TWD hoặc tự gõ giá theo yêu cầu; cọc 30%.";
-      if (/18:20|nhanh|xe/i.test(q)) a = "Đoàn cần rời quán trước 18:20 được ưu tiên ra món sớm.";
-      if (/momo|visa|vn|stk|line|jkopay/i.test(q)) a = "Hỗ trợ LINE Pay, JKOPAY, TWQR/ATM, MoMo, STK Ngân hàng VN, VISA/Master.";
-      const box = document.getElementById("chatBox");
-      box.innerHTML += `<div class="msg user">${q}</div><div class="msg bot">${a}</div>`;
-      faqs.unshift({ q, a }); localStorage.setItem(KEY_FAQ, JSON.stringify(faqs));
-      document.getElementById("chatInput").value = ""; renderFaq();
+    function updateStatus(i, val) {
+      const prev = tours[i].status;
+      tours[i].status = val;
+      localStorage.setItem(TOURS_KEY, JSON.stringify(tours));
+      logAudit(tours[i].code, `Đổi trạng thái: ${prev} → ${val}`);
+      renderCalendar(); renderTourList(); renderAdmin();
     }
-    function renderFaq() { document.getElementById("faqList").innerHTML = faqs.slice(0, 8).map(f => `<details class="faq"><summary>${f.q}</summary><p style="margin:6px 0 0;color:var(--muted);">${f.a}</p></details>`).join(""); }
-    function renderPartners() { document.getElementById("partnersGrid").innerHTML = PARTNERS.map(p => `<div class="partner-card"><svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="11" fill="${p.color}"/><text x="22" y="28" text-anchor="middle" fill="#fff" font-weight="800">${p.code}</text></svg><div><b>${p.name}</b><div style="font-size:0.78rem;color:var(--muted);">${p.region}</div></div></div>`).join(""); }
-    function renderCskh() { document.getElementById("cskhBody").innerHTML = cskhLeads.map(x => `<tr><td><b>${x.code}</b></td><td>${x.company}</td><td>${x.guide}</td><td>${x.phone}</td><td>${x.slot}</td><td>${x.status}</td></tr>`).join(""); }
 
-    function requestAdminAccess() {
-      if (adminOpen) { switchView("admin"); return; }
-      const p = prompt("Nhập mã PIN Admin:");
-      if (p === "030288") { adminOpen = true; switchView("admin"); drawPie(); }
-      else if (p !== null) alert("Sai mã PIN.");
+    let groupMode = "day";
+    function setGroupMode(mode, btn) {
+      groupMode = mode;
+      document.querySelectorAll("[data-grp]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const labels = { day: "Ngày", hour: "Giờ / Ca", month: "Tháng", year: "Năm", all: "Toàn bộ" };
+      const th = document.getElementById("thGrpKey");
+      if (th) th.textContent = labels[mode] || "Nhóm thời gian";
+      renderGroupSummary();
     }
-    function lockAdmin() { adminOpen = false; switchView("client"); }
-    function switchView(v) { const a = v === "admin"; document.getElementById("clientView").classList.toggle("hidden", a); document.getElementById("adminView").classList.toggle("hidden", !a); document.getElementById("btnClient").classList.toggle("active", !a); document.getElementById("btnAdmin").classList.toggle("active", a); renderCskh(); }
+
+    function renderGroupSummary() {
+      const tbody = document.getElementById("groupSummaryBody");
+      if (!tbody) return;
+      const q = (document.getElementById("groupFilterVal")?.value || "").toLowerCase().trim();
+      const active = tours.filter(t => t.status !== "Đã hủy");
+      const buckets = {};
+      active.forEach(t => {
+        const dt = String(t.date || "");
+        let key = dt || "Khác";
+        if (groupMode === "hour") key = t.meal || "Chưa rõ ca";
+        else if (groupMode === "month") key = dt.slice(0, 7) || "Khác";
+        else if (groupMode === "year") key = dt.slice(0, 4) || "Khác";
+        else if (groupMode === "all") key = "Tất cả đoàn hiệu lực";
+        if (q && !key.toLowerCase().includes(q) && !dt.toLowerCase().includes(q)) return;
+        if (!buckets[key]) buckets[key] = { count: 0, guests: 0, total: 0, paidDep: 0 };
+        const tot = Number(t.guests || 0) * Number(t.price || 0);
+        buckets[key].count += 1;
+        buckets[key].guests += Number(t.guests || 0);
+        buckets[key].total += tot;
+        if (t.status === "Đã cọc 30%" || t.status === "Hoàn tất") {
+          buckets[key].paidDep += Math.round(tot * 0.3);
+        }
+      });
+      const keys = Object.keys(buckets).sort();
+      if (!keys.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">Không có dữ liệu phù hợp bộ lọc.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = keys.map(k => {
+        const b = buckets[k];
+        const bal = Math.max(0, b.total - b.paidDep);
+        return `<tr>
+          <td><b>${k}</b></td>
+          <td>${b.count}</td>
+          <td>${b.guests.toLocaleString("en-US")}</td>
+          <td>${b.total.toLocaleString("en-US")}</td>
+          <td>${b.paidDep.toLocaleString("en-US")}</td>
+          <td>${bal.toLocaleString("en-US")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderAdmin() {
+      const active = tours.filter(t => t.status !== "Đã hủy");
+      const totalGuests = active.reduce((s, t) => s + Number(t.guests || 0), 0);
+      const totalRev = active.reduce((s, t) => s + (t.guests * t.price), 0);
+      const paidDep = active.filter(t => t.status === "Đã cọc 30%" || t.status === "Hoàn tất").reduce((s, t) => s + Math.round(t.guests * t.price * 0.3), 0);
+      document.getElementById("adminKpis").innerHTML = `
+        <div class="kpi-card"><div class="num">${active.length} đoàn</div><div class="lbl">Đơn hiệu lực (đã trừ hủy)</div></div>
+        <div class="kpi-card"><div class="num">${totalGuests} khách</div><div class="lbl">Tổng sĩ số xác nhận</div></div>
+        <div class="kpi-card"><div class="num">${totalRev.toLocaleString("en-US")} / ${paidDep.toLocaleString("en-US")}</div><div class="lbl">Tổng dự kiến / Cọc 30% đã nhận (TWD)</div></div>
+      `;
+      document.getElementById("adminOrdersBody").innerHTML = tours.map((t, i) => {
+        const tot = t.guests * t.price, dep = Math.round(tot * 0.3), bal = tot - dep;
+        const exp = /18:20/.test((t.meal || "") + " " + (t.company || "")) ? '<span class="badge-express">EXPRESS</span>' : "";
+        return `<tr>
+          <td><b>${t.code}</b></td>
+          <td>${t.date}<br/><span style="color:var(--muted);">${t.meal}</span>${exp}</td>
+          <td>${t.company}</td>
+          <td>${t.phone || "Đang cập nhật"}</td>
+          <td>${t.guests}</td>
+          <td>${tot.toLocaleString("en-US")} / ${dep.toLocaleString("en-US")} / ${bal.toLocaleString("en-US")}</td>
+          <td><select onchange="updateStatus(${i}, this.value)">${["Chờ cọc 30%","Đã cọc 30%","Hoàn tất","Đã hủy"].map(st => `<option value="${st}" ${t.status===st?"selected":""}>${st}</option>`).join("")}</select></td>
+          <td><button class="btn" type="button" onclick="printQuotePdf(tours[${i}])">🖨 PDF</button></td>
+        </tr>`;
+      }).join("");
+      renderAudit();
+    }
 
     function drawPie() {
       const inc = Number(document.getElementById("finIncome").value || 0);
@@ -574,39 +866,43 @@
       const ops = Number(document.getElementById("finOps").value || 0);
       const mkt = Number(document.getElementById("finMkt").value || 0);
       const profit = Math.max(0, inc - food - ops - mkt);
-      const parts = [
-        ["Lợi nhuận", profit, "#15803D"],
-        ["Thực phẩm", food, "#6D2E46"],
-        ["Nhân sự/Vận hành", ops, "#D8A776"],
-        ["Marketing", mkt, "#0284C7"]
-      ];
+      const parts = [["Lợi nhuận", profit, "#15803D"], ["Thực phẩm", food, "#6D2E46"], ["Nhân sự", ops, "#D8A776"], ["Marketing", mkt, "#0284C7"]];
       const total = parts.reduce((s, x) => s + x[1], 0) || 1;
       const c = document.getElementById("pieCanvas"), ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
       let start = 0;
-      parts.forEach(([lbl, val, col]) => {
-        const slice = (val / total) * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(130, 130); ctx.arc(130, 130, 110, start, start + slice); ctx.closePath();
-        ctx.fillStyle = col; ctx.fill(); start += slice;
-      });
-      document.getElementById("finSummary").innerHTML = `Thu: ${inc.toLocaleString()} TWD • Chi: ${(food+ops+mkt).toLocaleString()} TWD • Lợi nhuận ước tính: ${profit.toLocaleString()} TWD`;
+      parts.forEach(([lbl, val, col]) => { const slice = (val / total) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(120, 120); ctx.arc(120, 120, 100, start, start + slice); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); start += slice; });
+      document.getElementById("finSummary").textContent = `Thu: ${inc.toLocaleString()} TWD • Chi: ${(food+ops+mkt).toLocaleString()} TWD • Lợi nhuận: ${profit.toLocaleString()} TWD`;
     }
 
-    function printMonthlyToursPdf() {
-      const w = window.open("", "_blank", "width=820,height=680");
-      w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Lịch Đoàn (18/12/2026 – 05/01/2027)</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>STT</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>HDV</th><th>SĐT</th><th>Khách</th><th>TWD</th></tr>` + tours.map((t,i)=>`<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guide}</td><td>${t.phone}</td><td>${t.guests||""}</td><td>${t.total||""}</td></tr>`).join("") + `</table><script>window.print();<\/script></body></html>`);
-      w.document.close();
+    function askBot() {
+      const q = document.getElementById("chatInput").value.trim(); if (!q) return;
+      let a = "Đã ghi nhận! Liên hệ Hotline TW +886.970390277 / Zalo +8860970390277.";
+      if (/đổi|hủy|24|48|sĩ số/i.test(q)) a = "Được phép đổi sĩ số trước 24h (<30 khách) hoặc 48h (≥30 khách).";
+      if (/18:20|nhanh|xe/i.test(q)) a = "Ca gấp 18:20 được gắn nhãn EXPRESS để bếp ưu tiên.";
+      document.getElementById("chatBox").innerHTML += `<div class="msg user">${q}</div><div class="msg bot">${a}</div>`;
+      faqs.unshift({ q, a }); localStorage.setItem(FAQ_KEY, JSON.stringify(faqs));
+      document.getElementById("chatInput").value = ""; renderFaq();
     }
-    function printFinancePdf() {
-      const w = window.open("", "_blank", "width=720,height=560");
-      w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Báo Cáo Thu Chi Tháng</h2><p>${document.getElementById("finSummary").textContent}</p><script>window.print();<\/script></body></html>`);
-      w.document.close();
-    }
+    function renderFaq() { document.getElementById("faqList").innerHTML = faqs.slice(0, 8).map(f => `<details class="faq"><summary>${f.q}</summary><p style="margin:6px 0 0;color:var(--muted);">${f.a}</p></details>`).join(""); }
 
-    renderPartners();
+    function requestAdminAccess() {
+      if (adminOpen) { switchView("admin"); return; }
+      const p = prompt("Nhập mã PIN Console Quản Trị:");
+      if (p === (loadCfg().pin || "030288")) { adminOpen = true; switchView("admin"); drawPie(); }
+      else if (p !== null) alert("Sai mã PIN.");
+    }
+    function lockAdmin() { adminOpen = false; switchView("client"); }
+    function switchView(v) { const a = v === "admin"; document.getElementById("clientView").classList.toggle("hidden", a); document.getElementById("adminView").classList.toggle("hidden", !a); document.getElementById("btnClient").classList.toggle("active", !a); document.getElementById("btnAdmin").classList.toggle("active", a); renderAdmin(); }
+    function printMonthlyToursPdf() { const w = window.open("", "_blank", "width=820,height=680"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Lịch Đoàn</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Mã</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>Khách</th><th>Trạng thái</th></tr>` + tours.map(t=>`<tr><td>${t.code}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guests}</td><td>${t.status}</td></tr>`).join("") + `</table><script>window.print();<\/script></body></html>`); w.document.close(); }
+    function printFinancePdf() { const w = window.open("", "_blank", "width=720,height=560"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Báo Cáo Thu Chi</h2><p>${document.getElementById("finSummary").textContent}</p><script>window.print();<\/script></body></html>`); w.document.close(); }
+
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    applyCfg(loadCfg());
     applyLang("vi");
-    renderCskh();
     refreshPay();
+    document.getElementById("autoNotePreview").textContent = buildQuoteText(lastOrder);
+    renderAdmin();
     drawPie();
   </script>
 </body>
