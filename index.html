@@ -43,7 +43,8 @@
     .cal-day.has-tour { border-color: #F59E0B; background: #FFFBEB; }
     .conflict-alert { margin-top: 12px; border: 1.5px solid var(--danger); background: #FEF2F2; color: #7F1D1D; border-radius: 16px; padding: 14px 16px; }
     .ok-banner { margin-top: 12px; border: 1.5px solid #86EFAC; background: #F0FDF4; color: #166534; border-radius: 16px; padding: 12px 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+    @media (max-width: 1024px) { .form-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--plum); margin-bottom: 5px; }
     input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.9rem; }
     .pay-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
@@ -218,7 +219,7 @@
           <div><label data-i18n="lblPhone">SĐT / Zalo / LINE *</label><input id="phone" required placeholder="VD: +886.970390277" /></div>
           <div><label data-i18n="lblGuests">Số khách (tối thiểu 10) *</label><input id="guests" type="number" min="10" required value="30" oninput="refreshPay()" /></div>
           <div>
-            <label data-i18n="lblPrice">Thực đơn / Tasting Tier (TWD/khách)</label>
+            <label data-i18n="lblPrice" style="white-space:nowrap;">Menu (TWD/khách)</label>
             <select id="priceMode" onchange="toggleCustom(); refreshPay()">
               <option value="250" selected>250 TWD (Tour Standard)</option>
               <option value="350">350 TWD (Atelier Banquet)</option>
@@ -227,7 +228,10 @@
             </select>
           </div>
           <div id="customWrap" class="hidden"><label data-i18n="lblCustom">Nhập giá / khách (TWD)</label><input id="customPrice" type="number" min="100" step="10" value="400" oninput="refreshPay()" /></div>
-          <div style="grid-column:1/-1;"><label data-i18n="lblNote">Ghi chú giờ rời quán (VD: 18:20) / Ăn chay / Dị ứng</label><input id="note" placeholder="VD: Rời quán trước 18:20, 2 khách ăn chay" /></div>
+          <div><label>Giờ vào dự kiến (ETA)</label><input id="etaTime" type="time" value="17:20" /></div>
+          <div><label>Giờ rời quán (ETD)</label><input id="etdTime" type="time" value="18:20" /></div>
+          <div style="grid-column:1/-2;"><label data-i18n="lblNote">Ghi chú giờ rời quán (VD: 18:20) / Ăn chay / Dị ứng</label><input id="note" placeholder="VD: Rời quán trước 18:20, 2 khách ăn chay" /></div>
+          <div style="grid-column:span 2;"><label>Link ảnh/sơ đồ xe đính kèm (tùy chọn)</label><input id="attachUrl" placeholder="https://... (Drive / Zalo / sơ đồ bàn)" /></div>
           <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
             <div id="calcSummary" style="font-weight:800;color:var(--rose);">Tổng: 7,500 TWD • Cọc 30%: 2,250 TWD • Còn lại 70%: 5,250 TWD</div>
             <button class="btn gold" type="submit" data-i18n="btnSubmit">Chốt Giữ Chỗ & Tạo Báo Giá</button>
@@ -240,7 +244,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>STT</th><th data-i18n="thDate">Ngày ăn</th><th data-i18n="thMeal">Bữa ăn</th><th data-i18n="thCompany">Công ty du lịch</th><th data-i18n="thGuide">HDV / Liên hệ</th><th data-i18n="thPhone">SĐT</th><th data-i18n="thGuests">Số khách</th><th data-i18n="thTotal">Thành tiền (TWD)</th></tr>
+              <tr><th>STT</th><th data-i18n="thDate">Ngày ăn</th><th data-i18n="thMeal">Bữa ăn</th><th>Giờ tour</th><th data-i18n="thCompany">Công ty du lịch</th><th data-i18n="thGuide">HDV / Liên hệ</th><th data-i18n="thPhone">SĐT</th><th data-i18n="thGuests">Số khách</th><th>Trạng thái</th></tr>
             </thead>
             <tbody id="tourListBody"></tbody>
           </table>
@@ -500,7 +504,7 @@
         lblGuide: "HDV / Người liên hệ *",
         lblPhone: "SĐT / Zalo / LINE *",
         lblGuests: "Số khách (tối thiểu 10) *",
-        lblPrice: "Thực đơn / Tasting Tier (TWD/khách)",
+        lblPrice: "Menu (TWD/khách)",
         optCustom: "Custom / Theo yêu cầu",
         lblCustom: "Nhập giá / khách (TWD)",
         lblNote: "Ghi chú giờ rời quán / Ăn chay / Dị ứng",
@@ -558,7 +562,7 @@
         lblGuide: "領隊 / 聯絡人 *",
         lblPhone: "電話 / Zalo / LINE *",
         lblGuests: "人數（最少 10 人）*",
-        lblPrice: "餐標（TWD/人）",
+        lblPrice: "Menu (TWD/人)",
         optCustom: "客製化 / 自訂價格",
         lblCustom: "自訂餐標（TWD/人）",
         lblNote: "離場時間 / 素食 / 過敏提醒",
@@ -607,7 +611,7 @@
         mapMain: "📍 Google Maps", mapBackup: "Backup Route",
         calHeading: "1. Interactive Calendar (Conflict & Express Alerts)",
         formHeading: "2. Banquet Booking Details", lblCompany: "Company / Group *", lblGuide: "Guide / Contact *",
-        lblPhone: "Phone / Zalo / LINE *", lblGuests: "Guests (min 10) *", lblPrice: "Menu Tier (TWD/guest)",
+        lblPhone: "Phone / Zalo / LINE *", lblGuests: "Guests (min 10) *", lblPrice: "Menu (TWD/guest)",
         optCustom: "Custom Price", lblCustom: "Custom Price (TWD)", lblNote: "Departure time / Vegetarian / Allergies",
         btnSubmit: "Hold Slot & Generate Quote", listHeading: "3. Confirmed Schedule (18/12/2026 – 05/01/2027)",
         thDate: "Date", thMeal: "Slot", thCompany: "Agency", thGuide: "Guide", thPhone: "Phone", thGuests: "Guests", thTotal: "Total (TWD)",
@@ -639,7 +643,7 @@
         mapMain: "📍 Googleマップ", mapBackup: "代替ルート",
         calHeading: "1. 予約カレンダー（重複・お急ぎ警告）",
         formHeading: "2. 予約情報入力", lblCompany: "団体・旅行会社 *", lblGuide: "担当者 *",
-        lblPhone: "電話 / Zalo / LINE *", lblGuests: "人数（10名〜）*", lblPrice: "料金（TWD/名）",
+        lblPhone: "電話 / Zalo / LINE *", lblGuests: "人数（10名〜）*", lblPrice: "Menu (TWD/名)",
         optCustom: "カスタム料金", lblCustom: "カスタム料金（TWD）", lblNote: "退店時間 / ベジタリアン / アレルギー",
         btnSubmit: "仮押さえ＆見積作成", listHeading: "3. 予約済み団体一覧",
         thDate: "日付", thMeal: "時間帯", thCompany: "団体", thGuide: "担当者", thPhone: "電話", thGuests: "人数", thTotal: "合計 (TWD)",
@@ -671,7 +675,7 @@
         mapMain: "📍 구글 지도", mapBackup: "대체 경로",
         calHeading: "1. 예약 캘린더 (중복 및 급행 알림)",
         formHeading: "2. 예약 정보 입력", lblCompany: "단체 / 여행사 *", lblGuide: "담당자 *",
-        lblPhone: "전화 / Zalo / LINE *", lblGuests: "인원 (10명~) *", lblPrice: "단가 (TWD/인)",
+        lblPhone: "전화 / Zalo / LINE *", lblGuests: "인원 (10명~) *", lblPrice: "Menu (TWD/인)",
         optCustom: "맞춤 단가", lblCustom: "맞춤 단가 (TWD)", lblNote: "퇴장 시간 / 채식 / 알레르기",
         btnSubmit: "예약 및 견적서 생성", listHeading: "3. 확정 단체 목록",
         thDate: "날짜", thMeal: "시간대", thCompany: "단체", thGuide: "담당자", thPhone: "전화", thGuests: "인원", thTotal: "합계 (TWD)",
@@ -995,7 +999,10 @@
         const compMasked = adminOpen ? t.company : maskCompany(t.company);
         const guideMasked = adminOpen ? (t.guide || "Đang cập nhật") : (t.guide ? t.guide.split(" ")[0] + " ••" : "HDV ••");
         const phoneMasked = adminOpen ? (t.phone || "Đang cập nhật") : maskPhone(t.phone);
-        return `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}${exp}</td><td>${compMasked}</td><td>${guideMasked}</td><td>${phoneMasked}</td><td>${t.guests || "Chưa báo"}</td><td>${(t.guests * t.price).toLocaleString("en-US")}</td></tr>`;
+        const timeSlot = t.tourTime || (t.eta && t.etd ? `${t.eta}–${t.etd}` : (t.meal.match(/\d{1,2}:\d{2}[^)]*/)?.[0] || "Theo ca"));
+        const guestsTxt = t.guests ? t.guests : "Chưa báo";
+        const badgeSt = t.status === "Đã cọc 30%" || t.status === "Hoàn tất" ? "Đã giữ chỗ" : "Đang giữ tạm";
+        return `<tr><td>${i+1}</td><td>${t.date}</td><td>${t.meal}${exp}</td><td><b>${timeSlot}</b></td><td>${compMasked}</td><td>${guideMasked}</td><td>${phoneMasked}</td><td>${guestsTxt}</td><td>${badgeSt}</td></tr>`;
       }).join("");
     }
     function toggleCustom() { document.getElementById("customWrap").classList.toggle("hidden", document.getElementById("priceMode").value !== "custom"); }
@@ -1042,6 +1049,8 @@
         `Trạng thái: ${o.status || "Chờ cọc 30%"} (${o.wallet || selPay})`,
         ...(isVndChannel(o.wallet || selPay) ? [`Lưu ý VND: Liên hệ Admin hỏi tỷ giá TWD/VND trước khi chuyển khoản.`] : []),
         `Điều chỉnh sĩ số: Báo trước 24h (<30 khách) hoặc 48h (≥30 khách).`,
+        ...(o.note ? [`Ghi chú: ${o.note}`] : []),
+        ...(o.attachUrl ? [`Đính kèm: ${o.attachUrl}`] : []),
         `Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}`
       ].join("\n");
     }
@@ -1102,10 +1111,22 @@
 
     function handleBooking(e) {
       e.preventDefault();
+      const phoneVal = document.getElementById("phone").value.trim();
+      if (phoneVal.length < 6) {
+        alert("Vui lòng nhập SĐT / Zalo / LINE hợp lệ (tối thiểu 6 ký tự).");
+        document.getElementById("phone").focus();
+        return;
+      }
       const g = Math.max(10, Number(document.getElementById("guests").value || 10));
       const p = getUnitPrice();
       const code = "VV" + Date.now().toString().slice(-4);
-      const order = { code, date: selDate, meal: selSlot, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: document.getElementById("phone").value.trim(), guests: g, price: p, wallet: selPay, status: "Chờ cọc 30%" };
+      const eta = document.getElementById("etaTime")?.value || "";
+      const etd = document.getElementById("etdTime")?.value || "";
+      const tourTime = eta && etd ? `${eta}–${etd}` : (eta || etd || "Theo ca");
+      const bookedAt = new Date().toLocaleString("vi-VN");
+      const noteVal = document.getElementById("note")?.value.trim() || "";
+      const attachUrl = document.getElementById("attachUrl")?.value.trim() || "";
+      const order = { code, date: selDate, meal: selSlot, eta, etd, tourTime, bookedAt, note: noteVal, attachUrl, company: document.getElementById("company").value.trim(), guide: document.getElementById("guide").value.trim(), phone: phoneVal, guests: g, price: p, wallet: selPay, status: "Chờ cọc 30%" };
       lastOrder = order; tours.unshift(order);
       localStorage.setItem(TOURS_KEY, JSON.stringify(tours));
       logAudit(code, `Tạo đơn mới (${order.company}, ${order.guests} khách)`);
@@ -1201,7 +1222,7 @@
           <td>${t.company}</td>
           <td>${t.phone || "Đang cập nhật"}</td>
           <td>${t.guests}</td>
-          <td>${tot.toLocaleString("en-US")} / ${dep.toLocaleString("en-US")} / ${bal.toLocaleString("en-US")}</td>
+          <td>${tot.toLocaleString("en-US")} / ${dep.toLocaleString("en-US")} / ${bal.toLocaleString("en-US")}<br/><span style="font-size:0.72rem;color:var(--muted);">Đặt lúc: ${t.bookedAt || "Lịch gốc"}</span></td>
           <td><select onchange="updateStatus(${i}, this.value)">${["Chờ cọc 30%","Đã cọc 30%","Hoàn tất","Đã hủy"].map(st => `<option value="${st}" ${t.status===st?"selected":""}>${st}</option>`).join("")}</select></td>
           <td><button class="btn" type="button" onclick="printQuotePdf(tours[${i}])">🖨 PDF</button></td>
         </tr>`;
