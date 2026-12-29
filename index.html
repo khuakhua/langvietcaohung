@@ -82,8 +82,7 @@
     .gallery-stage { position: relative; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--gold); background: var(--plum); height: 320px; }
     .gallery-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px; background-size: cover; background-position: center; }
     .gallery-slide.active { opacity: 1; z-index: 1; }
-.gallery-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .gallery-caption { position: relative; z-index: 2; background: rgba(34,11,22,0.78); color: var(--ivory); padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(216,167,118,0.5); max-width: 78%; }
+    .gallery-caption { background: rgba(34,11,22,0.78); color: var(--ivory); padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(216,167,118,0.5); max-width: 78%; }
     .gallery-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
     .gallery-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: var(--line); cursor: pointer; }
     .gallery-dot.active { width: 26px; background: var(--rose); }
@@ -1326,106 +1325,12 @@
     function printMonthlyToursPdf() { const w = window.open("", "_blank", "width=820,height=680"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Lịch Đoàn</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Mã</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>Khách</th><th>Trạng thái</th></tr>` + tours.map(t=>`<tr><td>${t.code}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guests}</td><td>${t.status}</td></tr>`).join("") + `</table><script>window.print();<\/script></body></html>`); w.document.close(); }
     function printFinancePdf() { const w = window.open("", "_blank", "width=720,height=560"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Báo Cáo Thu Chi</h2><p>${document.getElementById("finSummary").textContent}</p><script>window.print();<\/script></body></html>`); w.document.close(); }
 
-
-    let slideTimer = null;
-
-    function normalizeMediaSrc(rawSrc = "") {
-      const s = String(rawSrc || "").trim();
-      if (!s) return "";
-      const m = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}`;
-      return s;
-    }
-
-    function detectMediaType(item = {}) {
-      const t = String(item.type || "").toLowerCase();
-      if (t === "video") return "video";
-      const src = String(item.src || item.fileName || "").toLowerCase();
-      if (/\.(mp4|webm|mov|m4v)(\?|$)/.test(src)) return "video";
-      return "image";
-    }
-
-    function renderGallery() {
-      const stage = document.getElementById("galleryStage");
-      const dots = document.getElementById("galleryDots");
-      if (!stage || !dots) return;
-      const rawList = (galleryPhotos && galleryPhotos.length) ? galleryPhotos : DEFAULT_GALLERY;
-      const list = rawList.filter(p => {
-        if (detectMediaType(p) === "video") return Boolean(normalizeMediaSrc(p.src));
-        return true;
-      });
-      const finalList = list.length ? list : DEFAULT_GALLERY;
-      if (slideIdx >= finalList.length) slideIdx = 0;
-
-      stage.innerHTML = finalList.map((p, i) => {
-        const isActive = i === slideIdx ? "active" : "";
-        const mediaType = detectMediaType(p);
-        const cleanSrc = normalizeMediaSrc(p.src);
-        const captionHtml = `<div class="gallery-caption"><b>${p.title || "越村 Viet Village"}</b><div style="font-size:0.84rem;opacity:0.92;">${p.caption || ""}</div></div>`;
-
-        if (mediaType === "video" && cleanSrc) {
-          return `<div class="gallery-slide ${isActive}" style="background:#180810;">
-            <video class="gallery-video" src="${cleanSrc}" autoplay muted loop playsinline preload="metadata"></video>
-            ${captionHtml}
-          </div>`;
-        }
-
-        const bgStyle = cleanSrc
-          ? `background-image:linear-gradient(180deg,rgba(24,8,16,0.12),rgba(24,8,16,0.72)),url('${cleanSrc}')`
-          : `background:${p.bg || "linear-gradient(135deg,#3A1625,#6D2E46)"}`;
-        return `<div class="gallery-slide ${isActive}" style="${bgStyle}">${captionHtml}</div>`;
-      }).join("");
-
-      dots.innerHTML = finalList.map((_, i) =>
-        `<button type="button" class="gallery-dot ${i === slideIdx ? "active" : ""}" onclick="slideIdx=${i};renderGallery();"></button>`
-      ).join("");
-
-      if (slideTimer) clearInterval(slideTimer);
-      if (finalList.length > 1) {
-        const current = finalList[slideIdx];
-        const delay = detectMediaType(current) === "video" ? 9000 : 4500;
-        slideTimer = setInterval(() => {
-          slideIdx = (slideIdx + 1) % finalList.length;
-          renderGallery();
-        }, delay);
-      }
-      renderAdminPhotos();
-    }
-
-    async function loadGalleryFromManifest() {
-      try {
-        const res = await fetch("./assets/gallery/manifest.json?v=" + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
-        const items = (data.items || [])
-          .filter(it => it && (it.src || it.fileName))
-          .map(it => {
-            const rawSrc = it.src || `./${it.folder || "assets/gallery"}/${it.fileName}`;
-            return {
-              type: it.type || "",
-              title: it.title || it.fileName || "越村 Viet Village",
-              caption: it.caption || "",
-              folder: it.folder || "assets/gallery",
-              fileName: it.fileName || "",
-              src: normalizeMediaSrc(rawSrc)
-            };
-          })
-          .filter(it => detectMediaType(it) !== "video" || Boolean(it.src));
-        const hasCustomLocal = localStorage.getItem(GALLERY_KEY);
-        if (items.length && !hasCustomLocal) {
-          galleryPhotos = items;
-          renderGallery();
-        }
-      } catch (_) {}
-    }
-
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     applyCfg(loadCfg());
     applyLang("vi");
     refreshPay();
     document.getElementById("autoNotePreview").textContent = buildQuoteText(lastOrder);
     renderGallery();
-    loadGalleryFromManifest();
     renderStaging();
     renderAdmin();
     drawPie();

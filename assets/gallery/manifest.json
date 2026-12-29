@@ -1,22 +1,5 @@
 {
   "folder": "assets/gallery",
-  "description": "Danh sach anh & video tu dong trinh chieu 越村 Viet Village",
-  "items": [
-    {
-      "type": "image",
-      "folder": "assets/gallery/banquet",
-      "fileName": "tiec-1.jpg",
-      "src": "./assets/gallery/banquet/tiec-1.jpg",
-      "title": "Set Banquet 越村 Viet Village • Phở & Hải Sản Cao Hùng",
-      "caption": "Nước dùng ninh chậm 18 giờ, phục vụ chuẩn xác cho đoàn 10–50+ khách."
-    },
-    {
-      "type": "video",
-      "folder": "assets/gallery/space",
-      "fileName": "khong-gian-demo.mp4",
-      "src": "",
-      "title": "Video Không Gian & Bếp 越村 Viet Village",
-      "caption": "Điền link .mp4 (hoặc bỏ file vào assets/gallery/space/) để tự động phát lặp."
-    }
-  ]
+  "description": "Thư mục lưu ảnh tiệc & món ăn 越村 Viet Village (Kaohsiung)",
+  "items": []
 }
