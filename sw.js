@@ -1,4 +1,4 @@
-const CACHE_NAME = "viet-village-v16.4-github-complete";
+const CACHE_NAME = "viet-village-v16.6-media-slideshow";
 const ASSETS = ["/", "/index.html", "/manifest.webmanifest"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
