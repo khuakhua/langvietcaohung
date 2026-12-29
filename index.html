@@ -11,13 +11,15 @@
   <title>越村 Viet Village — Atelier Dining & Banquet (Kaohsiung)</title>
   <style>
     :root {
-      --rose: #6D2E46; --plum: #3A1625; --gold: #D8A776; --gold-soft: #F3E2CC;
-      --ivory: #FFFDF9; --petal: #F9EFF2; --ink: #2B1620; --muted: #6F5260;
-      --line: #EBD5DC; --ok: #15803D; --warn: #B45309; --danger: #B91C1C;
+      --rose: #2E473B; --plum: #1E3028; --gold: #B8925A; --gold-soft: #E8DCC8;
+      --ivory: #FAF7F2; --petal: #F4EFE6; --ink: #2C221E; --muted: #6E6058;
+      --line: #E6DDD0; --ok: #2E6B3E; --warn: #B45309; --danger: #9B2C2C;
       --line-green: #06C755; --zalo: #0068FF; --tele: #229ED9;
+      --ind-cream: #FAF7F2; --ind-paper: #F4EFE6; --ind-ink: #2C221E;
+      --ind-muted: #6E6058; --ind-emerald: #2E473B; --ind-gold: #B8925A; --ind-line: #E6DDD0;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Plus Jakarta Sans", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif; background: radial-gradient(circle at top right, #FCEFF3 0%, var(--ivory) 42%, var(--petal) 100%); color: var(--ink); line-height: 1.58; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif; background: var(--ind-cream); color: var(--ind-ink); line-height: 1.62; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 18px; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: linear-gradient(120deg, var(--plum), var(--rose)); color: var(--ivory); padding: 14px 18px; border-radius: 22px; border: 1px solid rgba(216,167,118,0.55); box-shadow: 0 12px 32px rgba(58,22,37,0.16); }
     .brand { display: flex; align-items: center; gap: 14px; }
@@ -86,10 +88,12 @@
     .gallery-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; display: flex; align-items: flex-end; justify-content: flex-start; padding: 20px; background: #1A1412; cursor: zoom-in; }
     .gallery-slide.active { opacity: 1; z-index: 1; }
     .gallery-video, .gallery-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: -webkit-optimize-contrast; filter: contrast(1.02) saturate(1.03) brightness(1.01); }
-    .gallery-caption { position: relative; z-index: 2; background: rgba(34,11,22,0.78); color: var(--ivory); padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(216,167,118,0.5); max-width: 78%; }
-    .gallery-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
-    .gallery-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: var(--line); cursor: pointer; }
-    .gallery-dot.active { width: 26px; background: var(--rose); }
+    .gallery-caption { position: relative; z-index: 2; background: rgba(30,48,40,0.84); color: var(--ind-cream); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(184,146,90,0.6); max-width: 78%; }
+    .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+    .gallery-nav-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--ind-gold); background: #FFFFFF; color: var(--ind-emerald); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .gallery-nav-btn:hover { background: var(--ind-emerald); color: var(--ind-cream); border-color: var(--ind-emerald); }
+    .gallery-counter { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--ind-emerald); letter-spacing: 0.08em; min-width: 72px; text-align: center; }
+    .gallery-dots { display: none; }
 
 
     .stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -368,8 +372,19 @@
       </section>
 
       <section class="card">
-        <h2 id="galleryHeading">✨ Không Gian Tiệc & Ẩm Thực Thực Tế (Tự Động Chuyển Động)</h2>
+        <h2 id="galleryHeading" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:var(--ind-emerald);margin-bottom:14px;">Không Gian &amp; Ẩm Thực Thực Tế</h2>
         <div class="gallery-stage" id="galleryStage"></div>
+        <div class="gallery-nav" aria-label="Điều hướng bộ sưu tập ảnh">
+          <button type="button" class="gallery-nav-btn" onclick="stepGallery(-1)" aria-label="Ảnh trước">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Trước
+          </button>
+          <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+          <button type="button" class="gallery-nav-btn" onclick="stepGallery(1)" aria-label="Ảnh tiếp">
+            Tiếp
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
         <div class="gallery-dots" id="galleryDots"></div>
       </section>
 
@@ -1529,6 +1544,13 @@
       return "image";
     }
 
+    function stepGallery(delta) {
+      const list = (galleryPhotos && galleryPhotos.length) ? galleryPhotos : DEFAULT_GALLERY;
+      if (!list.length) return;
+      slideIdx = (slideIdx + delta + list.length) % list.length;
+      renderGallery();
+    }
+
     function renderGallery() {
       const stage = document.getElementById("galleryStage");
       const dots = document.getElementById("galleryDots");
@@ -1566,9 +1588,9 @@
         return `<div class="gallery-slide ${isActive}" style="${bgStyle}">${captionHtml}</div>`;
       }).join("");
 
-      dots.innerHTML = finalList.map((_, i) =>
-        `<button type="button" class="gallery-dot ${i === slideIdx ? "active" : ""}" onclick="slideIdx=${i};renderGallery();"></button>`
-      ).join("");
+      const counterEl = document.getElementById("galleryCounter");
+      if (counterEl) counterEl.textContent = `${slideIdx + 1} / ${finalList.length}`;
+      if (dots) dots.innerHTML = "";
 
       if (slideTimer) clearInterval(slideTimer);
       if (finalList.length > 1) {
