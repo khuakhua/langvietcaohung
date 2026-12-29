@@ -197,6 +197,56 @@
       .ind-map-actions { grid-template-columns: 1fr; }
       .indochine-hero { padding: 20px; }
     }
+
+    /* === Taiwan Top-1 Hospitality Polish (v18.0) === */
+    .open-status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(250, 247, 242, 0.14); border: 1px solid rgba(232, 220, 200, 0.55);
+      color: var(--ind-cream); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #6EE7B7; box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.25); }
+    .signature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    @media (max-width: 860px) { .signature-grid { grid-template-columns: 1fr; } }
+    .sig-card {
+      background: #FFFFFF; border: 1px solid var(--ind-line); border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 8px 22px rgba(44, 34, 30, 0.04);
+    }
+    .sig-badge {
+      display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+      background: var(--ind-paper); border: 1px solid rgba(184, 146, 90, 0.5);
+      color: var(--ind-emerald); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .sig-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.32rem; font-weight: 700; color: var(--ind-emerald); margin: 0; }
+    .sig-price { font-size: 0.92rem; font-weight: 800; color: var(--ind-gold); }
+    .sig-desc { font-size: 0.85rem; color: var(--ind-muted); margin: 0; line-height: 1.6; }
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(24, 20, 18, 0.9); backdrop-filter: blur(6px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; gap: 14px;
+    }
+    .lightbox-img { max-width: 94vw; max-height: 78vh; object-fit: contain; border-radius: 16px; border: 1.5px solid var(--ind-gold); background: #14100E; }
+    .lightbox-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; color: var(--ind-cream); }
+    .sticky-concierge {
+      position: fixed; right: 18px; bottom: 18px; z-index: 900;
+      display: flex; gap: 8px; align-items: center;
+      background: rgba(30, 48, 40, 0.95); border: 1px solid var(--ind-gold);
+      padding: 8px 12px; border-radius: 999px; box-shadow: 0 14px 32px rgba(30, 48, 40, 0.25);
+    }
+    .sticky-concierge a, .sticky-concierge button {
+      border: none; border-radius: 999px; padding: 7px 12px; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .sticky-book { background: var(--ind-gold); color: var(--ind-ink); }
+    .sticky-chat { background: var(--ind-cream); color: var(--ind-emerald); }
+    .vv-toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10000;
+      background: var(--ind-emerald); color: var(--ind-cream); border: 1px solid var(--ind-gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(30, 48, 40, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -237,6 +287,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button class="btn active" id="btnClient" onclick="switchView('client')" data-i18n="navBook">Đặt Tiệc</button>
         <button class="btn" id="btnAdmin" onclick="requestAdminAccess()" data-i18n="navAdmin">🔒 Console Quản Trị</button>
+        <span class="open-status-pill" id="openStatusPill"><span class="open-dot"></span><span>Giờ mở cửa · 11:00–21:30</span></span>
         <select class="lang-select" id="langSelect" onchange="applyLang(this.value)">
           <option value="vi">🇻🇳 Tiếng Việt</option>
           <option value="zh">🇹🇼 繁體中文</option>
@@ -386,6 +437,31 @@
           </button>
         </div>
         <div class="gallery-dots" id="galleryDots"></div>
+      </section>
+
+      <section class="card" aria-label="Thực đơn đặc trưng">
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:var(--ind-emerald);margin-bottom:6px;">Thực Đơn Đặc Trưng &amp; Tiệc Đoàn</h2>
+        <div style="font-size:0.86rem;color:var(--ind-muted);margin-bottom:12px;">Chuẩn bị theo nhịp phục vụ của từng đoàn — thanh lịch, đúng giờ và cân bằng vị giác.</div>
+        <div class="signature-grid">
+          <div class="sig-card">
+            <span class="sig-badge">SIGNATURE · TOUR</span>
+            <h3 class="sig-title">Set Phở &amp; Cơm Nhà Cao Hùng</h3>
+            <div class="sig-price">250 TWD / khách</div>
+            <p class="sig-desc">Nước dùng ninh chậm thảo mộc, gỏi cuốn thanh mát, món mặn đậm đà và tráng miệng nhẹ nhàng.</p>
+          </div>
+          <div class="sig-card">
+            <span class="sig-badge">ATELIER BANQUET</span>
+            <h3 class="sig-title">Set Yến Tiệc Đông Dương</h3>
+            <div class="sig-price">350 TWD / khách</div>
+            <p class="sig-desc">Tăng cường hải sản tươi bản địa, chả giò thủ công và trình bày đồng bộ cho đoàn 10–50+ khách.</p>
+          </div>
+          <div class="sig-card">
+            <span class="sig-badge">VIP GALA</span>
+            <h3 class="sig-title">VIP Gala Tasting</h3>
+            <div class="sig-price">500 TWD / khách</div>
+            <p class="sig-desc">Thực đơn tuyển chọn cao cấp, ưu tiên không gian riêng tư và nhịp phục vụ linh hoạt theo lịch trình.</p>
+          </div>
+        </div>
       </section>
 
       <section class="card">
@@ -635,6 +711,24 @@
       </section>
     </div>
 
+    <div id="lightboxModal" class="lightbox-backdrop hidden" onclick="closeLightbox(event)">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Xem ảnh phóng to" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-size:0.88rem;max-width:65vw;"></span>
+        <button type="button" class="btn gold" onclick="stepGallery(-1);syncLightbox();">Trước</button>
+        <button type="button" class="btn gold" onclick="stepGallery(1);syncLightbox();">Tiếp</button>
+        <a id="lightboxRawLink" class="btn" href="#" target="_blank" rel="noopener">Mở ảnh gốc</a>
+        <button type="button" class="btn" onclick="closeLightbox()">Đóng</button>
+      </div>
+    </div>
+
+    <div class="sticky-concierge" aria-label="Đặt bàn nhanh">
+      <button type="button" class="sticky-book" onclick="document.getElementById('bookingForm')?.scrollIntoView({behavior:'smooth'});">Đặt bàn ngay</button>
+      <a class="sticky-chat" href="https://line.me/ti/p/~@vietvillage_kh" target="_blank" rel="noopener">LINE</a>
+    </div>
+
+    <div id="vvToast" class="vv-toast hidden"></div>
+
     <footer>
       <div style="display:inline-block;margin-bottom:6px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="210" height="88" aria-label="Logo Viet Village - 越村">
   <defs>
@@ -669,6 +763,14 @@
 
   <script>
     const LOGO_INLINE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="210" height="88" aria-label="Logo Viet Village - 越村">   <defs>     <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">       <stop offset="0%" stop-color="#F6D48B"/>       <stop offset="100%" stop-color="#C98A3A"/>     </linearGradient>     <linearGradient id="lotusGrad" x1="0" y1="0" x2="0" y2="1">       <stop offset="0%" stop-color="#F8A8C0"/>       <stop offset="100%" stop-color="#C2416C"/>     </linearGradient>   </defs>   <rect x="2" y="2" width="256" height="106" rx="20" fill="#FFFDF9" stroke="#D8A776" stroke-width="2.5"/>   <path d="M18 52 L54 16 L88 52 Q53 60 18 52 Z" fill="url(#hatGrad)" stroke="#7A4B16" stroke-width="1.5"/>   <path d="M36 34 L70 34 M27 43 L79 43" stroke="#9C6521" stroke-width="1" opacity="0.55"/>   <path d="M40 50 Q26 78 58 84 Q78 88 92 78" fill="none" stroke="#6D2E46" stroke-width="3.5" stroke-linecap="round"/>   <g transform="translate(215, 36)">     <path d="M0 -18 Q-10 -2 0 12 Q10 -2 0 -18 Z" fill="url(#lotusGrad)"/>     <path d="M-2 -12 Q-18 -6 -12 10 Q-4 4 -2 -12 Z" fill="url(#lotusGrad)" opacity="0.88"/>     <path d="M2 -12 Q18 -6 12 10 Q4 4 2 -12 Z" fill="url(#lotusGrad)" opacity="0.88"/>     <path d="M-16 14 Q0 22 16 14 Q0 10 -16 14 Z" fill="#4E8B57"/>   </g>   <text x="135" y="42" text-anchor="middle" font-family="serif" font-size="28" font-weight="800" fill="#6D2E46" letter-spacing="2">越村</text>   <text x="142" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" font-weight="700" fill="#8C3B2B">Viet Village</text>   <text x="142" y="88" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2E6B3E" letter-spacing="0.6">Nhà hàng Việt Nam</text> </svg>';
+    function escapeHtml(s = "") {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
     const INITIAL_TOURS = [
       { code: "VV1901", date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "Hoàng Thị Ánh (Hoàng Phụng)", phone: "0916-092-857", guests: 10, price: 250, status: "Đã cọc 30%" },
       { code: "VV1902", date: "2026-12-19", meal: "Bữa tối", company: "Công ty Cát Khang (吉康)", guide: "A Long (阿龍)", phone: "", guests: 30, price: 250, status: "Đã cọc 30%" },
@@ -1266,7 +1368,7 @@
         `Hotline TW: ${cfg.phone} | Zalo: ${cfg.zalo} | LINE: ${cfg.line}`
       ].join("\n");
     }
-    function copyQuoteText() { navigator.clipboard?.writeText(buildQuoteText(lastOrder)); alert("Đã sao chép báo giá!"); }
+    function copyQuoteText() { navigator.clipboard?.writeText(buildQuoteText(lastOrder)); showToast("Đã sao chép báo giá chuẩn 5 sao."); }
 
     function printQuotePdf(o) {
       if (!o) return;
@@ -1508,7 +1610,7 @@
       let a = "Đã ghi nhận! Liên hệ Hotline TW +886.970390277 / Zalo +8860970390277.";
       if (/đổi|hủy|24|48|sĩ số/i.test(q)) a = "Được phép đổi sĩ số trước 24h (<30 khách) hoặc 48h (≥30 khách).";
       if (/18:20|nhanh|xe/i.test(q)) a = "Ca gấp 18:20 được gắn nhãn EXPRESS để bếp ưu tiên.";
-      document.getElementById("chatBox").innerHTML += `<div class="msg user">${q}</div><div class="msg bot">${a}</div>`;
+      document.getElementById("chatBox").innerHTML += `<div class="msg user">${escapeHtml(q)}</div><div class="msg bot">${escapeHtml(a)}</div>`;
       faqs.unshift({ q, a }); localStorage.setItem(FAQ_KEY, JSON.stringify(faqs));
       document.getElementById("chatInput").value = ""; renderFaq();
     }
@@ -1544,8 +1646,13 @@
       return "image";
     }
 
+    function getActiveGalleryList() {
+      const rawList = (galleryPhotos && galleryPhotos.length) ? galleryPhotos : DEFAULT_GALLERY;
+      const list = rawList.filter(p => detectMediaType(p) !== "video" || Boolean(normalizeMediaSrc(p.src)));
+      return list.length ? list : DEFAULT_GALLERY;
+    }
     function stepGallery(delta) {
-      const list = (galleryPhotos && galleryPhotos.length) ? galleryPhotos : DEFAULT_GALLERY;
+      const list = getActiveGalleryList();
       if (!list.length) return;
       slideIdx = (slideIdx + delta + list.length) % list.length;
       renderGallery();
@@ -1567,7 +1674,7 @@
         const isActive = i === slideIdx ? "active" : "";
         const mediaType = detectMediaType(p);
         const cleanSrc = normalizeMediaSrc(p.src);
-        const captionHtml = `<div class="gallery-caption"><b>${p.title || "越村 Viet Village"}</b><div style="font-size:0.84rem;opacity:0.92;">${p.caption || ""}</div></div>`;
+        const captionHtml = `<div class="gallery-caption"><b>${escapeHtml(p.title || "越村 Viet Village")}</b><div style="font-size:0.84rem;opacity:0.92;">${escapeHtml(p.caption || "")}</div></div>`;
 
         if (mediaType === "video" && cleanSrc) {
           return `<div class="gallery-slide ${isActive}" style="background:#180810;">
@@ -1647,13 +1754,47 @@
     refreshPay();
     document.getElementById("autoNotePreview").textContent = buildQuoteText(lastOrder);
 
-    document.getElementById("galleryStage")?.addEventListener("click", () => {
+
+    function showToast(msg) {
+      const t = document.getElementById("vvToast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__vvToastTimer);
+      window.__vvToastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+    function openLightbox() {
       const activeImg = document.querySelector(".gallery-slide.active img");
-      if (activeImg && activeImg.src) window.open(activeImg.src, "_blank");
+      if (!activeImg || !activeImg.src) return;
+      const modal = document.getElementById("lightboxModal");
+      if (!modal) return;
+      syncLightbox();
+      modal.classList.remove("hidden");
+    }
+    function syncLightbox() {
+      const list = getActiveGalleryList();
+      const item = list[slideIdx] || {};
+      const src = normalizeMediaSrc(item.src || "");
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      const raw = document.getElementById("lightboxRawLink");
+      if (img && src) img.src = src;
+      if (cap) cap.textContent = `${item.title || "越村 Viet Village"} — ${slideIdx + 1}/${list.length}`;
+      if (raw && src) raw.href = src;
+    }
+    function closeLightbox(e) {
+      if (e && e.target && e.target.id !== "lightboxModal") return;
+      document.getElementById("lightboxModal")?.classList.add("hidden");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.getElementById("lightboxModal")?.classList.add("hidden");
     });
+
+    document.getElementById("galleryStage")?.addEventListener("click", openLightbox);
     renderGallery();
     loadGalleryFromManifest();
     renderStaging();
+    renderGroupSummary();
     renderAdmin();
     drawPie();
   </script>
