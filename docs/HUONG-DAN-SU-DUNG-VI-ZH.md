@@ -23,16 +23,16 @@
 
 ---
 
-## 2. Dành Cho Chủ Quán / Quản Trị Viên (管理員操作 — PIN: `030288`)
+## 2. Dành Cho Chủ Quán / Quản Trị Viên (管理員操作 — PIN: `020288`)
 
 ### Tiếng Việt
-1. **Mở Console Quản Trị:** Bấm **🔒 Console Quản Trị** ở góc trên → nhập mã PIN **`030288`**.
+1. **Mở Console Quản Trị:** Bấm **🔒 Console Quản Trị** ở góc trên → nhập mã PIN **`020288`**.
 2. **Lọc tổng đoàn:** Dùng các nút **`Theo Ngày` / `Theo Giờ / Ca` / `Theo Tháng` / `Theo Năm` / `Tất cả`** để xem số đoàn, tổng khách, cọc 30% và dư 70% (tự loại trừ đơn đã hủy).
 3. **Quản lý ảnh Slideshow (AI mô tả):** Chọn thư mục (`assets/gallery/...`), chọn phong cách mô tả AI, nạp nhiều ảnh 1 lần → xem lại/chỉnh sửa trong **Danh Sách Chờ Duyệt** → bấm **Xác Nhận Úp Lên Slideshow**.
 4. **Đổi trạng thái cọc & Audit Log:** Chuyển trạng thái (`Chờ cọc 30%` / `Đã cọc 30%` / `Hoàn tất` / `Đã hủy`). Mọi thay đổi đều được lưu vào **Nhật Ký Thay Đổi (Audit Log)**.
 
 ### 繁體中文（台灣標準）
-1. **進入管理後台：** 點擊右上角 **🔒 營運管理台**，輸入 PIN 碼 **`030288`**。
+1. **進入管理後台：** 點擊右上角 **🔒 營運管理台**，輸入 PIN 碼 **`020288`**。
 2. **團體彙總篩選：** 可切換 **依日期／依時段／依月份／依年份／全部**，即時統計有效團數、總人數、已收 30% 訂金與待收 70% 尾款（自動排除已取消訂單）。
 3. **多圖上傳與 AI 文案：** 選擇資料夾（`assets/gallery/...`）與 AI 文案風格，一次選取多張照片 → 於 **待審核清單** 預覽並修改文字 → 點擊 **確認發布至輪播**。
 4. **訂金狀態與稽核紀錄：** 可更新每筆團體狀態（`待付30%訂金`／`已付30%訂金`／`已完成`／`已取消`），所有操作皆會自動寫入 **操作稽核紀錄（Audit Log）**。
