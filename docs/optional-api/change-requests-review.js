@@ -1,4 +1,4 @@
-import { calculateBookingAmounts } from "../lib/booking-utils.js";
+import { calculateBookingAmounts } from "../../lib/booking-utils.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

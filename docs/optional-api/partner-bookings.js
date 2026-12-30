@@ -1,4 +1,4 @@
-import { hashToken } from "../lib/auth-utils.js";
+import { hashToken } from "../../lib/auth-utils.js";
 
 async function resolvePartnerSession(req) {
   const auth = req.headers["authorization"] || "";

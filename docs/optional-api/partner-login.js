@@ -1,4 +1,4 @@
-import { createSessionToken, hashToken, verifyPassword } from "../lib/auth-utils.js";
+import { createSessionToken, hashToken, verifyPassword } from "../../lib/auth-utils.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

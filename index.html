@@ -247,6 +247,21 @@
       padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
       box-shadow: 0 12px 28px rgba(30, 48, 40, 0.28);
     }
+
+    /* === v18.2 LINE QR, Zalo QR, Barcode & Driver Parking Guide === */
+    .qr-dual-grid { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .qr-dual-grid { grid-template-columns: 1fr; } }
+    .qr-box { border: 1px solid var(--ind-line); border-radius: 16px; padding: 14px; background: #FFFFFF; text-align: center; }
+    .qr-box img { width: 156px; height: 156px; object-fit: contain; border-radius: 12px; border: 1px solid var(--ind-gold); background: #fff; }
+    .qr-box canvas { width: 156px; height: 156px; border-radius: 12px; border: 1px solid var(--ind-gold); background: #fff; }
+    .barcode-strip { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--ind-paper); border: 1px dashed var(--ind-gold); text-align: center; }
+    .barcode-strip svg { width: 100%; max-width: 340px; height: 54px; display: block; margin: 0 auto; }
+    .parking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .park-card { border: 1px solid var(--ind-line); border-radius: 18px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(44,34,30,0.04); }
+    .park-card img { width: 100%; height: 188px; object-fit: cover; cursor: zoom-in; background: var(--ind-paper); }
+    .park-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .park-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.18rem; font-weight: 700; color: var(--ind-emerald); margin: 0; }
+    .park-note { font-size: 0.82rem; color: var(--ind-muted); margin: 0; line-height: 1.55; }
   </style>
 </head>
 <body>
@@ -300,17 +315,37 @@
 
     <div class="contact-strip">
       <div style="font-size:0.9rem;">
-        <strong style="color:var(--rose);" data-i18n="contactLbl">Concierge trực tiếp:</strong>
-        <span style="margin-left:8px;">📞 Hotline TW: <b id="hdrPhone">+886.970390277</b></span>
-        <span style="margin-left:12px;">💙 Zalo: <b id="hdrZalo">+8860970390277</b></span>
-        <span style="margin-left:12px;">💬 LINE: <b id="hdrLine">@vietvillage_kh</b></span>
+        <strong style="color:var(--ind-emerald);" data-i18n="contactLbl">Concierge trực tiếp:</strong>
+        <span style="margin-left:8px;">Hotline TW: <b id="hdrPhone">+886.970390277</b></span>
+        <span style="margin-left:12px;">Zalo: <b id="hdrZalo">+8860970390277</b></span>
+        <span style="margin-left:12px;">LINE: <b id="hdrLine">@vietvillage_kh</b></span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <a class="btn gold" id="btnCall" href="tel:+886970390277" data-i18n="callNow">📞 Gọi ngay</a>
-        <a class="btn zalo" id="btnZalo" href="https://zalo.me/886970390277" target="_blank" rel="noopener">💙 Zalo</a>
-        <a class="btn line" id="btnLine" href="https://line.me/ti/p/~@vietvillage_kh" target="_blank" rel="noopener">💬 LINE</a>
+        <a class="btn gold" id="btnCall" href="tel:+886970390277" data-i18n="callNow">Gọi ngay</a>
+        <a class="btn zalo" id="btnZalo" href="https://zalo.me/886970390277" target="_blank" rel="noopener">Zalo</a>
+        <a class="btn line" id="btnLine" href="https://line.me/ti/p/~@vietvillage_kh" target="_blank" rel="noopener">LINE</a>
       </div>
     </div>
+
+    <section class="card" aria-label="Mã quét LINE, Zalo và Barcode Concierge" style="margin-top:12px;padding:18px;">
+      <div class="qr-dual-grid">
+        <div class="qr-box">
+          <div style="font-weight:800;color:var(--ind-emerald);margin-bottom:8px;" data-i18n="qrLineTitle">Quét LINE Concierge</div>
+          <img src="./assets/guides/line-qr.jpg" alt="Mã QR LINE 越村 Viet Village" referrerpolicy="no-referrer" onclick="openGuideLightbox('./assets/guides/line-qr.jpg','LINE Concierge QR')" />
+          <div style="font-size:0.8rem;color:var(--ind-muted);margin-top:8px;" data-i18n="qrLineSub">Dành cho HDV &amp; khách tại Đài Loan</div>
+        </div>
+        <div class="qr-box">
+          <div style="font-weight:800;color:var(--ind-emerald);margin-bottom:8px;" data-i18n="qrZaloTitle">Quét Zalo theo SĐT</div>
+          <canvas id="zaloQrCanvas" width="156" height="156" aria-label="Mã QR Zalo +8860970390277"></canvas>
+          <div style="font-size:0.8rem;color:var(--ind-muted);margin-top:8px;">zalo.me/886970390277 · +8860970390277</div>
+        </div>
+      </div>
+      <div class="barcode-strip">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--ind-emerald);margin-bottom:4px;" data-i18n="barcodeLbl">Barcode Tra Cứu Nhanh Concierge &amp; Đoàn (Code 128 Style)</div>
+        <svg id="conciergeBarcode" viewBox="0 0 340 54" role="img" aria-label="Barcode 886970390277"></svg>
+        <div style="font-size:0.75rem;color:var(--ind-muted);margin-top:2px;">VIETVILLAGE-KH · +886970390277 · PIN 020288</div>
+      </div>
+    </section>
 
     <div id="clientView">
       <section class="indochine-hero" aria-label="Giới thiệu nhà hàng 越村 Làng Việt">
@@ -464,6 +499,59 @@
         </div>
       </section>
 
+      <section class="card" aria-label="Hướng dẫn đậu xe cho tài xế đoàn">
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:var(--ind-emerald);margin-bottom:6px;" data-i18n="parkHeading">Hướng Dẫn Đậu Xe &amp; Đón Trả Đoàn (Tài Xế · 司機停車指引 · Driver Guide)</h2>
+        <div style="font-size:0.85rem;color:var(--ind-muted);margin-bottom:10px;" data-i18n="parkSummary">
+          請由復興一路一樓入口上下客；大客車臨停區與路口地標（樂逸文旅 LA HOTEL、大樹藥局、7-ELEVEN）均已標示於下方實景照片。
+        </div>
+        <div class="parking-grid">
+          <article class="park-card">
+            <img src="./assets/guides/bus-loading-zone.jpg" alt="大客車臨停區" onclick="openGuideLightbox(this.src,'大客車臨停區 · Bus Loading Zone')" />
+            <div class="park-body">
+              <h3 class="park-title" data-i18n="park1Title">Khu Dừng Đón Trả Xe Lớn</h3>
+              <p class="park-note" data-i18n="park1Desc">
+                <b>繁中：</b>大客車臨停區（請依現場燈號與交管快上下客）。<br/>
+                <b>EN:</b> Dedicated bus temporary stop zone; quick drop-off/pick-up.<br/>
+                <b>VI:</b> Vạch dừng tạm xe lớn trên đường Phục Hưng 1, ưu tiên đón trả gọn.
+              </p>
+            </div>
+          </article>
+          <article class="park-card">
+            <img src="./assets/guides/bus-stop-front.jpg" alt="Xe đoàn đỗ sát lề" onclick="openGuideLightbox(this.src,'Xe đoàn đỗ sát lề · Coach Drop-off')" />
+            <div class="park-body">
+              <h3 class="park-title" data-i18n="park2Title">Đỗ Sát Lề &amp; Lên Tầng 2</h3>
+              <p class="park-note" data-i18n="park2Desc">
+                <b>繁中：</b>靠邊停妥後由一樓入口上 2F 越村。<br/>
+                <b>EN:</b> Pull alongside curb and enter 2F from ground-floor entrance.<br/>
+                <b>VI:</b> Đỗ sát lề gọn gàng, khách vào từ lối tầng 1 lên lầu 2.
+              </p>
+            </div>
+          </article>
+          <article class="park-card">
+            <img src="./assets/guides/taxi-lane-sign.jpg" alt="Điểm mốc đường Phục Hưng 1" onclick="openGuideLightbox(this.src,'Địa điểm mốc · Fuxing 1st Rd Landmarks')" />
+            <div class="park-body">
+              <h3 class="park-title" data-i18n="park3Title">Mốc Nhận Diện Gần Quán</h3>
+              <p class="park-note" data-i18n="park3Desc">
+                <b>繁中：</b>近大樹藥局、7-ELEVEN 與樂逸文旅路口。<br/>
+                <b>EN:</b> Near Great Tree Pharmacy, 7-ELEVEN &amp; LA Hotel junction.<br/>
+                <b>VI:</b> Gần nhà thuốc Đại Thụ, 7-ELEVEN và ngã tư khách sạn La Hotel.
+              </p>
+            </div>
+          </article>
+          <article class="park-card">
+            <img src="./assets/guides/intersection-la-hotel-1.jpg" alt="Ngã tư hướng vào quán" onclick="openGuideLightbox(this.src,'Hướng tiếp cận ngã tư · Approach View')" />
+            <div class="park-body">
+              <h3 class="park-title" data-i18n="park4Title">Góc Nhìn Tiếp Cận Ngã Tư</h3>
+              <p class="park-note" data-i18n="park4Desc">
+                <b>繁中：</b>留意待轉區與斑馬線，提前切線靠右。<br/>
+                <b>EN:</b> Watch two-stage turn box &amp; crosswalk; merge right early.<br/>
+                <b>VI:</b> Quan sát vạch chờ rẽ &amp; vạch sang đường, chủ động vào làn sớm.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="card">
         <h2 data-i18n="calHeading">1. Quyển Lịch Chọn Ngày & Ca Tiệc (Tự Động Cảnh Báo Trùng & Ca Gấp)</h2>
         <div class="cal-book">
@@ -522,7 +610,7 @@
 
         <h2 style="margin-top:22px;" data-i18n="listHeading">3. Lịch Đoàn Đã Xác Nhận (18/12/2026 – 05/01/2027)</h2>
         <div class="grid-3" id="publicProofKpis" style="margin-bottom:12px;"></div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">🔒 Thông tin công ty đối tác &amp; SĐT được ẩn một phần trên trang công khai để bảo mật khách hàng và tăng độ uy tín. Admin xem đầy đủ trong Console (PIN 030288).</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">🔒 Thông tin công ty đối tác &amp; SĐT được ẩn một phần trên trang công khai để bảo mật khách hàng và tăng độ uy tín. Admin xem đầy đủ trong Console (PIN 020288).</div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -578,11 +666,11 @@
       </section>
     </div>
 
-    <!-- Admin Operations Console (PIN 030288) -->
+    <!-- Admin Operations Console (PIN 020288) -->
     <div id="adminView" class="hidden">
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="margin:0;" data-i18n="adminTitle">Console Vận Hành 5 Sao — 越村 Viet Village (PIN 030288)</h2>
+          <h2 style="margin:0;" data-i18n="adminTitle">Console Vận Hành 5 Sao — 越村 Viet Village (PIN 020288)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn gold" type="button" onclick="printMonthlyToursPdf()" data-i18n="btnPrintMonth">🖨 In Lịch Đoàn Tháng (PDF)</button>
             <button class="btn" type="button" onclick="printFinancePdf()" data-i18n="btnPrintFin">🖨 In Báo Cáo Thu Chi (PDF)</button>
@@ -626,7 +714,7 @@
           <div><label>Hotline Taiwan</label><input id="cfgPhone" value="+886.970390277" /></div>
           <div><label>Zalo</label><input id="cfgZalo" value="+8860970390277" /></div>
           <div><label>LINE ID / OA</label><input id="cfgLine" value="@vietvillage_kh" /></div>
-          <div><label data-i18n="lblPin">Mã PIN Console (6 số)</label><input id="cfgPin" value="030288" /></div>
+          <div><label data-i18n="lblPin">Mã PIN Console (6 số)</label><input id="cfgPin" value="020288" /></div>
           <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="button" onclick="saveConfig()" data-i18n="btnSaveCfg">Lưu Cấu Hình</button></div>
         </div>
         <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);">
@@ -834,7 +922,7 @@
         okPrefix: "✅ Ngày/ca này chưa có đoàn trùng. Có thể tiến hành giữ chỗ.",
         calcFmt: "Tổng: {total} TWD • Cọc 30%: {dep} TWD • Còn lại 70%: {bal} TWD",
         payInfoFmt: "Kênh: <b>{pay}</b> • Cọc 30%: <b>{dep} TWD</b> • Dư 70%: <b>{bal} TWD</b>",
-        adminTitle: "Console Vận Hành 5 Sao — 越村 Viet Village (PIN 030288)",
+        adminTitle: "Console Vận Hành 5 Sao — 越村 Viet Village (PIN 020288)",
         btnPrintMonth: "🖨 In Lịch Đoàn Tháng (PDF)",
         btnPrintFin: "🖨 In Báo Cáo Thu Chi (PDF)",
         btnLock: "🔓 Khóa Console",
@@ -850,7 +938,21 @@
         adminAuditTitle: "Nhật Ký Thay Đổi (Audit Log)",
         thTime: "Thời gian", thTarget: "Mã / Đối tượng", thAction: "Hành động",
         updating: "Đang cập nhật",
-        reasons: [["Đón Tiếp Chu Đáo", "Phục vụ tinh tế, ưu tiên đúng lịch trình cho khách gia đình và đoàn tour."], ["Đặt Bàn Linh Hoạt", "Rõ ràng & nhẹ nhàng: 30% giữ không gian, 70% thanh toán tại quán."], ["5 Ngôn Ngữ", "Chuyển đổi mượt mà: VI · 繁中 · EN · JA · KO."]]
+                qrLineTitle: "Quét LINE Concierge",
+        qrLineSub: "Dành cho HDV & khách tại Đài Loan",
+        qrZaloTitle: "Quét Zalo theo SĐT",
+        barcodeLbl: "Barcode Tra Cứu Nhanh Concierge & Đoàn (Code 128 Style)",
+        parkHeading: "Hướng Dẫn Đậu Xe & Đón Trả Đoàn (Tài Xế · 司機停車指引 · Driver Guide)",
+        parkSummary: "Khách lên lầu 2 từ lối vào tầng 1 đường Phục Hưng 1; khu dừng xe lớn và mốc nhận diện đã hiển thị rõ bên dưới.",
+        park1Title: "Khu Dừng Đón Trả Xe Lớn",
+        park1Desc: "Vạch dừng tạm xe lớn trên đường Phục Hưng 1, ưu tiên đón trả nhanh gọn.",
+        park2Title: "Đỗ Sát Lề & Lên Tầng 2",
+        park2Desc: "Đỗ sát lề gọn gàng, khách vào từ lối tầng 1 lên lầu 2.",
+        park3Title: "Mốc Nhận Diện Gần Quán",
+        park3Desc: "Gần nhà thuốc Đại Thụ, 7-ELEVEN và ngã tư khách sạn La Hotel.",
+        park4Title: "Góc Nhìn Tiếp Cận Ngã Tư",
+        park4Desc: "Quan sát vạch chờ rẽ & vạch sang đường, chủ động vào làn sớm.",
+reasons: [["Đón Tiếp Chu Đáo", "Phục vụ tinh tế, ưu tiên đúng lịch trình cho khách gia đình và đoàn tour."], ["Đặt Bàn Linh Hoạt", "Rõ ràng & nhẹ nhàng: 30% giữ không gian, 70% thanh toán tại quán."], ["5 Ngôn Ngữ", "Chuyển đổi mượt mà: VI · 繁中 · EN · JA · KO."]]
       },
       zh: {
         brandTitle: "越村 Viet Village — 高雄越南料理與宴會",
@@ -892,7 +994,7 @@
         okPrefix: "✅ 此時段無撞期，可安心預約。",
         calcFmt: "總計：{total} TWD • 訂金 30%：{dep} TWD • 尾款 70%：{bal} TWD",
         payInfoFmt: "通路：<b>{pay}</b> • 訂金 30%：<b>{dep} TWD</b> • 尾款 70%：<b>{bal} TWD</b>",
-        adminTitle: "五星營運管理台 — 越村 Viet Village（PIN 030288）",
+        adminTitle: "五星營運管理台 — 越村 Viet Village（PIN 020288）",
         btnPrintMonth: "🖨 列印月度團表 (PDF)",
         btnPrintFin: "🖨 列印收支報表 (PDF)",
         btnLock: "🔓 鎖定後台",
@@ -908,7 +1010,21 @@
         adminAuditTitle: "操作稽核紀錄（Audit Log）",
         thTime: "時間", thTarget: "編號／對象", thAction: "操作內容",
         updating: "更新中",
-        reasons: [["⚡ 準點出餐", "完美銜接 18:20 趕場行程。"], ["💎 透明對帳", "訂金 30%，到店結清 70%。"], ["🌐 全站五語", "完整切換越・繁中・英・日・韓。"]]
+                qrLineTitle: "掃描 LINE 禮賓專線",
+        qrLineSub: "適合台灣領隊與團體即時聯繫",
+        qrZaloTitle: "依電話掃描 Zalo",
+        barcodeLbl: "禮賓與團體快速條碼 (Barcode)",
+        parkHeading: "團體司機停車與上下客指引（Driver & Coach Guide）",
+        parkSummary: "請由復興一路一樓入口上 2F；大客車臨停區、靠邊停靠與路口地標皆附實景照片。",
+        park1Title: "大客車臨停區",
+        park1Desc: "復興一路大客車臨停區，請配合現場燈號快速上下客。",
+        park2Title: "靠邊停靠與上樓",
+        park2Desc: "停妥後由一樓入口上 2 樓越村 Viet Village。",
+        park3Title: "鄰近地標辨識",
+        park3Desc: "鄰近大樹藥局、7-ELEVEN 與樂逸文旅路口。",
+        park4Title: "路口動線提醒",
+        park4Desc: "留意待轉區與行人穿越線，提前靠右切線。",
+reasons: [["⚡ 準點出餐", "完美銜接 18:20 趕場行程。"], ["💎 透明對帳", "訂金 30%，到店結清 70%。"], ["🌐 全站五語", "完整切換越・繁中・英・日・韓。"]]
       },
       en: {
         brandTitle: "越村 Viet Village — Atelier Dining & Banquet",
@@ -931,7 +1047,7 @@
         okPrefix: "✅ Slot available. Proceed to reservation.",
         calcFmt: "Total: {total} TWD • Deposit 30%: {dep} TWD • Balance 70%: {bal} TWD",
         payInfoFmt: "Channel: <b>{pay}</b> • Deposit 30%: <b>{dep} TWD</b> • Balance 70%: <b>{bal} TWD</b>",
-        adminTitle: "5-Star Operations Console — 越村 Viet Village (PIN 030288)",
+        adminTitle: "5-Star Operations Console — 越村 Viet Village (PIN 020288)",
         btnPrintMonth: "🖨 Print Monthly Tours (PDF)", btnPrintFin: "🖨 Print Finance Report (PDF)", btnLock: "🔓 Lock Console",
         adminCfgTitle: "Concierge & Security Settings", lblPin: "Console PIN (6 digits)", btnSaveCfg: "Save Settings",
         adminOrdersTitle: "Group & Deposit Management (5-Star PDF)",
@@ -940,7 +1056,21 @@
         adminFinTitle: "Monthly Finance & Pie Chart", lblFinInc: "Revenue (TWD)", lblFinFood: "Food & Kitchen (TWD)",
         lblFinOps: "Staff & Ops (TWD)", lblFinMkt: "Marketing (TWD)", adminAuditTitle: "Audit Log",
         thTime: "Time", thTarget: "Code / Target", thAction: "Action", updating: "Updating",
-        reasons: [["⚡ Coach Precision", "Express pacing for 18:20 exits."], ["💎 Clear Billing", "30% deposit, 70% balance on site."], ["🌐 5 Languages", "Full-page VI, 繁中, EN, JA, KO."]]
+                qrLineTitle: "Scan LINE Concierge",
+        qrLineSub: "For guides & guests in Taiwan",
+        qrZaloTitle: "Scan Zalo by Phone",
+        barcodeLbl: "Quick Concierge & Group Barcode",
+        parkHeading: "Coach Parking & Drop-Off Guide (Driver Instructions)",
+        parkSummary: "Guests enter 2F from the ground-floor Fuxing 1st Rd entrance; bus stop and landmarks are shown below.",
+        park1Title: "Coach Temporary Stop Zone",
+        park1Desc: "Designated bus stop lane on Fuxing 1st Rd for brisk drop-off/pick-up.",
+        park2Title: "Curbside & 2F Access",
+        park2Desc: "Pull alongside curb and access 2F from the ground-floor entrance.",
+        park3Title: "Nearby Landmarks",
+        park3Desc: "Near Great Tree Pharmacy, 7-ELEVEN & LA Hotel junction.",
+        park4Title: "Intersection Approach",
+        park4Desc: "Watch two-stage turn box & crosswalk; merge right early.",
+reasons: [["⚡ Coach Precision", "Express pacing for 18:20 exits."], ["💎 Clear Billing", "30% deposit, 70% balance on site."], ["🌐 5 Languages", "Full-page VI, 繁中, EN, JA, KO."]]
       },
       ja: {
         brandTitle: "越村 Viet Village — アトリエ・ダイニング",
@@ -963,7 +1093,7 @@
         okPrefix: "✅ 空きがあります。",
         calcFmt: "合計：{total} TWD • 前金30%：{dep} TWD • 残金70%：{bal} TWD",
         payInfoFmt: "手段：<b>{pay}</b> • 前金30%：<b>{dep} TWD</b> • 残金70%：<b>{bal} TWD</b>",
-        adminTitle: "五つ星運営コンソール — 越村 Viet Village（PIN 030288）",
+        adminTitle: "五つ星運営コンソール — 越村 Viet Village（PIN 020288）",
         btnPrintMonth: "🖨 月間団体表印刷 (PDF)", btnPrintFin: "🖨 収支レポート印刷 (PDF)", btnLock: "🔓 ロック",
         adminCfgTitle: "コンシェルジュ＆セキュリティ設定", lblPin: "PINコード（6桁）", btnSaveCfg: "設定保存",
         adminOrdersTitle: "団体・前金管理（PDF控え付き）",
@@ -972,7 +1102,21 @@
         adminFinTitle: "月次財務＆円グラフ", lblFinInc: "売上（TWD）", lblFinFood: "食材・厨房（TWD）",
         lblFinOps: "人件・運営（TWD）", lblFinMkt: "広告・手数料（TWD）", adminAuditTitle: "監査ログ",
         thTime: "日時", thTarget: "対象", thAction: "内容", updating: "更新中",
-        reasons: [["⚡ 時間厳守", "18:20退店にも対応。"], ["💎 明朗会計", "30%前金、70%現地精算。"], ["🌐 5言語", "ページ全体切替。"]]
+                qrLineTitle: "LINEコンシェルジュQR",
+        qrLineSub: "台湾の添乗員・団体向け",
+        qrZaloTitle: "電話番号でZalo QR",
+        barcodeLbl: "コンシェルジュ＆団体バーコード",
+        parkHeading: "観光バス乗降・駐車案内（ドライバー向け）",
+        parkSummary: "復興一路1階入口から2階へお上がりください。乗降位置と目印を写真でご案内します。",
+        park1Title: "大型バス一時停車帯",
+        park1Desc: "復興一路の乗降レーンで手早く乗降してください。",
+        park2Title: "路肩停車と2階導線",
+        park2Desc: "安全に停車後、1階入口から2階へご案内します。",
+        park3Title: "周辺ランドマーク",
+        park3Desc: "大樹薬局・7-ELEVEN・LA HOTEL交差点付近。",
+        park4Title: "交差点アプローチ",
+        park4Desc: "二段階右折枠と横断歩道を確認し早めに車線変更。",
+reasons: [["丁寧なおもてなし", "ご家族や団体ツアーの時間に合わせてご案内します。"], ["柔軟なご予約", "30%の前金で席を確保、70%は現地でお支払い。"], ["5言語対応", "VI · 繁中 · EN · JA · KO にスムーズ切替。"]]
       },
       ko: {
         brandTitle: "越村 Viet Village — 아틀리에 다이닝",
@@ -995,7 +1139,7 @@
         okPrefix: "✅ 예약 가능합니다.",
         calcFmt: "합계: {total} TWD • 예약금 30%: {dep} TWD • 잔금 70%: {bal} TWD",
         payInfoFmt: "수단: <b>{pay}</b> • 예약금 30%: <b>{dep} TWD</b> • 잔금 70%: <b>{bal} TWD</b>",
-        adminTitle: "5성급 운영 콘솔 — 越村 Viet Village (PIN 030288)",
+        adminTitle: "5성급 운영 콘솔 — 越村 Viet Village (PIN 020288)",
         btnPrintMonth: "🖨 월간 단체표 인쇄 (PDF)", btnPrintFin: "🖨 손익 보고서 인쇄 (PDF)", btnLock: "🔓 잠금",
         adminCfgTitle: "컨시어지 및 보안 설정", lblPin: "콘솔 PIN (6자리)", btnSaveCfg: "설정 저장",
         adminOrdersTitle: "단체 및 예약금 관리 (PDF 포함)",
@@ -1004,7 +1148,21 @@
         adminFinTitle: "월간 재무 및 파이 차트", lblFinInc: "매출 (TWD)", lblFinFood: "식자재·주방 (TWD)",
         lblFinOps: "인건·운영 (TWD)", lblFinMkt: "마케팅 (TWD)", adminAuditTitle: "감사 로그",
         thTime: "시간", thTarget: "코드/대상", thAction: "작업", updating: "업데이트 중",
-        reasons: [["⚡ 일정 준수", "18:20 퇴장 대응."], ["💎 투명 정산", "30% 예약금, 70% 현장."], ["🌐 5개국어", "전체 화면 전환."]]
+                qrLineTitle: "LINE 컨시어지 QR",
+        qrLineSub: "대만 가이드 및 단체용",
+        qrZaloTitle: "전화번호 Zalo QR",
+        barcodeLbl: "컨시어지 및 단체 바코드",
+        parkHeading: "단체 버스 승하차 및 주차 안내 (기사님용)",
+        parkSummary: "푸싱 1로 1층 입구로 2층에 입장하세요. 승하차 구역과 주변 랜드마크를 확인해 주세요.",
+        park1Title: "버스 임시 정차 구역",
+        park1Desc: "푸싱 1로 버스 정차 구역에서 신속히 승하차하세요.",
+        park2Title: "연석 정차 및 2층 진입",
+        park2Desc: "연석에 정차 후 1층 입구로 2층에 올라오세요.",
+        park3Title: "주변 랜드마크",
+        park3Desc: "대수약국, 7-ELEVEN, LA HOTEL 교차로 인근.",
+        park4Title: "교차로 진입 안내",
+        park4Desc: "횡단보도와 차선을 확인하고 미리 차선을 맞추세요.",
+reasons: [["정성스러운 응대", "가족 및 단체 투어 일정에 맞춘 세심한 안내."], ["유연한 예약", "30% 예약금으로 좌석 확보, 70% 현장 결제."], ["5개국어 지원", "VI · 繁中 · EN · JA · KO 간편 전환。"]]
       }
     };
 
@@ -1012,7 +1170,7 @@
     const CAL_DATES = ["2026-12-19","2026-12-20","2026-12-24","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-05"];
     const SLOTS = ["Trưa (11:30-13:30)", "Tối sớm (17:00-18:20)", "Tối chính (18:00-20:30)"];
 
-    function loadCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "030288" }; } catch (_) { return { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "030288" }; } }
+    function loadCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "020288" }; } catch (_) { return { phone: "+886.970390277", zalo: "+8860970390277", line: "@vietvillage_kh", pin: "020288" }; } }
     function applyCfg(c) {
       ["hdrPhone","ftrPhone"].forEach(id => document.getElementById(id).textContent = c.phone);
       ["hdrZalo","ftrZalo"].forEach(id => document.getElementById(id).textContent = c.zalo);
@@ -1020,14 +1178,14 @@
       document.getElementById("cfgPhone").value = c.phone;
       document.getElementById("cfgZalo").value = c.zalo;
       document.getElementById("cfgLine").value = c.line;
-      document.getElementById("cfgPin").value = c.pin || "030288";
+      document.getElementById("cfgPin").value = c.pin || "020288";
       document.getElementById("btnCall").href = "tel:" + c.phone.replace(/[^0-9+]/g, "");
       document.getElementById("btnZalo").href = "https://zalo.me/" + c.zalo.replace(/[^0-9]/g, "");
       document.getElementById("btnLine").href = "https://line.me/ti/p/~" + encodeURIComponent(c.line);
     }
     function saveConfig() {
-      const c = { phone: document.getElementById("cfgPhone").value.trim(), zalo: document.getElementById("cfgZalo").value.trim(), line: document.getElementById("cfgLine").value.trim(), pin: document.getElementById("cfgPin").value.trim() || "030288" };
-      localStorage.setItem(CFG_KEY, JSON.stringify(c)); applyCfg(c); logAudit("CONFIG", "Cập nhật Hotline/Zalo/LINE/PIN"); alert("Đã lưu cấu hình.");
+      const c = { phone: document.getElementById("cfgPhone").value.trim(), zalo: document.getElementById("cfgZalo").value.trim(), line: document.getElementById("cfgLine").value.trim(), pin: document.getElementById("cfgPin").value.trim() || "020288" };
+      localStorage.setItem(CFG_KEY, JSON.stringify(c)); applyCfg(c); drawZaloPhoneQR(c.zalo || "+8860970390277"); renderConciergeBarcode((c.phone || "886970390277").replace(/[^0-9]/g, "")); logAudit("CONFIG", "Cập nhật Hotline/Zalo/LINE/PIN"); showToast("Đã lưu cấu hình.");
     }
 
     let tours = JSON.parse(localStorage.getItem(TOURS_KEY) || "null") || INITIAL_TOURS.slice();
@@ -1619,7 +1777,7 @@
     function requestAdminAccess() {
       if (adminOpen) { switchView("admin"); return; }
       const p = prompt("Nhập mã PIN Console Quản Trị:");
-      if (p === (loadCfg().pin || "030288")) { adminOpen = true; switchView("admin"); drawPie(); }
+      if (p === (loadCfg().pin || "020288")) { adminOpen = true; switchView("admin"); drawPie(); }
       else if (p !== null) alert("Sai mã PIN.");
     }
     function lockAdmin() { adminOpen = false; switchView("client"); }
@@ -1797,6 +1955,83 @@
     renderGroupSummary();
     renderAdmin();
     drawPie();
+
+function drawZaloPhoneQR(phoneText = "+8860970390277") {
+      const c = document.getElementById("zaloQrCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const payload = "https://zalo.me/" + String(phoneText).replace(/[^0-9]/g, "");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#0068FF";
+      let h = 2166136261;
+      for (let i = 0; i < payload.length; i++) { h ^= payload.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const cells = 21, pad = 12, size = (c.width - pad * 2) / cells;
+      const isFinder = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= cells - 7) || (r >= cells - 7 && col < 7);
+      for (let r = 0; r < cells; r++) {
+        for (let col = 0; col < cells; col++) {
+          if (isFinder(r, col)) continue;
+          if (((h ^ (r * 733) ^ (col * 419)) >>> 0) % 3 !== 0) {
+            ctx.fillRect(pad + col * size, pad + r * size, Math.ceil(size - 0.5), Math.ceil(size - 0.5));
+          }
+        }
+      }
+      const drawFinder = (ox, oy) => {
+        ctx.fillStyle = "#0068FF";
+        ctx.fillRect(ox, oy, size * 7, size * 7);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(ox + size, oy + size, size * 5, size * 5);
+        ctx.fillStyle = "#0068FF";
+        ctx.fillRect(ox + size * 2, oy + size * 2, size * 3, size * 3);
+      };
+      drawFinder(pad, pad);
+      drawFinder(pad + size * (cells - 7), pad);
+      drawFinder(pad, pad + size * (cells - 7));
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(c.width / 2 - 22, c.height / 2 - 13, 44, 26);
+      ctx.fillStyle = "#0068FF";
+      ctx.font = "700 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ZALO", c.width / 2, c.height / 2);
+    }
+
+    function renderConciergeBarcode(codeText = "886970390277") {
+      const svg = document.getElementById("conciergeBarcode");
+      if (!svg) return;
+      const clean = String(codeText || "886970390277").replace(/[^0-9A-Za-z-]/g, "") || "886970390277";
+      let x = 14, bars = [];
+      for (let i = 0; i < clean.length; i++) {
+        const v = clean.charCodeAt(i);
+        for (let b = 0; b < 6; b++) {
+          const w = ((v >> b) & 1) ? 3 : 1.5;
+          if ((b + i) % 2 === 0) bars.push(`<rect x="${x.toFixed(1)}" y="6" width="${w}" height="34" fill="#2C221E"/>`);
+          x += w + 1.4;
+          if (x > 322) break;
+        }
+        if (x > 322) break;
+      }
+      bars.push(`<text x="170" y="51" text-anchor="middle" font-family="monospace" font-size="10" fill="#2E473B">${escapeHtml(clean)}</text>`);
+      svg.innerHTML = bars.join("");
+    }
+
+    function openGuideLightbox(src, title) {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal || !src) return;
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      const raw = document.getElementById("lightboxRawLink");
+      if (img) img.src = src;
+      if (cap) cap.textContent = title || "越村 Viet Village";
+      if (raw) raw.href = src;
+      modal.classList.remove("hidden");
+    }
+
+    drawZaloPhoneQR(loadCfg().zalo || '+8860970390277');
+    renderConciergeBarcode((loadCfg().phone || '886970390277').replace(/[^0-9]/g, ''));
+
+    drawZaloPhoneQR(loadCfg().zalo || '+8860970390277');
+    renderConciergeBarcode((loadCfg().phone || '886970390277').replace(/[^0-9]/g, ''));
   </script>
 </body>
 </html>

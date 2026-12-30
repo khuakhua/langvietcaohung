@@ -1,4 +1,4 @@
-import { hashPassword } from "../lib/auth-utils.js";
+import { hashPassword } from "../../lib/auth-utils.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
