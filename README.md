@@ -1,6 +1,6 @@
-# 越村 Viet Village — v18.0 Taiwan Top-1 Hospitality Edition
+# 越村 Viet Village — v18.1 Vercel & GitHub Ready
 
-- Bổ sung khu Thực Đơn Đặc Trưng & Tiệc Đoàn (250 / 350 / 500 TWD).
-- Bổ sung Lightbox xem ảnh phóng to ngay trong trang (hỗ trợ phím ESC & nút Trước/Tiếp).
-- Bổ sung Sticky Concierge Dock (Đặt bàn ngay / LINE), badge giờ mở cửa và Toast thông báo tinh tế.
-- Giữ toàn bộ thiết kế Contemporary Indochine, live feed Google Drive `/exec`, bảo mật & chống XSS.
+- Đã rút gọn thư mục `api/` còn **7 Serverless Functions** (dưới giới hạn 12 function của gói Vercel Hobby).
+- Chuyển `auth-utils.js` và `booking-utils.js` sang `lib/` và cập nhật toàn bộ đường dẫn `import`.
+- Chuyển các endpoint B2B mở rộng chưa dùng sang `docs/optional-api/` để lưu trữ.
+- Giữ nguyên toàn bộ giao diện Contemporary Indochine (`#FAF7F2` · `#2E473B` · `#B8925A` · `#2C221E`), Thực đơn đặc trưng, Lightbox, Sticky Concierge Dock và live feed Google Drive `/exec`.

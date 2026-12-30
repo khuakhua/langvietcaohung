@@ -1,4 +1,4 @@
-import { parseMessengerBooking } from "../booking-utils.js";
+import { parseMessengerBooking } from "../../lib/booking-utils.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

@@ -1,5 +1,5 @@
 // NOTE: For multi-instance Vercel production, persist txId in DB (bookings.bank_tx_id unique) or Google Sheets.
-import { extractOrderCode, resolvePaymentStatus } from "../booking-utils.js";
+import { extractOrderCode, resolvePaymentStatus } from "../../lib/booking-utils.js";
 
 const processedTxIds = new Set();
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calculateBookingAmounts, extractOrderCode, resolvePaymentStatus, buildVietQrUrl } from "../../api/booking-utils.js";
+import { calculateBookingAmounts, extractOrderCode, resolvePaymentStatus, buildVietQrUrl } from "../../lib/booking-utils.js";
 
 describe("booking-utils", () => {
   it("calculates total and 30% deposit with minimum 10 guests", () => {
