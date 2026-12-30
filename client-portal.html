@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Khách Hàng & Đoàn — 越村 Viet Village</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --cream:#FAF7F2; --paper:#F4EFE6; --ink:#2C221E; --muted:#6E6058; --emerald:#2E473B; --gold:#B8925A; --line:#E6DDD0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans",sans-serif; background:var(--cream); color:var(--ink); padding:18px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .hdr { background:linear-gradient(120deg,#1E3028,#2E473B); color:#FAF7F2; padding:18px 22px; border-radius:20px; border:1px solid var(--gold); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hdr h1 { margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.7rem; }
+    .btn { border:1px solid var(--gold); background:#FAF7F2; color:#2E473B; padding:8px 14px; border-radius:12px; font-weight:700; cursor:pointer; text-decoration:none; font-size:0.85rem; }
+    .btn.gold { background:linear-gradient(135deg,#E8C094,#B8925A); color:#1E3028; border:none; }
+    .card { margin-top:16px; background:#FFFDF9; border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 8px 22px rgba(44,34,30,0.05); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    label { display:block; font-size:0.82rem; font-weight:700; color:#1E3028; margin-bottom:4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#fff; font-size:0.92rem; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--paper); border:1px solid var(--gold); color:#2E473B; font-size:0.75rem; font-weight:700; }
+    .hidden { display:none !important; }
+    pre { background:#1E3028; color:#E8DCC8; padding:14px; border-radius:14px; white-space:pre-wrap; font-size:0.82rem; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+  @media (max-width: 640px) { body { padding: 10px; } .card { padding: 14px; } .grid { grid-template-columns: 1fr; } input, select, textarea { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div>
+        <h1>越村 Viet Village — Cổng Khách Hàng &amp; HDV</h1>
+        <div style="font-size:0.82rem;opacity:0.9;">Đăng ký tài khoản, theo dõi lịch đoàn, cọc 30%/70% &amp; gửi yêu cầu hỗ trợ</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="./index.html">← Trang Đặt Tiệc</a>
+        <button class="btn gold" id="btnLogout" onclick="logoutMember()" style="display:none;">Đăng xuất</button>
+      </div>
+    </header>
+
+    <section class="card" id="authCard">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn gold" id="tabLogin" onclick="setAuthTab('login')">Đăng nhập</button>
+        <button class="btn" id="tabReg" onclick="setAuthTab('register')">Đăng ký tài khoản mới</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="grid">
+        <div><label>Email hoặc SĐT *</label><input id="loginId" required placeholder="VD: guide@agency.tw" /></div>
+        <div><label>Mật khẩu *</label><input id="loginPass" type="password" required placeholder="••••••••" /></div>
+        <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="submit" style="width:100%;">Vào Cổng Khách Hàng</button></div>
+      </form>
+
+      <form id="regForm" onsubmit="handleRegister(event)" class="grid hidden">
+        <div><label>Công ty / Tên đoàn *</label><input id="regCompany" required placeholder="VD: Công ty Lữ Hành Đài Nam" /></div>
+        <div><label>Họ tên HDV / Khách *</label><input id="regName" required placeholder="VD: Trần Minh Anh" /></div>
+        <div><label>Email *</label><input id="regEmail" type="email" required placeholder="name@example.com" /></div>
+        <div><label>SĐT / Zalo / LINE *</label><input id="regPhone" required placeholder="+886970390277" /></div>
+        <div><label>Mật khẩu (≥6 ký tự) *</label><input id="regPass" type="password" minlength="6" required /></div>
+        <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="submit" style="width:100%;">Tạo Tài Khoản &amp; Vào Cổng</button></div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="portalCard">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="badge" id="memberBadge">Hội viên</span>
+          <h2 id="memberTitle" style="margin:6px 0 0;color:#1E3028;"></h2>
+        </div>
+        <button class="btn" onclick="copyMemberCard()">Sao chép thẻ thông tin đoàn</button>
+      </div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div class="card" style="margin:0;background:var(--paper);">
+          <div style="font-size:0.78rem;color:var(--muted);">Giờ mở cửa &amp; Last seating</div>
+          <div style="font-weight:800;color:#2E473B;margin-top:4px;">09:00–21:30 · Chốt 20:30</div>
+        </div>
+        <div class="card" style="margin:0;background:var(--paper);">
+          <div style="font-size:0.78rem;color:var(--muted);">Chính sách giữ bàn</div>
+          <div style="font-weight:800;color:#2E473B;margin-top:4px;">30% cọc · 70% tại quán</div>
+        </div>
+        <div class="card" style="margin:0;background:var(--paper);">
+          <div style="font-size:0.78rem;color:var(--muted);">Concierge trực tiếp</div>
+          <div style="font-weight:800;color:#2E473B;margin-top:4px;">+886970390277 · @vietvillage_kh</div>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 8px;color:#1E3028;">Gửi ghi chú chăm sóc / Đổi sĩ số / Ăn chay</h3>
+      <form onsubmit="submitCareNote(event)" class="grid">
+        <div><label>Mã đoàn (nếu có)</label><input id="careCode" placeholder="VD: VV2901" /></div>
+        <div><label>Loại yêu cầu</label>
+          <select id="careType">
+            <option value="Đổi sĩ số (24h/48h)">Đổi sĩ số (24h/48h)</option>
+            <option value="Báo trễ xe / Giữ nóng món">Báo trễ xe / Giữ nóng món</option>
+            <option value="Suất chay / Dị ứng">Suất chay / Dị ứng</option>
+            <option value="Xuất hóa đơn / PDF">Xuất hóa đơn / PDF</option>
+          </select>
+        </div>
+        <div style="grid-column:span 2;"><label>Nội dung chi tiết</label><input id="careText" required placeholder="VD: Thêm 2 suất chay, xe dự kiến tới 17:45" /></div>
+        <div style="display:flex;align-items:flex-end;"><button class="btn gold" type="submit" style="width:100%;">Gửi cho Concierge</button></div>
+      </form>
+
+      <h3 style="margin:18px 0 8px;color:#1E3028;">Tóm tắt hồ sơ &amp; lịch sử chăm sóc</h3>
+      <pre id="memberSummaryPre"></pre>
+    </section>
+  </div>
+
+  <script>
+    const USERS_KEY = "vv_v19_users";
+    // Optional Google Sheets / Vercel sync endpoint
+    const CRM_SYNC_ENDPOINT = "/api/orders";
+    function syncCrmEvent(payload) {
+      fetch(CRM_SYNC_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    const SESSION_KEY = "vv_v19_session_user";
+    const CARE_KEY = "vv_v19_care_notes";
+    let users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    let careNotes = JSON.parse(localStorage.getItem(CARE_KEY) || "[]");
+    let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+
+    function setAuthTab(t) {
+      const isReg = t === "register";
+      document.getElementById("loginForm").classList.toggle("hidden", isReg);
+      document.getElementById("regForm").classList.toggle("hidden", !isReg);
+      document.getElementById("tabLogin").classList.toggle("gold", !isReg);
+      document.getElementById("tabReg").classList.toggle("gold", isReg);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const u = {
+        id: "USR" + Date.now().toString().slice(-5),
+        company: document.getElementById("regCompany").value.trim(),
+        name: document.getElementById("regName").value.trim(),
+        email,
+        phone: document.getElementById("regPhone").value.trim(),
+        pass: document.getElementById("regPass").value,
+        tier: "Đối tác mới",
+        createdAt: new Date().toLocaleString("vi-VN")
+      };
+      users = users.filter(x => x.email !== email).concat([u]);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      currentUser = u;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(u));
+      syncCrmEvent({ type: "CRM_USER_REGISTER", ...u, pass: undefined });
+      renderPortal();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById("loginId").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      const found = users.find(x => (x.email === id || x.phone.toLowerCase() === id) && x.pass === pass);
+      if (!found) { alert("Không tìm thấy tài khoản hoặc sai mật khẩu."); return; }
+      currentUser = found;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      renderPortal();
+    }
+
+    function logoutMember() {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      renderPortal();
+    }
+
+    function submitCareNote(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      careNotes.unshift({
+        id: "CR" + Date.now().toString().slice(-5),
+        userId: currentUser.id,
+        company: currentUser.company,
+        name: currentUser.name,
+        phone: currentUser.phone,
+        code: document.getElementById("careCode").value.trim() || "CHUNG",
+        type: document.getElementById("careType").value,
+        text: document.getElementById("careText").value.trim(),
+        status: "Chờ CSKH",
+        time: new Date().toLocaleString("vi-VN")
+      });
+      localStorage.setItem(CARE_KEY, JSON.stringify(careNotes.slice(0, 120)));
+      syncCrmEvent({ type: "CRM_CARE_NOTE", ...careNotes[0], typeName: careNotes[0].type });
+      document.getElementById("careText").value = "";
+      renderPortal();
+      alert("Đã gửi yêu cầu chăm sóc cho 越村 Viet Village.");
+    }
+
+    function copyMemberCard() {
+      if (!currentUser) return;
+      const txt = `越村 Viet Village — Hội viên ${currentUser.id}\nCông ty: ${currentUser.company}\nLiên hệ: ${currentUser.name} (${currentUser.phone})`;
+      navigator.clipboard?.writeText(txt);
+      alert("Đã sao chép thông tin đoàn.");
+    }
+
+    function renderPortal() {
+      const loggedIn = Boolean(currentUser);
+      document.getElementById("authCard").classList.toggle("hidden", loggedIn);
+      document.getElementById("portalCard").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btnLogout").style.display = loggedIn ? "inline-block" : "none";
+      if (!loggedIn) return;
+      document.getElementById("memberBadge").textContent = `${currentUser.id} · ${currentUser.tier || "Hội viên"}`;
+      document.getElementById("memberTitle").textContent = `${currentUser.company} — ${currentUser.name}`;
+      const myNotes = careNotes.filter(n => n.userId === currentUser.id);
+      document.getElementById("memberSummaryPre").textContent = [
+        `Email: ${currentUser.email} | SĐT/Zalo/LINE: ${currentUser.phone}`,
+        `Ngày đăng ký: ${currentUser.createdAt}`,
+        `Yêu cầu đã gửi (${myNotes.length}):`,
+        ...(myNotes.length ? myNotes.map(n => `- [${n.time}] (${n.code}) ${n.type}: ${n.text} [${n.status}]`) : ["- Chưa có yêu cầu nào."])
+      ].join("\n");
+    }
+
+    renderPortal();
+  </script>
+</body>
+</html>

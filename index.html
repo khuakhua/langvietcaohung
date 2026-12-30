@@ -265,6 +265,29 @@
     .park-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
     .park-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.18rem; font-weight: 700; color: var(--ind-emerald); margin: 0; }
     .park-note { font-size: 0.82rem; color: var(--ind-muted); margin: 0; line-height: 1.55; }
+
+    /* === v19.1 Mobile Viewport Fit & Anti-Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .wrap, .card, .hero, .indochine-hero, .cal-book, .table-wrap, .form-grid, .form-grid > div { min-width: 0; max-width: 100%; }
+    .cal-book { padding: 12px; overflow: hidden; }
+    .cal-book-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-cell { min-width: 0; min-height: 56px; padding: 5px 4px; border-radius: 10px; }
+    .cal-num { font-size: 0.82rem; }
+    .cal-tag { font-size: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .form-grid { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+    @media (max-width: 720px) {
+      .wrap { padding: 10px; }
+      .card { padding: 14px; border-radius: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid > div, .form-grid > div[style*="grid-column"] { grid-column: 1 / -1 !important; }
+      input, select, textarea { min-width: 0; max-width: 100%; font-size: 16px; }
+      .sticky-concierge { right: 10px; bottom: 10px; padding: 6px 8px; gap: 6px; }
+      .sticky-concierge a, .sticky-concierge button { padding: 6px 10px; font-size: 0.74rem; white-space: nowrap; }
+      body { padding-bottom: 72px; }
+    }
+    .faq-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .faq-chip { border: 1px solid var(--ind-gold); background: var(--ind-paper); color: var(--ind-emerald); border-radius: 999px; padding: 6px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .faq-chip:hover { background: var(--ind-emerald); color: var(--ind-cream); }
   </style>
 </head>
 <body>
@@ -671,6 +694,7 @@
       <section class="card">
         <h2 data-i18n="cskhHeading">5. Concierge CSKH Online (Bot Tự Động & FAQ)</h2>
         <div class="chat-box" id="chatBox"></div>
+        <div class="faq-quick-chips" id="faqQuickChips"><button type="button" class="faq-chip" onclick="quickAskFaq('Đặt cọc 30% và thanh toán 70% tại quán như thế nào?')">Cọc 30% / Dư 70%</button><button type="button" class="faq-chip" onclick="quickAskFaq('Xe đoàn kẹt xe tới trễ có được giữ nóng món không?')">Trễ xe &amp; giữ món</button><button type="button" class="faq-chip" onclick="quickAskFaq('Có thực đơn chay, hải sản hoặc dị ứng không?')">Ăn chay &amp; dị ứng</button><button type="button" class="faq-chip" onclick="quickAskFaq('Xe 45 chỗ đỗ ở đâu và lên lầu 2 thế nào?')">Đỗ xe &amp; lối lên</button></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input id="chatInput" placeholder="Hỏi giá đoàn, chính sách đổi sĩ số 24h/48h, ca 18:20, thanh toán..." style="flex:1;min-width:220px;" />
           <button class="btn gold" type="button" onclick="askBot()" data-i18n="btnAsk">Gửi & Lưu FAQ</button>
@@ -1204,10 +1228,17 @@ reasons: [["정성스러운 응대", "가족 및 단체 투어 일정에 맞춘 
 
     let tours = JSON.parse(localStorage.getItem(TOURS_KEY) || "null") || INITIAL_TOURS.slice();
     let audits = JSON.parse(localStorage.getItem(AUDIT_KEY) || "null") || [{ time: new Date().toLocaleString("vi-VN"), target: "SYSTEM", action: "Khởi tạo dữ liệu chuẩn v14 Michelin" }];
-    let faqs = JSON.parse(localStorage.getItem(FAQ_KEY) || "null") || [
+    const DEFAULT_FAQS = [
       { q: "Thay đổi số lượng khách trước bao lâu?", a: "Tối thiểu 24 giờ (đoàn <30 khách) hoặc 48 giờ (đoàn ≥30 khách / tiệc theo yêu cầu)." },
-      { q: "Có hỗ trợ ca ăn nhanh 18:20 không?", a: "Có, đoàn báo trước sẽ được bếp ưu tiên lên món theo nhịp xe." }
+      { q: "Có hỗ trợ ca ăn nhanh hoặc đoàn kẹt xe tới trễ không?", a: "Có. Giờ mở cửa 09:00–21:30, nhận khách cuối (Last seating) 20:30. Nếu kẹt xe, vui lòng báo trước 20–30 phút qua Hotline/LINE để bếp giữ nóng món." },
+      { q: "Chính sách cọc 30% và thanh toán 70% tại quán ra sao?", a: "Giữ bàn với 30% tiền cọc, phần còn lại 70% thanh toán tại nhà hàng (hỗ trợ kênh TW và VN; với VND vui lòng xác nhận tỷ giá trước khi chuyển)." },
+      { q: "Xe tour / xe lớn đỗ ở đâu và khách lên lầu 2 thế nào?", a: "Khách lên lầu 2 từ lối vào tầng 1 đường Phục Hưng 1 (80053 高雄市新興區復興一路78號2樓). Tài xế tham khảo mục Hướng Dẫn Đậu Xe kèm ảnh mốc thực tế." },
+      { q: "Nhà hàng có suất chay, không cay hoặc xử lý dị ứng không?", a: "Có. Vui lòng ghi rõ số suất chay, dị ứng hải sản/đậu phộng ở mục Ghi chú hoặc báo HDV trước khi đoàn xuống xe." },
+      { q: "Tài xế và HDV có được bố trí suất ăn riêng không?", a: "Có, vui lòng báo trước sĩ số kèm tài xế/HDV khi giữ chỗ để bếp sắp xếp bàn đồng bộ." },
+      { q: "Có xuất phiếu xác nhận / báo giá PDF cho công ty lữ hành không?", a: "Có. Sau khi giữ chỗ, anh/chị có thể sao chép báo giá hoặc in phiếu xác nhận PDF ngay tại mục 4." },
+      { q: "Nhà hàng có hỗ trợ mấy ngôn ngữ?", a: "Hỗ trợ chuyển đổi VI · 繁中 · EN · JA · KO trên trang và tiếp đón trực tiếp theo lịch đoàn." }
     ];
+    let faqs = JSON.parse(localStorage.getItem(FAQ_KEY) || "null") || DEFAULT_FAQS.slice();
     let lang = "vi", selDate = "2026-12-28", selSlot = SLOTS[1], selPay = "LINE Pay (TW)", lastOrder = tours[8], adminOpen = false;
 
     function logAudit(target, action) {
@@ -1777,11 +1808,20 @@ reasons: [["정성스러운 응대", "가족 및 단체 투어 일정에 맞춘 
       document.getElementById("finSummary").textContent = `Thu: ${inc.toLocaleString()} TWD • Chi: ${(food+ops+mkt).toLocaleString()} TWD • Lợi nhuận: ${profit.toLocaleString()} TWD`;
     }
 
+    function quickAskFaq(q) {
+      const inp = document.getElementById("chatInput");
+      if (inp) inp.value = q;
+      askBot();
+    }
     function askBot() {
       const q = document.getElementById("chatInput").value.trim(); if (!q) return;
       let a = "Đã ghi nhận! Liên hệ Hotline TW +886.970390277 / Zalo +8860970390277.";
       if (/đổi|hủy|24|48|sĩ số/i.test(q)) a = "Được phép đổi sĩ số trước 24h (<30 khách) hoặc 48h (≥30 khách).";
-      if (/18:20|nhanh|xe/i.test(q)) a = "Ca gấp 18:20 được gắn nhãn EXPRESS để bếp ưu tiên.";
+      if (/trễ|kẹt xe|21:30|20:30/i.test(q)) a = "Giờ mở cửa 09:00–21:30 (Last seating 20:30). Báo trước 20–30 phút để bếp giữ nóng món.";
+      if (/chay|dị ứng|cay/i.test(q)) a = "Có hỗ trợ suất chay và điều chỉnh dị ứng khi báo trước.";
+      if (/cọc|30%|70%|thanh toán/i.test(q)) a = "Cọc 30% giữ không gian, 70% thanh toán tại quán.";
+      if (/đỗ xe|lầu 2|tài xế/i.test(q)) a = "Khách vào từ lối tầng 1 lên lầu 2; xem mục Hướng Dẫn Đậu Xe ngay phía trên.";
+      if (/18:20|nhanh|xe/i.test(q)) a = "Ca gấp được ưu tiên nhịp lên món theo ETA–ETD báo trước.";
       document.getElementById("chatBox").innerHTML += `<div class="msg user">${escapeHtml(q)}</div><div class="msg bot">${escapeHtml(a)}</div>`;
       faqs.unshift({ q, a }); localStorage.setItem(FAQ_KEY, JSON.stringify(faqs));
       document.getElementById("chatInput").value = ""; renderFaq();
@@ -1796,9 +1836,25 @@ reasons: [["정성스러운 응대", "가족 및 단체 투어 일정에 맞춘 
     }
     function lockAdmin() { adminOpen = false; switchView("client"); }
     function switchView(v) { const a = v === "admin"; document.getElementById("clientView").classList.toggle("hidden", a); document.getElementById("adminView").classList.toggle("hidden", !a); document.getElementById("btnClient").classList.toggle("active", !a); document.getElementById("btnAdmin").classList.toggle("active", a); renderTourList(); renderAdmin(); }
-    function printMonthlyToursPdf() { const w = window.open("", "_blank", "width=820,height=680"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Lịch Đoàn</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Mã</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>Khách</th><th>Trạng thái</th></tr>` + tours.map(t=>`<tr><td>${t.code}</td><td>${t.date}</td><td>${t.meal}</td><td>${t.company}</td><td>${t.guests}</td><td>${t.status}</td></tr>`).join("") + `</table><script>window.print();<\/script></body></html>`); w.document.close(); }
-    function printFinancePdf() { const w = window.open("", "_blank", "width=720,height=560"); w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>越村 Viet Village — Báo Cáo Thu Chi</h2><p>${document.getElementById("finSummary").textContent}</p><script>
-window.print();<\/script></body></html>`); w.document.close(); }
+        function printMonthlyToursPdf() {
+      const active = tours.filter(t => t.status !== "Đã hủy");
+      const totalPax = active.reduce((s,t)=>s+Number(t.guests||0),0);
+      const rows = active.map(t=>`<tr><td><b>${escapeHtml(t.code)}</b></td><td>${escapeHtml(t.date)}</td><td>${escapeHtml(t.meal)}</td><td>${escapeHtml(t.company)}</td><td>${Number(t.guests||0)}</td><td>${escapeHtml(t.status)}</td></tr>`).join("");
+      const w = window.open("", "_blank", "width=860,height=720");
+      w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><title>Lịch Đoàn — 越村 Viet Village</title><style>body{font-family:"Plus Jakarta Sans",sans-serif;background:#FAF7F2;color:#2C221E;padding:24px;}.sheet{max-width:820px;margin:0 auto;background:#FFFDF9;border:1.5px solid #B8925A;border-radius:18px;padding:24px;}.hdr{border-bottom:1.5px solid #E6DDD0;padding-bottom:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}.hdr h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;color:#2E473B;font-size:24px;}.kpis{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;}.kpi{background:#F4EFE6;border:1px solid #E6DDD0;border-radius:12px;padding:10px 14px;font-size:13px;}table{width:100%;border-collapse:collapse;font-size:12.5px;}th,td{border:1px solid #E6DDD0;padding:8px 10px;text-align:left;}th{background:#2E473B;color:#FAF7F2;}</style></head><body><div class="sheet"><div class="hdr"><div><h1>越村 Viet Village — Lịch Đoàn Chuẩn</h1><div style="font-size:12px;color:#6E6058;">80053 高雄市新興區復興一路78號2樓 · Hotline: +886970390277</div></div><div style="font-size:12px;color:#6E6058;">Giờ mở cửa: 09:00–21:30</div></div><div class="kpis"><div class="kpi"><b>Tổng đoàn:</b> ${active.length}</div><div class="kpi"><b>Tổng khách:</b> ${totalPax}</div><div class="kpi"><b>Chính sách:</b> 30% cọc · 70% tại quán</div></div><table><thead><tr><th>Mã</th><th>Ngày</th><th>Ca</th><th>Đoàn</th><th>Khách</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></div><script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+    function printFinancePdf() {
+      const inc = Number(document.getElementById("finIncome")?.value || 0);
+      const food = Number(document.getElementById("finFood")?.value || 0);
+      const ops = Number(document.getElementById("finOps")?.value || 0);
+      const mkt = Number(document.getElementById("finMkt")?.value || 0);
+      const cost = food + ops + mkt;
+      const profit = Math.max(0, inc - cost);
+      const w = window.open("", "_blank", "width=820,height=680");
+      w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><title>Báo Cáo Thu Chi — 越村 Viet Village</title><style>body{font-family:"Plus Jakarta Sans",sans-serif;background:#FAF7F2;color:#2C221E;padding:24px;}.sheet{max-width:760px;margin:0 auto;background:#FFFDF9;border:1.5px solid #B8925A;border-radius:18px;padding:26px;}.hdr{border-bottom:1.5px solid #E6DDD0;padding-bottom:12px;margin-bottom:16px;}.hdr h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;color:#2E473B;font-size:24px;}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;}.box{background:#F4EFE6;border:1px solid #E6DDD0;border-radius:12px;padding:14px;}.box b{display:block;font-size:12px;color:#6E6058;}.box span{font-size:18px;font-weight:800;color:#2E473B;}</style></head><body><div class="sheet"><div class="hdr"><h1>越村 Viet Village — Báo Cáo Thu Chi Tháng</h1><div style="font-size:12px;color:#6E6058;">Đơn vị: TWD · Cập nhật: ${new Date().toLocaleString("vi-VN")}</div></div><div class="grid"><div class="box"><b>Doanh thu / Thu</b><span>${inc.toLocaleString("en-US")} TWD</span></div><div class="box"><b>Tổng chi phí</b><span>${cost.toLocaleString("en-US")} TWD</span></div><div class="box"><b>Thực phẩm / Nhân sự / Marketing</b><span>${food.toLocaleString("en-US")} / ${ops.toLocaleString("en-US")} / ${mkt.toLocaleString("en-US")}</span></div><div class="box"><b>Lợi nhuận ước tính</b><span>${profit.toLocaleString("en-US")} TWD</span></div></div><div style="font-size:12.5px;color:#6E6058;">Ghi chú: Đối soát thực tế theo chứng từ cọc 30% và dư 70% tại nhà hàng.</div></div><script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
 
 
     let slideTimer = null;
