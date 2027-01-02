@@ -1,0 +1,9 @@
+@startuml
+actor Khách
+participant Web as "index.html"
+participant API as "api/index.js"
+participant TG as "Telegram Bot"
+Khách -> Web: Đặt bàn / Nhập PIN
+Web -> API: POST /api/index?action=...
+API -> TG: sendMessage
+@enduml
